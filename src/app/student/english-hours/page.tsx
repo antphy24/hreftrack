@@ -25,7 +25,8 @@ export default function StudentEnglishHoursPage() {
         { data: students }
       ] = await Promise.all([
         supabase.from('english_statements').select('id, statement').eq('is_active', true).order('created_at', { ascending: false }),
-        supabase.from('profiles').select('id, full_name').eq('role', 'student').neq('id', user.id).order('full_name', { ascending: true })
+        // Names only (track.student_names): other students' NIS is not readable by students.
+        supabase.from('student_names').select('id, full_name').neq('id', user.id).order('full_name', { ascending: true })
       ])
 
       const today = new Date()

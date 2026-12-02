@@ -25,23 +25,29 @@ export default function StudentMabbeppaPage() {
       ] = await Promise.all([
         supabase.from('mabbeppa_assignments').select(`
           id, area_id, student_id,
-          area:mabbeppa_areas(name),
-          cleaner:profiles!mabbeppa_assignments_student_id_fkey(full_name)
+          area:mabbeppa_areas(name)
         `).eq('reporter_id', user.id),
         supabase.from('mabbeppa_indicators').select('*').order('created_at', { ascending: false })
       ])
 
       const { data: recentLogs } = await supabase.from('mabbeppa_logs').select(`
-        id, created_at,
+        id, created_at, student_id,
         area:mabbeppa_areas(name),
-        cleaner:profiles!mabbeppa_logs_student_id_fkey(full_name),
         indicator:mabbeppa_indicators(label)
       `).eq('reported_by', user.id).order('created_at', { ascending: false }).limit(5)
 
+      // Cleaner names come from track.student_names (names only): students cannot read other students' profiles.
+      const cleanerIds = Array.from(new Set([...(assignments || []), ...(recentLogs || [])].map((r: any) => r.student_id).filter(Boolean)))
+      const { data: names } = cleanerIds.length
+        ? await supabase.from('student_names').select('id, full_name').in('id', cleanerIds)
+        : { data: [] as { id: string; full_name: string }[] }
+      const nameOf = new Map((names || []).map((n: any) => [n.id, n.full_name]))
+      const withCleaner = (r: any) => ({ ...r, cleaner: { full_name: nameOf.get(r.student_id) ?? '' } })
+
       setData({
-        assignments: assignments || [],
+        assignments: (assignments || []).map(withCleaner),
         indicators: indicators || [],
-        recentLogs: recentLogs || []
+        recentLogs: (recentLogs || []).map(withCleaner)
       })
       setLoading(false)
     }
