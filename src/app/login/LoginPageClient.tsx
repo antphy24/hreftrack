@@ -138,16 +138,17 @@ export function LoginPageClient({ students = [] }: { students?: any[] }) {
           ) : (
             <form onSubmit={handleAdminSubmit} className="space-y-6">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider ml-1">Admin Email</label>
+                <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider ml-1">Admin NIK</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                     <Mail className="h-5 w-5 text-slate-500 group-focus-within:text-purple-400 transition-colors" />
                   </div>
                   <input
-                    type="email"
+                    type="text"
                     name="email"
                     required
-                    placeholder="admin@athirah.bone"
+                    autoComplete="username"
+                    placeholder="2024 01 098"
                     className="block w-full pl-11 pr-4 py-3 bg-slate-900/50 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all duration-300 shadow-inner"
                   />
                 </div>
@@ -206,7 +207,7 @@ export function LoginPageClient({ students = [] }: { students?: any[] }) {
 function SearchableStudentSelect({ options }: { options: any[] }) {
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState('')
-  const [selectedNis, setSelectedNis] = useState('')
+  const [selectedId, setSelectedId] = useState('')
   const wrapperRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -222,11 +223,11 @@ function SearchableStudentSelect({ options }: { options: any[] }) {
   const filteredOptions = options.filter(o => 
     (o?.full_name || '').toLowerCase().includes(search.toLowerCase())
   )
-  const selectedOption = options.find(o => o.nis === selectedNis)
+  const selectedOption = options.find(o => o.id === selectedId)
 
   return (
     <div className="relative w-full group" ref={wrapperRef}>
-      <input type="hidden" name="nis" value={selectedNis} required />
+      <input type="hidden" name="pid" value={selectedId} required />
       <div 
         className="block w-full pl-11 pr-4 py-3 bg-slate-900/50 border border-slate-800 rounded-xl cursor-pointer shadow-inner transition-all duration-300 hover:border-blue-500/50 flex justify-between items-center focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:border-blue-500"
         onClick={() => { setIsOpen(!isOpen); if (!isOpen) setSearch('') }}
@@ -260,9 +261,9 @@ function SearchableStudentSelect({ options }: { options: any[] }) {
               filteredOptions.map((o) => (
                 <div 
                   key={o.id} 
-                  className={`px-4 py-3 text-sm cursor-pointer hover:bg-slate-700 flex justify-between items-center transition-colors ${selectedNis === o.nis ? 'bg-blue-600/20 text-blue-400 font-medium' : 'text-slate-300'}`}
+                  className={`px-4 py-3 text-sm cursor-pointer hover:bg-slate-700 flex justify-between items-center transition-colors ${selectedId === o.id ? 'bg-blue-600/20 text-blue-400 font-medium' : 'text-slate-300'}`}
                   onClick={() => {
-                    setSelectedNis(o.nis)
+                    setSelectedId(o.id)
                     setIsOpen(false)
                     setSearch('')
                   }}
@@ -270,7 +271,7 @@ function SearchableStudentSelect({ options }: { options: any[] }) {
                   <div className="flex flex-col">
                     <span>{o?.full_name || 'Unnamed Student'}</span>
                   </div>
-                  {selectedNis === o.nis && <Check className="w-5 h-5 text-blue-400" />}
+                  {selectedId === o.id && <Check className="w-5 h-5 text-blue-400" />}
                 </div>
               ))
             )}

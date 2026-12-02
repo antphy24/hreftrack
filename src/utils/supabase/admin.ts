@@ -19,6 +19,8 @@ export function createAdminClient() {
   }
 
   return createClient(supabaseUrl, serviceRoleKey, {
+    // Track's tables; use .schema('core') for the shared people list.
+    db: { schema: 'track' as any },
     auth: {
       autoRefreshToken: false,
       persistSession: false,

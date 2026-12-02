@@ -3,193 +3,152 @@
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { revalidatePath } from 'next/cache'
-import crypto from 'crypto'
+import { LOGIN_DOMAIN, loginIdOf, startingPassword } from '@/lib/login-id'
 
-/**
- * Verifies the current user is an authenticated admin.
- * Returns the user object on success, or an error object on failure.
+/*
+ * Students now share one href.institute login across the apps (href-school project).
+ * Adding a student to Track reuses their login if they already have one; removing a student takes away
+ * Track access only. Their login, their other apps and their Track history stay.
  */
+
+/** Verifies the current user is a Track admin (core.app_access, via track.is_admin()). */
 async function requireAdmin() {
   const supabase = createClient()
   const { data: { user } } = await supabase.auth.getUser()
-  
-  if (!user) {
-    return { error: 'Not authenticated', user: null, supabase }
-  }
+  if (!user) return { error: 'Not authenticated', user: null, supabase }
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('role')
-    .eq('id', user.id)
-    .single()
-
-  if (profile?.role !== 'admin') {
-    return { error: 'Forbidden: admin access required', user: null, supabase }
-  }
+  const { data: isAdmin } = await supabase.rpc('is_admin')
+  if (isAdmin !== true) return { error: 'Forbidden: admin access required', user: null, supabase }
 
   return { error: null, user, supabase }
 }
 
+/**
+ * Gives one student Track access, creating their shared login if they have none yet.
+ * Returns the first password only when a new login was made.
+ */
+async function addOne(fullName: string, nis: string): Promise<{ password?: string; existing?: boolean; error?: string }> {
+  const admin = createAdminClient()
+  const core = admin.schema('core')
+  const lid = loginIdOf(nis)
+  if (!lid) return { error: `NIS "${nis}" has no letters or digits.` }
+
+  // 1. Person in the shared list
+  let { data: person } = await core.from('people').select('id, auth_user_id, full_name, id_as_written, status').eq('login_id', lid).maybeSingle()
+  if (person?.status && person.status !== 'active') return { error: `${person.full_name} (${nis}) is marked as having left school.` }
+  if (!person) {
+    const { data, error } = await core.from('people')
+      .insert({ login_id: lid, id_as_written: nis, kind: 'student', full_name: fullName })
+      .select('id, auth_user_id, full_name, id_as_written, status').single()
+    if (error) return { error: `${nis}: ${error.message}` }
+    person = data
+  }
+
+  // 2. Shared login
+  let authId = person!.auth_user_id as string | null
+  let password: string | undefined
+  if (!authId) {
+    password = startingPassword(nis)
+    const { data, error } = await admin.auth.admin.createUser({
+      email: `${lid}@${LOGIN_DOMAIN}`,
+      password,
+      email_confirm: true,
+      user_metadata: { full_name: person!.full_name },
+      app_metadata: { person_login_id: lid, kind: 'student', must_change_password: true },
+    })
+    if (error || !data.user) return { error: `${nis}: ${error?.message ?? 'could not create the login'}` }
+    authId = data.user.id
+    await core.from('people').update({ auth_user_id: authId }).eq('id', person!.id)
+  }
+
+  // 3. Track access + Track profile (name and NIS from the shared list)
+  await core.from('app_access').upsert({ person_id: person!.id, app: 'track', role: 'student' }, { onConflict: 'person_id,app' })
+  const { error: profileError } = await admin.from('profiles').upsert({
+    id: authId,
+    role: 'student',
+    full_name: person!.full_name,
+    nis: person!.id_as_written,
+    ...(password ? { needs_password_change: true } : {}),
+  }, { onConflict: 'id' })
+  if (profileError) return { error: `${nis}: ${profileError.message}` }
+
+  return password ? { password } : { existing: true }
+}
+
 export async function createStudent(formData: FormData) {
-  const { error: authError, supabase } = await requireAdmin()
+  const { error: authError } = await requireAdmin()
   if (authError) return { error: authError }
 
   const fullName = formData.get('fullName')?.toString().trim()
   const nis = formData.get('nis')?.toString().trim()
-  
   if (!fullName || fullName.length < 2 || fullName.length > 100) return { error: 'Full name must be between 2 and 100 characters.' }
   if (!nis || nis.length < 3 || nis.length > 20) return { error: 'NIS must be between 3 and 20 characters.' }
-  
-  // Revert back to using NIS as the initial password
-  const password = nis
 
-  // We use nis@athirah.bone as the dummy email to satisfy Supabase Auth requirements
-  const email = `${nis}@athirah.bone`
-
-  const adminSupabase = createAdminClient()
-
-  const { data: authData, error: signUpError } = await adminSupabase.auth.admin.createUser({
-    email,
-    password,
-    email_confirm: true,
-    user_metadata: {
-      full_name: fullName,
-    }
-  })
-
-  if (signUpError) {
-    return { error: signUpError.message }
-  }
-
-  if (authData.user) {
-    const { error: profileError } = await supabase.from('profiles').insert({
-      id: authData.user.id,
-      role: 'student',
-      full_name: fullName,
-      nis: nis,
-      needs_password_change: true
-    })
-
-    if (profileError) {
-      await adminSupabase.auth.admin.deleteUser(authData.user.id)
-      return { error: profileError.message }
-    }
-  }
+  const res = await addOne(fullName, nis)
+  if (res.error) return { error: res.error }
 
   revalidatePath('/admin/students')
   revalidatePath('/login')
-  return { password } // Return the generated password to the client
+  // password is undefined when the student already had an href.institute login (they keep their password)
+  return { password: res.password, existing: res.existing === true }
 }
 
+/** Takes the student off Track. Their login, other apps and Track history are kept. */
 export async function deleteStudent(formData: FormData) {
-  const { error: authError, supabase } = await requireAdmin()
+  const { error: authError } = await requireAdmin()
   if (authError) throw new Error(authError)
 
   const id = formData.get('id')?.toString().trim()
-  
   if (!id) throw new Error('Student ID is required')
 
-  // SECURITY FIX: Also delete from auth.users to prevent orphaned accounts
-  const adminSupabase = createAdminClient()
-  const { error: authDeleteError } = await adminSupabase.auth.admin.deleteUser(id)
-  
-  if (authDeleteError) {
-    throw new Error(`Failed to delete auth user: ${authDeleteError.message}`)
-  }
+  const admin = createAdminClient()
+  const { error } = await admin.from('profiles').update({ role: 'removed' }).eq('id', id).eq('role', 'student')
+  if (error) throw new Error(error.message)
 
-  const { error } = await supabase.from('profiles').delete().eq('id', id)
-  
-  if (error) {
-    throw new Error(error.message)
-  }
+  const core = admin.schema('core')
+  const { data: person } = await core.from('people').select('id').eq('auth_user_id', id).maybeSingle()
+  if (person) await core.from('app_access').delete().eq('person_id', person.id).eq('app', 'track')
 
   revalidatePath('/admin/students')
   revalidatePath('/login')
 }
 
+/** Resets the student's shared login (used by all apps) to their NIS; they must change it at next sign-in. */
 export async function updateStudentPassword(formData: FormData) {
   const { error: authError, supabase } = await requireAdmin()
   if (authError) return { error: authError }
 
   const id = formData.get('id') as string
+  const { data: profile, error: profileFetchError } = await supabase.from('profiles').select('nis').eq('id', id).single()
+  if (profileFetchError || !profile?.nis) return { error: 'Failed to retrieve student NIS.' }
 
-  // Fetch the student's NIS
-  const { data: profile, error: profileFetchError } = await supabase
-    .from('profiles')
-    .select('nis')
-    .eq('id', id)
-    .single()
-
-  if (profileFetchError || !profile?.nis) {
-    return { error: 'Failed to retrieve student NIS.' }
-  }
-
-  // Revert back to using NIS as the reset password
-  const newPassword = profile.nis
-
-  const adminSupabase = createAdminClient()
-
-  const { error } = await adminSupabase.auth.admin.updateUserById(id, {
-    password: newPassword
+  const newPassword = startingPassword(profile.nis)
+  const admin = createAdminClient()
+  const { data: current } = await admin.auth.admin.getUserById(id)
+  const { error } = await admin.auth.admin.updateUserById(id, {
+    password: newPassword,
+    app_metadata: { ...(current?.user?.app_metadata ?? {}), must_change_password: true },
   })
+  if (error) return { error: error.message }
 
-  if (error) {
-    return { error: error.message }
-  }
-
-  await supabase.from('profiles').update({ needs_password_change: true }).eq('id', id)
-
+  await admin.from('profiles').update({ needs_password_change: true }).eq('id', id)
   return { success: true, password: newPassword }
 }
 
 export async function bulkCreateStudents(students: { fullName: string, nis: string }[]) {
-  const { error: authError, supabase } = await requireAdmin()
+  const { error: authError } = await requireAdmin()
   if (authError) return { successCount: 0, errors: [authError] }
 
   if (!Array.isArray(students)) return { successCount: 0, errors: ['Invalid input format'] }
   if (students.length === 0) return { successCount: 0, errors: ['No students provided'] }
   if (students.length > 500) return { successCount: 0, errors: ['Maximum 500 students allowed per batch'] }
 
-  // SECURITY FIX: Use the centralized service-role admin client
-  const adminSupabase = createAdminClient()
-
   let successCount = 0
-  const errors = []
-
+  const errors: string[] = []
   for (const student of students) {
-    const email = `${student.nis}@athirah.bone`
-    
-    // 1. Create Auth User using admin API
-    const { data: authData, error: signUpError } = await adminSupabase.auth.admin.createUser({
-      email,
-      password: student.nis,
-      email_confirm: true,
-      user_metadata: { full_name: student.fullName }
-    })
-
-    if (signUpError) {
-      errors.push(`Row failed for NIS ${student.nis}: ${signUpError.message}`)
-      continue
-    }
-
-    // 2. Create Profile
-    if (authData.user) {
-      const { error: profileError } = await supabase.from('profiles').insert({
-        id: authData.user.id,
-        role: 'student',
-        full_name: student.fullName,
-        nis: student.nis,
-        needs_password_change: true
-      })
-
-      if (profileError) {
-        // Cleanup orphaned auth user
-        await adminSupabase.auth.admin.deleteUser(authData.user.id)
-        errors.push(`Profile creation failed for NIS ${student.nis}: ${profileError.message}`)
-      } else {
-        successCount++
-      }
-    }
+    const res = await addOne(String(student.fullName ?? '').trim(), String(student.nis ?? '').trim())
+    if (res.error) errors.push(res.error)
+    else successCount++
   }
 
   revalidatePath('/admin/students')
@@ -197,43 +156,23 @@ export async function bulkCreateStudents(students: { fullName: string, nis: stri
   return { successCount, errors }
 }
 
+/** Takes every student off Track (logins, other apps and history are kept). */
 export async function deleteAllStudents() {
-  const { error: authError, supabase } = await requireAdmin()
+  const { error: authError } = await requireAdmin()
   if (authError) throw new Error(authError)
 
-  const adminSupabase = createAdminClient()
+  const admin = createAdminClient()
+  const { data: students, error: fetchError } = await admin.from('profiles').select('id').eq('role', 'student')
+  if (fetchError) throw new Error(`Failed to fetch students: ${fetchError.message}`)
 
-  // Fetch all students
-  const { data: students, error: fetchError } = await supabase
-    .from('profiles')
-    .select('id')
-    .eq('role', 'student')
-
-  if (fetchError) {
-    throw new Error(`Failed to fetch students: ${fetchError.message}`)
-  }
-
-  if (students && students.length > 0) {
-    // Delete auth users in parallel chunks to prevent timeouts
-    const chunkSize = 50
-    for (let i = 0; i < students.length; i += chunkSize) {
-      const chunk = students.slice(i, i + chunkSize)
-      await Promise.all(
-        chunk.map(async (student) => {
-          const { error: authDeleteError } = await adminSupabase.auth.admin.deleteUser(student.id)
-          if (authDeleteError) {
-            console.error(`Failed to delete auth user ${student.id}: ${authDeleteError.message}`)
-          }
-        })
-      )
-    }
-  }
-
-  // Delete all student profiles
-  const { error } = await supabase.from('profiles').delete().eq('role', 'student')
-  
-  if (error) {
-    throw new Error(error.message)
+  const ids = (students ?? []).map((s: { id: string }) => s.id)
+  if (ids.length) {
+    const { error } = await admin.from('profiles').update({ role: 'removed' }).in('id', ids)
+    if (error) throw new Error(error.message)
+    const core = admin.schema('core')
+    const { data: people } = await core.from('people').select('id').in('auth_user_id', ids)
+    const personIds = (people ?? []).map((p: { id: string }) => p.id)
+    if (personIds.length) await core.from('app_access').delete().eq('app', 'track').eq('role', 'student').in('person_id', personIds)
   }
 
   revalidatePath('/admin/students')

@@ -47,6 +47,11 @@ export async function changePassword(formData: FormData) {
     return { error: profileError.message }
   }
 
+  // The shared href.institute login: the other apps should not ask again either.
+  await adminSupabase.auth.admin.updateUserById(user.id, {
+    app_metadata: { ...(user.app_metadata ?? {}), must_change_password: false },
+  })
+
   // SECURITY FIX: Removed cookie-setting for needs-password-change.
   // The middleware now always queries the database for this value,
   // so no client-side cookie is needed.

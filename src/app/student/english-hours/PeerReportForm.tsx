@@ -28,8 +28,7 @@ export function PeerReportForm({ students }: any) {
   }, [])
 
   const filteredStudents = students.filter((s: any) => 
-    s.full_name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    s.nis.toLowerCase().includes(searchTerm.toLowerCase())
+    s.full_name.toLowerCase().includes(searchTerm.toLowerCase())
   )
 
   const selectedStudent = students.find((s: any) => s.id === selectedStudentId)
@@ -115,12 +114,12 @@ export function PeerReportForm({ students }: any) {
                     key={s.id} 
                     onClick={() => {
                       setSelectedStudentId(s.id)
-                      setSearchTerm(`${s.full_name} (${s.nis})`)
+                      setSearchTerm(s.full_name)
                       setIsDropdownOpen(false)
                     }}
                     className={`px-4 py-3 cursor-pointer text-sm transition-colors ${selectedStudentId === s.id ? 'bg-purple-600/20 text-purple-400' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
                   >
-                    {s.full_name} <span className="text-slate-500 ml-1">({s.nis})</span>
+                    {s.full_name}
                   </li>
                 ))
               ) : (

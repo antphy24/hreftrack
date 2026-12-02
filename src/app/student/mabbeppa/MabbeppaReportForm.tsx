@@ -57,7 +57,7 @@ export function MabbeppaReportForm({ assignments, indicators }: any) {
           <option value="">Choose...</option>
           {assignments.map((a: any) => (
             <option key={a.id} value={a.id}>
-              {a.area?.name} - {a.cleaner?.full_name} ({a.cleaner?.nis})
+              {a.area?.name} - {a.cleaner?.full_name}
             </option>
           ))}
         </select>

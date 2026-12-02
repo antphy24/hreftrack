@@ -23,7 +23,9 @@ export function AddStudentForm() {
       if (res?.error) {
         setError(res.error)
       } else {
-        setAlertMessage('Student created successfully! Their initial password is their NIS.')
+        setAlertMessage(res?.existing
+          ? 'Student added to Track. They already have an href.institute login, so they sign in with their NIS and their current password.'
+          : `Student added! Their first password is ${res?.password} (their NIS, digits only). They must change it at first sign-in.`)
         setIsOpen(false)
       }
     } catch {

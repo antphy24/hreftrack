@@ -8,6 +8,8 @@ export function createClient() {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      // Track's tables live in schema "track" of the shared href-school project.
+      db: { schema: 'track' as any },
       cookies: {
         get(name: string) {
           return cookieStore.get(name)?.value

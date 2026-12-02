@@ -26,7 +26,7 @@ export default function StudentMabbeppaPage() {
         supabase.from('mabbeppa_assignments').select(`
           id, area_id, student_id,
           area:mabbeppa_areas(name),
-          cleaner:profiles!mabbeppa_assignments_student_id_fkey(full_name, nis)
+          cleaner:profiles!mabbeppa_assignments_student_id_fkey(full_name)
         `).eq('reporter_id', user.id),
         supabase.from('mabbeppa_indicators').select('*').order('created_at', { ascending: false })
       ])

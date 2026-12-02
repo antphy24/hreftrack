@@ -3,82 +3,58 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
+import { loginEmailOf } from '@/lib/login-id'
 
-export async function login(formData: FormData) {
+/** Signs in with the shared href.institute login, then sends the person to their side of Track. */
+async function signInAndRoute(email: string, password: string, wrongMessage: string) {
   const supabase = createClient()
+  const { error, data } = await supabase.auth.signInWithPassword({ email, password })
+  if (error || !data.user) return { error: wrongMessage }
 
-  const email = formData.get('email')?.toString().trim()
-  const password = formData.get('password')?.toString()
-
-  if (!email || !password) {
-    return { error: 'Please enter both email and password' }
-  }
-
-  const { error, data } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  })
-
-  if (error) {
-    return { error: error.message }
-  }
-
-  // Fetch role to redirect correctly
+  // Role comes from the database (track.profiles), never from cookies.
   const { data: profile } = await supabase
     .from('profiles')
-    .select('role')
+    .select('role, needs_password_change')
     .eq('id', data.user.id)
     .single()
 
-  if (!profile) {
-    return { error: 'No profile found. Please ensure the admin profile is inserted in the database via SQL.' }
+  if (!profile || profile.role === 'removed') {
+    await supabase.auth.signOut()
+    return { error: 'This account does not have access to HreF Track. Ask your teacher.' }
   }
 
-  // SECURITY FIX: Removed cookie-setting for user-role.
-  // The middleware now always queries the database for role verification.
-
-  if (profile.role === 'admin') {
-    redirect('/admin/dashboard')
-  } else {
-    redirect('/student/dashboard')
-  }
+  if (profile.role === 'admin') redirect('/admin/dashboard')
+  if (profile.needs_password_change) redirect('/student/change-password')
+  redirect('/student/dashboard')
 }
 
+/** Admin tab: NIK (e.g. 2024 01 098) or an email address. */
+export async function login(formData: FormData) {
+  const id = formData.get('email')?.toString().trim()
+  const password = formData.get('password')?.toString()
+  if (!id || !password) return { error: 'Please enter your NIK and password' }
+  return signInAndRoute(loginEmailOf(id), password, 'Wrong NIK or password')
+}
+
+/** Student tab: the name picked from the list (pid), or a typed NIS. */
 export async function studentLogin(formData: FormData) {
-  const nis = formData.get('nis') as string
-  const password = formData.get('password') as string
-  
-  if (!nis) return { error: 'Please enter your NIS' }
+  const pid = formData.get('pid')?.toString()
+  const nis = formData.get('nis')?.toString().trim()
+  const password = formData.get('password')?.toString()
+
+  if (!pid && !nis) return { error: 'Please choose your name or type your NIS' }
   if (!password) return { error: 'Please enter your password' }
 
-  // 1. Get student's email by NIS
-  const adminClient = createAdminClient()
-  const { data: profiles, error: profileError } = await adminClient
-    .from('profiles')
-    .select('id')
-    .eq('nis', nis)
-    .eq('role', 'student')
-    .single()
-
-  if (profileError || !profiles) {
-    return { error: 'Invalid NIS or password' }
+  let email: string
+  if (nis) {
+    email = loginEmailOf(nis)
+  } else {
+    // The list only holds names and ids; the login email is looked up here, on the server.
+    const adminClient = createAdminClient()
+    const { data: authUser, error } = await adminClient.auth.admin.getUserById(pid!)
+    if (error || !authUser?.user?.email) return { error: 'Wrong name or password' }
+    email = authUser.user.email
   }
 
-  const { data: authUser, error: authError } = await adminClient.auth.admin.getUserById(profiles.id)
-  if (authError || !authUser?.user?.email) {
-    return { error: 'Invalid NIS or password' }
-  }
-
-  // 2. Log them in using standard client to set cookies
-  const supabase = createClient()
-  const { error: signInError } = await supabase.auth.signInWithPassword({
-    email: authUser.user.email,
-    password: password,
-  })
-
-  if (signInError) return { error: 'Invalid NIS or password' }
-  
-  // SECURITY FIX: Removed cookie-setting for user-role.
-  // The middleware now always queries the database for role verification.
-  redirect('/student/dashboard')
+  return signInAndRoute(email, password, nis ? 'Wrong NIS or password' : 'Wrong name or password')
 }

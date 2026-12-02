@@ -48,7 +48,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
               <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{student.full_name}</td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{student.nis}</td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
-                <span className="bg-slate-100 px-2 py-1 rounded text-xs font-mono">{student.nis}@athirah.bone</span>
+                <span className="bg-slate-100 px-2 py-1 rounded text-xs font-mono">href.institute login: NIS {student.nis}</span>
               </td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                 {new Date(student.created_at).toLocaleDateString()}
@@ -58,7 +58,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
                   <ResetPasswordForm studentId={student.id} studentName={student.full_name} />
                   <form action={deleteStudent}>
                     <input type="hidden" name="id" value={student.id} />
-                    <DeleteFormButton title="Delete Student" description={`Are you sure you want to delete ${student.full_name}? This action cannot be undone.`} />
+                    <DeleteFormButton title="Remove from Track" description={`Remove ${student.full_name} from HreF Track? Their Track history is kept, and their login still works in the other href.institute apps.`} />
                   </form>
                 </div>
               </td>
@@ -129,10 +129,10 @@ export default function StudentsPage({ searchParams }: { searchParams: { page?: 
         <div className="flex items-center space-x-3">
           <form action={deleteAllStudents}>
             <DeleteFormButton 
-              title="Delete All Students" 
-              description="Are you sure you want to delete all students? This action cannot be undone and will permanently remove all student accounts."
+              title="Remove All Students" 
+              description="Remove every student from HreF Track? Their Track history is kept, and their logins still work in the other href.institute apps. Add them back one by one or with Bulk Add."
               className="flex items-center space-x-2 bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-red-200"
-              icon={<><Trash2 className="w-4 h-4" /><span>Delete All</span></>}
+              icon={<><Trash2 className="w-4 h-4" /><span>Remove All</span></>}
             />
           </form>
           <BulkAddStudentsForm />

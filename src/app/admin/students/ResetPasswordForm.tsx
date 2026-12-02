@@ -26,7 +26,7 @@ export function ResetPasswordForm({ studentId, studentName }: { studentId: strin
         setError(res.error)
       } else if (res?.success) {
         setSuccess(true)
-        setAlertMessage('Password reset successfully! Their password is now their NIS.')
+        setAlertMessage(`Password reset. It is now ${res.password} (their NIS, digits only) for all href.institute apps, and they must change it at next sign-in.`)
         setIsOpen(false)
         setSuccess(false)
       }
@@ -59,7 +59,7 @@ export function ResetPasswordForm({ studentId, studentName }: { studentId: strin
         description={
           <div className="space-y-4">
             <p>
-              Are you sure you want to reset <span className="font-semibold text-slate-800 dark:text-white">{studentName}</span>'s password to their NIS?
+              Are you sure you want to reset <span className="font-semibold text-slate-800 dark:text-white">{studentName}</span>'s password to their NIS? This is their href.institute login, so it changes for all apps.
             </p>
             {error && (
               <div className="p-3 rounded-lg bg-red-50 text-red-600 text-sm font-medium border border-red-100">
