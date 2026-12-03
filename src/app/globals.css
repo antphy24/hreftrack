@@ -2,22 +2,198 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * HREF semantic tokens for Tailwind 3.
+ * Values are HSL channels because tailwind.config.ts wraps them with hsl().
+ * Track retains its blue + emerald identity and its distinct admin/student shells.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --background: 210 20% 98%;
+  --foreground: 222 24% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 24% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 24% 13%;
+
+  --brand: 221 83% 53%;
+  --brand-foreground: 0 0% 100%;
+  --brand-secondary: 160 84% 39%;
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+
+  --secondary: 210 20% 94%;
+  --secondary-foreground: 222 24% 16%;
+  --muted: 210 20% 94%;
+  --muted-foreground: 218 11% 43%;
+  --accent: 210 20% 94%;
+  --accent-foreground: 222 24% 16%;
+  --selection: 221 70% 94%;
+
+  --destructive: 4 66% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --success: 160 84% 32%;
+  --success-soft: 152 45% 93%;
+  --success-foreground: 160 70% 24%;
+  --warning: 36 78% 43%;
+  --warning-soft: 42 85% 93%;
+  --warning-foreground: 30 75% 27%;
+  --danger: 4 66% 48%;
+  --danger-soft: 4 70% 95%;
+  --danger-foreground: 4 58% 37%;
+  --info: 202 78% 40%;
+  --info-soft: 199 70% 93%;
+  --info-foreground: 202 72% 29%;
+
+  --border: 216 18% 88%;
+  --input: 216 18% 84%;
+  --ring: 221 83% 53%;
+  --code: 216 20% 96%;
+  --code-foreground: 222 24% 16%;
+
+  --chart-1: 221 83% 53%;
+  --chart-2: 160 84% 39%;
+  --chart-3: 262 60% 58%;
+  --chart-4: 36 78% 52%;
+  --chart-5: 197 72% 48%;
+
+  --sidebar: 222 47% 11%;
+  --sidebar-foreground: 214 32% 91%;
+  --sidebar-primary: 221 83% 65%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 217 33% 17%;
+  --sidebar-accent-foreground: 210 40% 98%;
+  --sidebar-border: 217 28% 20%;
+  --sidebar-ring: 221 83% 65%;
+
+  --radius: 0.75rem;
+  --motion-fast: 120ms;
+  --motion-standard: 150ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Follow the operating system by default. Explicit .light/.dark classes win. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not(.light):not(.dark) {
+    color-scheme: dark;
+    --background: 222 24% 9%;
+    --foreground: 210 20% 94%;
+    --card: 222 22% 12%;
+    --card-foreground: 210 20% 94%;
+    --popover: 222 22% 12%;
+    --popover-foreground: 210 20% 94%;
+    --secondary: 217 22% 18%;
+    --secondary-foreground: 210 20% 94%;
+    --muted: 217 22% 18%;
+    --muted-foreground: 215 15% 67%;
+    --accent: 217 22% 18%;
+    --accent-foreground: 210 20% 94%;
+    --selection: 221 35% 24%;
+    --destructive: 4 68% 62%;
+    --destructive-foreground: 222 24% 9%;
+    --success: 155 55% 57%;
+    --success-soft: 158 30% 18%;
+    --success-foreground: 152 55% 75%;
+    --warning: 38 80% 64%;
+    --warning-soft: 35 35% 19%;
+    --warning-foreground: 40 80% 78%;
+    --danger: 4 68% 62%;
+    --danger-soft: 4 30% 20%;
+    --danger-foreground: 4 75% 78%;
+    --info: 198 75% 66%;
+    --info-soft: 202 35% 19%;
+    --info-foreground: 198 75% 80%;
+    --border: 217 18% 23%;
+    --input: 217 18% 29%;
+    --ring: 221 85% 70%;
+    --code: 222 24% 7%;
+    --code-foreground: 210 20% 91%;
+    --chart-1: 221 85% 70%;
+    --chart-2: 155 55% 57%;
+    --chart-3: 262 70% 73%;
+    --chart-4: 38 80% 64%;
+    --chart-5: 198 75% 66%;
+    --sidebar: 222 26% 8%;
+    --sidebar-foreground: 214 25% 90%;
+    --sidebar-primary: 221 85% 70%;
+    --sidebar-primary-foreground: 222 24% 9%;
+    --sidebar-accent: 217 22% 16%;
+    --sidebar-accent-foreground: 210 20% 94%;
+    --sidebar-border: 217 18% 19%;
+    --sidebar-ring: 221 85% 70%;
   }
 }
 
+:root.dark,
+.dark {
+  color-scheme: dark;
+  --background: 222 24% 9%;
+  --foreground: 210 20% 94%;
+  --card: 222 22% 12%;
+  --card-foreground: 210 20% 94%;
+  --popover: 222 22% 12%;
+  --popover-foreground: 210 20% 94%;
+  --secondary: 217 22% 18%;
+  --secondary-foreground: 210 20% 94%;
+  --muted: 217 22% 18%;
+  --muted-foreground: 215 15% 67%;
+  --accent: 217 22% 18%;
+  --accent-foreground: 210 20% 94%;
+  --selection: 221 35% 24%;
+  --destructive: 4 68% 62%;
+  --destructive-foreground: 222 24% 9%;
+  --success: 155 55% 57%;
+  --success-soft: 158 30% 18%;
+  --success-foreground: 152 55% 75%;
+  --warning: 38 80% 64%;
+  --warning-soft: 35 35% 19%;
+  --warning-foreground: 40 80% 78%;
+  --danger: 4 68% 62%;
+  --danger-soft: 4 30% 20%;
+  --danger-foreground: 4 75% 78%;
+  --info: 198 75% 66%;
+  --info-soft: 202 35% 19%;
+  --info-foreground: 198 75% 80%;
+  --border: 217 18% 23%;
+  --input: 217 18% 29%;
+  --ring: 221 85% 70%;
+  --code: 222 24% 7%;
+  --code-foreground: 210 20% 91%;
+  --chart-1: 221 85% 70%;
+  --chart-2: 155 55% 57%;
+  --chart-3: 262 70% 73%;
+  --chart-4: 38 80% 64%;
+  --chart-5: 198 75% 66%;
+  --sidebar: 222 26% 8%;
+  --sidebar-foreground: 214 25% 90%;
+  --sidebar-primary: 221 85% 70%;
+  --sidebar-primary-foreground: 222 24% 9%;
+  --sidebar-accent: 217 22% 16%;
+  --sidebar-accent-foreground: 210 20% 94%;
+  --sidebar-border: 217 18% 19%;
+  --sidebar-ring: 221 85% 70%;
+}
+
+:root.light,
+.light {
+  color-scheme: light;
+}
+
+/* Keep page defaults semantic; existing role-specific shells remain untouched. */
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: hsl(var(--foreground));
+  background: hsl(var(--background));
   font-family: Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  color: hsl(var(--foreground));
+  background: hsl(var(--selection));
 }
 
 @layer utilities {
@@ -32,18 +208,34 @@ body {
   }
 }
 
-/* Custom Scrollbar */
+/* Token-aware scrollbar styling for both workspace themes. */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.45) transparent;
+}
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.5); 
+  background: transparent;
   border-radius: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(51, 65, 85, 0.8); 
+  background: hsl(var(--muted-foreground) / 0.45);
   border-radius: 8px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(71, 85, 105, 1); 
+  background: hsl(var(--primary));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
