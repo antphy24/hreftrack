@@ -6,7 +6,7 @@ HreF Track adopts the shared HREF semantic design contract while retaining the e
 
 - **Identity:** hybrid. Shared semantic neutrals, typography, spacing, radii, focus, motion, and status roles; retain blue as the primary brand and emerald as the secondary brand accent.
 - **Theme:** system preference by default for semantic page surfaces; explicit `.light` and `.dark` root classes are supported as overrides.
-- **Shell:** preserve the existing role-specific shells. Admin remains its light management workspace; student remains its dark student workspace. This foundation does not unify or redesign those shells.
+- **Shell:** preserve distinct role-specific workspaces. Admin remains light and student remains dark. Desktop keeps the persistent sidebar; mobile uses a compact top bar with a native disclosure navigation menu and responsive content spacing.
 - **Components:** keep the current Tailwind 3 utilities, Lucide icons, and existing component patterns. No component-library migration.
 
 ## Semantic roles
@@ -39,7 +39,7 @@ Prefer semantic utilities such as `bg-background`, `bg-card`, `text-foreground`,
 
 ## Implementation boundaries
 
-- This foundation is a token and utility-mapping change, not a screen redesign.
+- This foundation adds semantic tokens and responsive navigation behavior to the existing role-specific shells; it is not a full screen redesign.
 - Do not change authentication, authorization, Supabase queries, database schema, student data, or business behavior.
 - Do not inspect or modify environment files, student records, exports, or private datasets.
 - Keep changes incremental and reviewable. Work on one screen group at a time after the foundation is validated.
