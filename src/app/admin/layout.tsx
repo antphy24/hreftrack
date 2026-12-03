@@ -40,7 +40,10 @@ function AdminNavigation({ mobile = false }: { mobile?: boolean }) {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh w-full bg-slate-50 text-slate-900 md:h-dvh md:min-h-0">
+    <div
+      className="flex min-h-dvh w-full bg-slate-50 text-slate-900 md:h-dvh md:min-h-0"
+      style={{ colorScheme: 'light' }}
+    >
       <aside className="hidden w-64 shrink-0 flex-col bg-slate-900 text-slate-300 shadow-xl md:flex">
         <div className="flex h-16 shrink-0 items-center border-b border-slate-800 px-6">
           <Logo />
