@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { LayoutDashboard, Users, CheckSquare, MessageSquare, ClipboardList, HeartHandshake, Menu } from 'lucide-react'
 import { SignOutButton } from '@/components/SignOutButton'
 import { Logo } from '@/components/Logo'
+import { HrefAppsLink } from '@/components/HrefAppsLink'
 
 const navLinkClass = 'flex items-center rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-slate-800 hover:text-white'
 
@@ -45,8 +46,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       style={{ colorScheme: 'light' }}
     >
       <aside className="hidden w-64 shrink-0 flex-col bg-slate-900 text-slate-300 shadow-xl md:flex">
-        <div className="flex h-16 shrink-0 items-center border-b border-slate-800 px-6">
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-800 px-6">
           <Logo />
+          <HrefAppsLink className="text-slate-300" />
         </div>
         <AdminNavigation />
         <div className="border-t border-slate-800 p-4">
@@ -56,8 +58,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
 
       <main className="flex min-h-dvh min-w-0 flex-1 flex-col overflow-hidden md:min-h-0">
         <header className="relative z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-sm sm:px-6 md:px-8">
-          <div className="md:hidden">
+          <div className="flex items-center gap-3 md:hidden">
             <Logo />
+            <HrefAppsLink className="h-10 w-10 text-slate-700 hover:bg-slate-100" />
           </div>
           <h1 className="hidden text-xl font-semibold text-slate-800 md:block">Admin Dashboard</h1>
           <details className="group relative md:hidden">
