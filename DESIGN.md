@@ -48,3 +48,11 @@ Prefer semantic utilities such as `bg-background`, `bg-card`, `text-foreground`,
 ## Theme behavior
 
 System preference sets the default semantic palette when neither `.light` nor `.dark` is applied to the root element. Explicit root classes take precedence. The current role-specific shells include intentionally fixed slate surfaces; these remain unchanged in this foundation.
+
+
+## HreF app launcher shell extension
+
+- Both the admin and student shells expose a compact `All HreF apps` icon link beside the existing HreF Track logo in the desktop sidebar and mobile top bar.
+- The link returns to `https://href.institute`, where the authenticated Portal app grid remains the central app launcher and applies its existing access filtering.
+- Preserve the distinct light admin and dark student shell treatments, role-specific navigation, mobile disclosure menus, and sign-out confirmation behavior.
+- This is a cross-app navigation link only; do not change Track authentication, authorization, role routing, or workspace structure.
