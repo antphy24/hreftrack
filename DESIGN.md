@@ -1,0 +1,50 @@
+# HREF Design System — HreF Track
+
+HreF Track adopts the shared HREF semantic design contract while retaining the existing blue/emerald identity and its separate admin and student workspace treatments.
+
+## Decisions
+
+- **Identity:** hybrid. Shared semantic neutrals, typography, spacing, radii, focus, motion, and status roles; retain blue as the primary brand and emerald as the secondary brand accent.
+- **Theme:** system preference by default for semantic page surfaces; explicit `.light` and `.dark` root classes are supported as overrides.
+- **Shell:** preserve the existing role-specific shells. Admin remains its light management workspace; student remains its dark student workspace. This foundation does not unify or redesign those shells.
+- **Components:** keep the current Tailwind 3 utilities, Lucide icons, and existing component patterns. No component-library migration.
+
+## Semantic roles
+
+CSS variables use HSL channel values because the Tailwind 3 config wraps them with `hsl(var(--token))`.
+
+- `--brand` / `--brand-foreground`: Track's blue identity.
+- `--brand-secondary`: Track's existing emerald identity accent.
+- `--primary`: compatibility alias to the brand pair for existing shadcn-style utilities.
+- `--accent` and `--selection`: neutral hover and selection surfaces, not brand colors.
+- `--success`, `--warning`, `--danger`, and `--info`: semantic status roles.
+- `--background`, `--card`, `--popover`, `--muted`, `--border`, and `--ring`: semantic surfaces and interaction states.
+- `--sidebar` family: optional semantic roles for future gradual shell adoption; existing role-specific sidebar classes remain unchanged.
+
+Prefer semantic utilities such as `bg-background`, `bg-card`, `text-foreground`, `border-border`, `bg-brand`, and `bg-accent` when touching components. Avoid introducing new literal colors in new UI.
+
+## Typography and density
+
+- Keep the existing Geist Sans and Geist Mono font files and current font setup.
+- Use a consistent 4px spacing rhythm, compact readable type, border-first surfaces, and restrained shadows.
+- Keep motion short and purposeful; respect reduced-motion preferences.
+
+## Specialist and role-specific surfaces to preserve
+
+- Admin management navigation, student management, counseling, and reporting workflows.
+- Student dashboard, Mabbeppa reports, Action Plan, and English Hours.
+- Existing blue/emerald logo identity and status distinctions.
+- Supabase authentication, role access, and data flows.
+- Responsive layouts and current navigation behavior.
+
+## Implementation boundaries
+
+- This foundation is a token and utility-mapping change, not a screen redesign.
+- Do not change authentication, authorization, Supabase queries, database schema, student data, or business behavior.
+- Do not inspect or modify environment files, student records, exports, or private datasets.
+- Keep changes incremental and reviewable. Work on one screen group at a time after the foundation is validated.
+- Capture before/after screenshots at mobile and desktop widths for later visual refinements.
+
+## Theme behavior
+
+System preference sets the default semantic palette when neither `.light` nor `.dark` is applied to the root element. Explicit root classes take precedence. The current role-specific shells include intentionally fixed slate surfaces; these remain unchanged in this foundation.
