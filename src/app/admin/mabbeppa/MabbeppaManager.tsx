@@ -104,7 +104,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`px-6 py-4 text-sm font-medium capitalize transition-colors whitespace-nowrap ${
-              activeTab === tab ? 'border-b-2 border-blue-500 text-blue-600' : 'text-slate-500 hover:text-slate-700'
+              activeTab === tab ? 'border-b-2 border-brand-500 text-brand-600' : 'text-slate-500 hover:text-slate-700'
             }`}
           >
             {tab}
@@ -117,8 +117,8 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
               <form action={addArea} className="flex gap-4 w-full md:w-auto flex-1">
-                <input type="text" name="name" placeholder="New Area Name" required className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium whitespace-nowrap">Add Area</button>
+                <input type="text" name="name" placeholder="New Area Name" required className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium whitespace-nowrap">Add Area</button>
               </form>
               <div className="flex items-center gap-2">
                 <button 
@@ -137,15 +137,15 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                   {editingArea === a.id ? (
                     <form action={(formData) => { updateArea(formData).then(() => setEditingArea(null)) }} className="flex w-full gap-2 items-center">
                       <input type="hidden" name="id" value={a.id} />
-                      <input type="text" name="name" defaultValue={a.name} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" autoFocus />
-                      <button type="submit" className="p-1.5 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200"><Check className="w-4 h-4" /></button>
+                      <input type="text" name="name" defaultValue={a.name} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
+                      <button type="submit" className="p-1.5 bg-brand-100 text-brand-700 rounded-lg hover:bg-brand-200"><Check className="w-4 h-4" /></button>
                       <button type="button" onClick={() => setEditingArea(null)} className="p-1.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200"><X className="w-4 h-4" /></button>
                     </form>
                   ) : (
                     <>
                       <span className="font-medium">{a.name}</span>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => setEditingArea(a.id)} className="text-blue-500 hover:bg-blue-50 p-2 rounded"><Edit2 className="w-4 h-4" /></button>
+                        <button onClick={() => setEditingArea(a.id)} className="text-brand-500 hover:bg-brand-50 p-2 rounded"><Edit2 className="w-4 h-4" /></button>
                         <form action={deleteArea}>
                           <input type="hidden" name="id" value={a.id} />
                           <DeleteFormButton title="Delete Area" description={`Are you sure you want to delete "${a.name}"? This action cannot be undone.`} />
@@ -162,8 +162,8 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
         {activeTab === 'indicators' && (
           <div className="space-y-6">
             <form action={addIndicator} className="flex gap-4">
-              <input type="text" name="label" placeholder="New Indicator Label" required className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
-              <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium">Add Indicator</button>
+              <input type="text" name="label" placeholder="New Indicator Label" required className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium">Add Indicator</button>
             </form>
             <ul className="divide-y divide-slate-100 border rounded-lg">
               {indicators.map((i: any) => (
@@ -171,15 +171,15 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                   {editingIndicator === i.id ? (
                     <form action={(formData) => { updateIndicator(formData).then(() => setEditingIndicator(null)) }} className="flex w-full gap-2 items-center">
                       <input type="hidden" name="id" value={i.id} />
-                      <input type="text" name="label" defaultValue={i.label} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" autoFocus />
-                      <button type="submit" className="p-1.5 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200"><Check className="w-4 h-4" /></button>
+                      <input type="text" name="label" defaultValue={i.label} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
+                      <button type="submit" className="p-1.5 bg-brand-100 text-brand-700 rounded-lg hover:bg-brand-200"><Check className="w-4 h-4" /></button>
                       <button type="button" onClick={() => setEditingIndicator(null)} className="p-1.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200"><X className="w-4 h-4" /></button>
                     </form>
                   ) : (
                     <>
                       <span className="font-medium">{i.label}</span>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => setEditingIndicator(i.id)} className="text-blue-500 hover:bg-blue-50 p-2 rounded"><Edit2 className="w-4 h-4" /></button>
+                        <button onClick={() => setEditingIndicator(i.id)} className="text-brand-500 hover:bg-brand-50 p-2 rounded"><Edit2 className="w-4 h-4" /></button>
                         <form action={deleteIndicator}>
                           <input type="hidden" name="id" value={i.id} />
                           <DeleteFormButton title="Delete Indicator" description={`Are you sure you want to delete "${i.label}"?`} />
@@ -241,7 +241,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                 />
               </div>
               <div className="pt-2 w-full">
-                <button type="submit" disabled={selectedCleaners.length === 0 || !selectedArea || !selectedReporter} className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium h-[42px] disabled:opacity-50">Assign</button>
+                <button type="submit" disabled={selectedCleaners.length === 0 || !selectedArea || !selectedReporter} className="w-full px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium h-[42px] disabled:opacity-50">Assign</button>
               </div>
             </form>
             <div className="overflow-x-auto border rounded-lg">
@@ -298,7 +298,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                       <td className="px-4 py-3 text-sm whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
                       <td className="px-4 py-3 text-sm">{log.mabbeppa_areas?.name}</td>
                       <td className="px-4 py-3 text-sm">{log.cleaner?.full_name}</td>
-                      <td className="px-4 py-3 text-sm font-medium text-blue-600">{log.mabbeppa_indicators?.label}</td>
+                      <td className="px-4 py-3 text-sm font-medium text-brand-600">{log.mabbeppa_indicators?.label}</td>
                       <td className="px-4 py-3 text-sm">{log.reporter?.full_name}</td>
                     </tr>
                   ))}
@@ -322,7 +322,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                 <em>Note: If you have multiple cleaners for one area, separate their NIS with a semicolon (;).</em>
               </p>
               
-              <button onClick={downloadTemplate} className="text-sm text-blue-600 hover:text-blue-800 font-medium underline">
+              <button onClick={downloadTemplate} className="text-sm text-brand-600 hover:text-brand-800 font-medium underline">
                 Download Template CSV
               </button>
 
@@ -334,7 +334,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
 
               <div className="mt-4">
                 <input type="file" accept=".csv" ref={fileInputRef} onChange={handleFileUpload} className="hidden" id="csv-upload-areas" disabled={isUploading} />
-                <label htmlFor="csv-upload-areas" className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-xl transition-colors ${isUploading ? 'bg-slate-50 border-slate-200 cursor-wait' : 'border-slate-300 hover:bg-slate-50 hover:border-blue-400 cursor-pointer'}`}>
+                <label htmlFor="csv-upload-areas" className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-xl transition-colors ${isUploading ? 'bg-slate-50 border-slate-200 cursor-wait' : 'border-slate-300 hover:bg-slate-50 hover:border-brand-400 cursor-pointer'}`}>
                   <div className="flex flex-col items-center justify-center pt-5 pb-6 text-slate-500">
                     <Upload className="w-8 h-8 mb-3 text-slate-400" />
                     <p className="mb-2 text-sm font-semibold">{isUploading ? 'Processing...' : 'Click to upload CSV'}</p>
@@ -382,7 +382,7 @@ function SearchableSelect({ options, value, onChange, placeholder, name }: any) 
     <div className="relative w-full" ref={wrapperRef}>
       <input type="hidden" name={name} value={value} />
       <div 
-        className="w-full px-4 py-2 border rounded-lg bg-white flex justify-between items-center cursor-pointer min-h-[42px] hover:border-blue-400 transition-colors"
+        className="w-full px-4 py-2 border rounded-lg bg-white flex justify-between items-center cursor-pointer min-h-[42px] hover:border-brand-400 transition-colors"
         onClick={() => { setIsOpen(!isOpen); if (!isOpen) setSearch('') }}
       >
         <span className={`text-sm ${selectedOption ? 'text-slate-900' : 'text-slate-500'}`}>
@@ -411,7 +411,7 @@ function SearchableSelect({ options, value, onChange, placeholder, name }: any) 
               filteredOptions.map((o: any) => (
                 <div 
                   key={o.value} 
-                  className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 flex justify-between items-center ${value === o.value ? 'bg-blue-50 text-blue-700 font-medium' : 'text-slate-700'}`}
+                  className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 flex justify-between items-center ${value === o.value ? 'bg-brand-50 text-brand-700 font-medium' : 'text-slate-700'}`}
                   onClick={() => {
                     onChange(o.value)
                     setIsOpen(false)
@@ -419,7 +419,7 @@ function SearchableSelect({ options, value, onChange, placeholder, name }: any) 
                   }}
                 >
                   {o.label}
-                  {value === o.value && <Check className="w-4 h-4 text-blue-600" />}
+                  {value === o.value && <Check className="w-4 h-4 text-brand-600" />}
                 </div>
               ))
             )}
@@ -463,7 +463,7 @@ function SearchableMultiSelect({ options, values, onChange, placeholder }: any) 
   return (
     <div className="relative w-full" ref={wrapperRef}>
       <div 
-        className="w-full px-2 py-1.5 border rounded-lg bg-white flex flex-wrap gap-1.5 items-center cursor-text min-h-[42px] hover:border-blue-400 transition-colors"
+        className="w-full px-2 py-1.5 border rounded-lg bg-white flex flex-wrap gap-1.5 items-center cursor-text min-h-[42px] hover:border-brand-400 transition-colors"
         onClick={() => { setIsOpen(true) }}
       >
         {values.length === 0 && search === '' && (
@@ -473,9 +473,9 @@ function SearchableMultiSelect({ options, values, onChange, placeholder }: any) 
           const opt = options.find((o: any) => o.value === v)
           if (!opt) return null
           return (
-            <span key={v} className="bg-blue-50 border border-blue-100 text-blue-700 text-xs px-2 py-1 rounded flex items-center font-medium">
+            <span key={v} className="bg-brand-50 border border-brand-100 text-brand-700 text-xs px-2 py-1 rounded flex items-center font-medium">
               {opt.label}
-              <button type="button" onClick={(e) => removeValue(e, v)} className="ml-1.5 hover:text-blue-900 focus:outline-none">
+              <button type="button" onClick={(e) => removeValue(e, v)} className="ml-1.5 hover:text-brand-900 focus:outline-none">
                 <X className="w-3 h-3" />
               </button>
             </span>
@@ -505,11 +505,11 @@ function SearchableMultiSelect({ options, values, onChange, placeholder }: any) 
               filteredOptions.map((o: any) => (
                 <label 
                   key={o.value} 
-                  className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 flex items-center ${values.includes(o.value) ? 'bg-blue-50 text-blue-700 font-medium' : 'text-slate-700'}`}
+                  className={`px-4 py-2 text-sm cursor-pointer hover:bg-slate-50 flex items-center ${values.includes(o.value) ? 'bg-brand-50 text-brand-700 font-medium' : 'text-slate-700'}`}
                 >
                   <input 
                     type="checkbox" 
-                    className="mr-3 w-4 h-4 text-blue-600 rounded border-slate-300 focus:ring-blue-500 cursor-pointer"
+                    className="mr-3 w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500 cursor-pointer"
                     checked={values.includes(o.value)}
                     onChange={() => toggleValue(o.value)}
                   />

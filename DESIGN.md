@@ -1,10 +1,10 @@
 # HREF Design System — HreF Track
 
-HreF Track adopts the shared HREF semantic design contract while retaining the existing blue/emerald identity and its separate admin and student workspace treatments.
+HreF Track adopts the shared HREF semantic design contract while keeping a green/emerald identity (brand green is the HreFTrack logo colour, #1f7a55, since 4 December 2026) and its separate admin and student workspace treatments.
 
 ## Decisions
 
-- **Identity:** hybrid. Shared semantic neutrals, typography, spacing, radii, focus, motion, and status roles; retain blue as the primary brand and emerald as the secondary brand accent.
+- **Identity:** hybrid. Shared semantic neutrals, typography, spacing, radii, focus, motion, and status roles; green is the primary brand and emerald the secondary brand accent.
 - **Theme:** system preference by default for semantic page surfaces; explicit `.light` and `.dark` root classes are supported as overrides.
 - **Shell:** preserve distinct role-specific workspaces. Admin remains light and student remains dark. Desktop keeps the persistent sidebar; mobile uses a compact top bar with a native disclosure navigation menu and responsive content spacing.
 - **Components:** keep the current Tailwind 3 utilities, Lucide icons, and existing component patterns. No component-library migration.
@@ -13,7 +13,7 @@ HreF Track adopts the shared HREF semantic design contract while retaining the e
 
 CSS variables use HSL channel values because the Tailwind 3 config wraps them with `hsl(var(--token))`.
 
-- `--brand` / `--brand-foreground`: Track's blue identity.
+- `--brand` / `--brand-foreground`: Track's green identity. `brand-50` to `brand-950` in `tailwind.config.ts` give the shade scale (600 = logo colour).
 - `--brand-secondary`: Track's existing emerald identity accent.
 - `--primary`: compatibility alias to the brand pair for existing shadcn-style utilities.
 - `--accent` and `--selection`: neutral hover and selection surfaces, not brand colors.
@@ -33,7 +33,7 @@ Prefer semantic utilities such as `bg-background`, `bg-card`, `text-foreground`,
 
 - Admin management navigation, student management, counseling, and reporting workflows.
 - Student dashboard, Mabbeppa reports, Action Plan, and English Hours.
-- Existing blue/emerald logo identity and status distinctions.
+- Existing green/emerald identity and status distinctions.
 - Supabase authentication, role access, and data flows.
 - Responsive layouts and current navigation behavior.
 

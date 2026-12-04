@@ -49,7 +49,7 @@ export function SearchStudents() {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Search by name or NIS..."
-        className="block w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 sm:text-sm transition-all"
+        className="block w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 sm:text-sm transition-all"
       />
     </div>
   )

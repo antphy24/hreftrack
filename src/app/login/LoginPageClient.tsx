@@ -51,7 +51,7 @@ export function LoginPageClient({ students = [] }: { students?: any[] }) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-950 relative overflow-hidden">
       {/* Background Orbs */}
-      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob"></div>
+      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-brand-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob"></div>
       <div className="absolute top-[20%] right-[-10%] w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-2000"></div>
       <div className="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-emerald-500 rounded-full mix-blend-multiply filter blur-[128px] opacity-40 animate-blob animation-delay-4000"></div>
 
@@ -73,7 +73,7 @@ export function LoginPageClient({ students = [] }: { students?: any[] }) {
           <div className="flex p-1 mb-8 bg-slate-900/50 rounded-xl border border-slate-800">
             <button
               onClick={() => { setActiveTab('student'); setError(null); }}
-              className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${activeTab === 'student' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}
+              className={`flex-1 py-2 text-sm font-medium rounded-lg transition-all ${activeTab === 'student' ? 'bg-brand-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'}`}
             >
               Student
             </button>
@@ -96,14 +96,14 @@ export function LoginPageClient({ students = [] }: { students?: any[] }) {
                 <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider ml-1">Password</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+                    <Lock className="h-5 w-5 text-slate-500 group-focus-within:text-brand-400 transition-colors" />
                   </div>
                   <input
                     type="password"
                     name="password"
                     required
                     placeholder="Enter your password"
-                    className="block w-full pl-11 pr-4 py-3 bg-slate-900/50 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all duration-300 shadow-inner"
+                    className="block w-full pl-11 pr-4 py-3 bg-slate-900/50 border border-slate-800 rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all duration-300 shadow-inner"
                   />
                 </div>
               </div>
@@ -117,7 +117,7 @@ export function LoginPageClient({ students = [] }: { students?: any[] }) {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="group relative w-full flex justify-center items-center py-3 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-blue-500 transition-all duration-300 shadow-lg shadow-blue-900/20 hover:shadow-blue-900/40 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="group relative w-full flex justify-center items-center py-3 px-4 border border-transparent text-sm font-bold rounded-xl text-white bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-brand-500 transition-all duration-300 shadow-lg shadow-brand-900/20 hover:shadow-brand-900/40 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isLoading ? (
                   <span className="flex items-center space-x-2">
@@ -229,11 +229,11 @@ function SearchableStudentSelect({ options }: { options: any[] }) {
     <div className="relative w-full group" ref={wrapperRef}>
       <input type="hidden" name="pid" value={selectedId} required />
       <div 
-        className="block w-full pl-11 pr-4 py-3 bg-slate-900/50 border border-slate-800 rounded-xl cursor-pointer shadow-inner transition-all duration-300 hover:border-blue-500/50 flex justify-between items-center focus-within:ring-2 focus-within:ring-blue-500/50 focus-within:border-blue-500"
+        className="block w-full pl-11 pr-4 py-3 bg-slate-900/50 border border-slate-800 rounded-xl cursor-pointer shadow-inner transition-all duration-300 hover:border-brand-500/50 flex justify-between items-center focus-within:ring-2 focus-within:ring-brand-500/50 focus-within:border-brand-500"
         onClick={() => { setIsOpen(!isOpen); if (!isOpen) setSearch('') }}
       >
         <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-          <User className="h-5 w-5 text-slate-500 group-focus-within:text-blue-400 transition-colors" />
+          <User className="h-5 w-5 text-slate-500 group-focus-within:text-brand-400 transition-colors" />
         </div>
         <span className={`text-base truncate ${selectedOption ? 'text-slate-200' : 'text-slate-500'}`}>
           {selectedOption ? (selectedOption.full_name || 'Unnamed Student') : 'Search your name...'}
@@ -261,7 +261,7 @@ function SearchableStudentSelect({ options }: { options: any[] }) {
               filteredOptions.map((o) => (
                 <div 
                   key={o.id} 
-                  className={`px-4 py-3 text-sm cursor-pointer hover:bg-slate-700 flex justify-between items-center transition-colors ${selectedId === o.id ? 'bg-blue-600/20 text-blue-400 font-medium' : 'text-slate-300'}`}
+                  className={`px-4 py-3 text-sm cursor-pointer hover:bg-slate-700 flex justify-between items-center transition-colors ${selectedId === o.id ? 'bg-brand-600/20 text-brand-400 font-medium' : 'text-slate-300'}`}
                   onClick={() => {
                     setSelectedId(o.id)
                     setIsOpen(false)
@@ -271,7 +271,7 @@ function SearchableStudentSelect({ options }: { options: any[] }) {
                   <div className="flex flex-col">
                     <span>{o?.full_name || 'Unnamed Student'}</span>
                   </div>
-                  {selectedId === o.id && <Check className="w-5 h-5 text-blue-400" />}
+                  {selectedId === o.id && <Check className="w-5 h-5 text-brand-400" />}
                 </div>
               ))
             )}

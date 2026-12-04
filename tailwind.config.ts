@@ -28,6 +28,19 @@ const config = {
           DEFAULT: "hsl(var(--brand))",
           foreground: "hsl(var(--brand-foreground))",
           secondary: "hsl(var(--brand-secondary))",
+          // Green scale around the HreFTrack logo colour (600 = #1f7a55), for the shade utilities
+          // that used Tailwind's blue before the brand moved to green.
+          50: "#eef8f3",
+          100: "#d5eee2",
+          200: "#addcc6",
+          300: "#7cc4a4",
+          400: "#4ba67f",
+          500: "#2b8c63",
+          600: "#1f7a55",
+          700: "#1a6447",
+          800: "#16503a",
+          900: "#12412f",
+          950: "#0a251b",
         },
         primary: {
           DEFAULT: "hsl(var(--primary))",

@@ -89,7 +89,7 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right flex justify-end space-x-2">
-                        <button onClick={() => setEditingStatement(s.id)} className="text-blue-500 hover:bg-blue-50 p-2 rounded" title="Edit">
+                        <button onClick={() => setEditingStatement(s.id)} className="text-brand-500 hover:bg-brand-50 p-2 rounded" title="Edit">
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button 

@@ -46,7 +46,7 @@ export function ResetPasswordForm({ studentId, studentName }: { studentId: strin
           setError(null)
         }}
         title="Reset Password"
-        className="text-blue-500 hover:text-blue-700 p-2 rounded-lg hover:bg-blue-50 transition-colors"
+        className="text-brand-500 hover:text-brand-700 p-2 rounded-lg hover:bg-brand-50 transition-colors"
       >
         <Key className="w-4 h-4" />
       </button>

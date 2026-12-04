@@ -1,20 +1,17 @@
 import React from 'react'
 
 /**
- * The HreFTrack mark: the HreF linked-tiles mark with the link symbol in its brass meeting space.
+ * The HreFTrack mark: the HreF "Link" mark with a checklist in its green square.
  * Master files live in the href-institute repo under brand/. Use variant="light" on light backgrounds.
  */
 export function LogoIcon({ className = "w-6 h-6", variant = 'dark' }: { className?: string, variant?: 'light' | 'dark' }) {
   const isDarkBg = variant === 'dark'
-  const back = isDarkBg ? '#6b95f0' : '#2563eb'
-  const front = isDarkBg ? '#ffffff' : '#1b2438'
+  const outline = isDarkBg ? '#ffffff' : '#16181d'
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-      <path d="M30 23H41V34A7 7 0 0 1 34 41H23V30A7 7 0 0 1 30 23Z" fill="#e0a85a" />
-      <g transform="translate(32 32) scale(.624) translate(-12 -12)" fill="none" stroke="#1b2438" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></g>
-      <rect x="8" y="8" width="36" height="36" rx="10" fill="none" stroke={back} strokeWidth="6" />
-      <rect x="20" y="20" width="36" height="36" rx="10" fill="none" stroke={front} strokeWidth="6" />
-      <path d="M14 44H26" fill="none" stroke={back} strokeWidth="6" />
+      <rect x="12" y="12" width="30" height="30" rx="8" fill="none" stroke={outline} strokeWidth="5.5" />
+      <rect x="24" y="24" width="30" height="30" rx="8" fill="#1f7a55" />
+      <g transform="translate(39 39) scale(0.75) translate(-12 -12)" fill="none" stroke="#ffffff" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round"><path d="m3 7 2 2 4-4" /><path d="m3 17 2 2 4-4" /><path d="M13 7h8" /><path d="M13 17h8" /></g>
     </svg>
   )
 }
@@ -24,7 +21,7 @@ export function LogoText({ className = "text-xl font-bold tracking-wider", varia
   return (
     <span className={`flex items-center ${className}`}>
       <span className={isDarkBg ? "text-white" : "text-slate-900"}>HreF</span>
-      <span className={isDarkBg ? "text-blue-400" : "text-blue-600"}>Track</span>
+      <span className={isDarkBg ? "text-brand-400" : "text-brand-600"}>Track</span>
     </span>
   )
 }

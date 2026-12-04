@@ -129,7 +129,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                     <>
                       <span className="font-medium">{c.name}</span>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => setEditingCategory(c.id)} className="text-blue-500 hover:bg-blue-50 p-2 rounded"><Edit2 className="w-4 h-4" /></button>
+                        <button onClick={() => setEditingCategory(c.id)} className="text-brand-500 hover:bg-brand-50 p-2 rounded"><Edit2 className="w-4 h-4" /></button>
                         <form action={deleteCategory}>
                           <input type="hidden" name="id" value={c.id} />
                           <DeleteFormButton title="Delete Category" description={`Are you sure you want to delete "${c.name}"? This action cannot be undone.`} />
@@ -190,7 +190,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right flex justify-end space-x-2">
-                        <button onClick={() => setEditingItem(i.id)} className="text-blue-500 hover:bg-blue-50 p-2 rounded" title="Edit">
+                        <button onClick={() => setEditingItem(i.id)} className="text-brand-500 hover:bg-brand-50 p-2 rounded" title="Edit">
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button 
@@ -257,7 +257,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                 Upload a CSV file containing Adab Categories and their Item Descriptions. The file must have exactly two columns: <strong>Category Name, Item Description</strong>.
               </p>
               
-              <button onClick={downloadTemplate} className="text-sm text-blue-600 hover:text-blue-800 font-medium underline">
+              <button onClick={downloadTemplate} className="text-sm text-brand-600 hover:text-brand-800 font-medium underline">
                 Download Template CSV
               </button>
 
