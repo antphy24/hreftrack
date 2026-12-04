@@ -19,7 +19,7 @@ export default function CounselingLayout({ children }: { children: ReactNode }) 
               </Link>
               <Link
                 href="/admin/dashboard/counseling/new-session"
-                className="flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+                className="flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 transition-colors"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span className="hidden sm:inline">New Session</span>

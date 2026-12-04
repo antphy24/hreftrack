@@ -21,7 +21,7 @@ export function LogoText({ className = "text-xl font-bold tracking-wider", varia
   return (
     <span className={`flex items-center ${className}`}>
       <span className={isDarkBg ? "text-white" : "text-slate-900"}>HreF</span>
-      <span className={isDarkBg ? "text-blue-400" : "text-blue-600"}>Track</span>
+      <span className={isDarkBg ? "text-brand-400" : "text-brand-600"}>Track</span>
     </span>
   )
 }

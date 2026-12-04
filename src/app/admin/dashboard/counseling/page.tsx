@@ -14,7 +14,7 @@ export default async function CounselingDashboard() {
         <div className="bg-white overflow-hidden shadow rounded-lg">
           <div className="p-5 flex items-center">
             <div className="flex-shrink-0">
-              <FileText className="h-6 w-6 text-blue-400" />
+              <FileText className="h-6 w-6 text-brand-400" />
             </div>
             <div className="ml-5 w-0 flex-1">
               <dl>
@@ -57,7 +57,7 @@ export default async function CounselingDashboard() {
                   </div>
                   <Link
                     href={`/admin/dashboard/counseling/logs?student_id=${student.student_id}`}
-                    className="mt-2 sm:mt-0 px-3 py-1 bg-blue-50 text-blue-600 rounded text-xs font-medium hover:bg-blue-100 transition-colors"
+                    className="mt-2 sm:mt-0 px-3 py-1 bg-brand-50 text-brand-600 rounded text-xs font-medium hover:bg-brand-100 transition-colors"
                   >
                     View Record
                   </Link>

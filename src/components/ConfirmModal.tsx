@@ -33,7 +33,7 @@ export function ConfirmModal({
         <div className={`w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-inner ${
           isDestructive 
             ? 'bg-red-50 text-red-600 dark:bg-red-950/50 dark:text-red-400' 
-            : 'bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400'
+            : 'bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400'
         }`}>
           {isDestructive ? <AlertTriangle className="w-8 h-8" /> : <Info className="w-8 h-8" />}
         </div>
@@ -58,7 +58,7 @@ export function ConfirmModal({
             className={`flex-1 px-4 py-3 text-sm font-semibold text-white rounded-xl transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-offset-2 shadow-sm ${
               isDestructive 
                 ? 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 focus:ring-red-500' 
-                : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 focus:ring-blue-500'
+                : 'bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 focus:ring-brand-500'
             }`}
           >
             {isLoading ? 'Processing...' : confirmText}

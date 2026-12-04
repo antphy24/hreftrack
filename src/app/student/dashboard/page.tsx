@@ -82,7 +82,7 @@ function StudentDashboardData() {
             Complete your daily reports and tracking below. Make sure to submit your Action Plan every day.
           </p>
         </div>
-        <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-blue-500/20 to-transparent pointer-events-none"></div>
+        <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-brand-500/20 to-transparent pointer-events-none"></div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

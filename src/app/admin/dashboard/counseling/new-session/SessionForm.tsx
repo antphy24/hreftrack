@@ -91,7 +91,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
             required
             autoComplete="off"
             placeholder="Type to search students..."
-            className="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
+            className="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
           />
           <datalist id="student_options">
             {students.map(s => (
@@ -107,7 +107,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
               name="grade_level"
               id="grade_level"
               required
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
             >
               <option value="">Select grade...</option>
               <option value="10">10</option>
@@ -121,7 +121,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
               name="class_section"
               id="class_section"
               required
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
             >
               <option value="">Select class...</option>
               <option value="Al Fattah">Al Fattah</option>
@@ -147,7 +147,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
             id="date"
             required
             defaultValue={new Date().toISOString().split('T')[0]}
-            className="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-blue-500 focus:border-blue-500"
+            className="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
           />
         </div>
 
@@ -158,7 +158,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
               id="category"
               name="category"
               required
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
             >
               <option value="">Select category...</option>
               <option value="Academic">Academic</option>
@@ -174,7 +174,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
               id="intervention_type"
               name="intervention_type"
               required
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md border"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
             >
               <option value="">Select intervention...</option>
               <option value="1-on-1">1-on-1</option>
@@ -191,7 +191,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
               id="notes"
               name="notes"
               rows={4}
-              className="shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border border-gray-300 rounded-md px-3 py-2"
+              className="shadow-sm focus:ring-brand-500 focus:border-brand-500 block w-full sm:text-sm border border-gray-300 rounded-md px-3 py-2"
               placeholder="Session details..."
             />
           </div>
@@ -203,7 +203,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
               id="requires_followup"
               name="requires_followup"
               type="checkbox"
-              className="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded"
+              className="focus:ring-brand-500 h-4 w-4 text-brand-600 border-gray-300 rounded"
             />
           </div>
           <div className="ml-3 text-sm">
@@ -218,7 +218,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
+            className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 disabled:opacity-50"
           >
             {isSubmitting ? 'Logging...' : 'Log Session'}
           </button>

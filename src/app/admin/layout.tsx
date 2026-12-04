@@ -11,7 +11,7 @@ function AdminNavigation({ mobile = false }: { mobile?: boolean }) {
   return (
     <nav className={mobile ? 'space-y-1 p-3' : 'flex-1 space-y-2 overflow-y-auto px-4 py-6'}>
       <Link href="/admin/dashboard" className={navLinkClass}>
-        <LayoutDashboard className="mr-3 h-5 w-5 text-blue-400" />
+        <LayoutDashboard className="mr-3 h-5 w-5 text-brand-400" />
         Dashboard
       </Link>
       <Link href="/admin/students" className={navLinkClass}>

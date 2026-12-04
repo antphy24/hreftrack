@@ -22,7 +22,7 @@ export function AlertModal({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title}>
       <div className="flex flex-col items-center text-center">
-        <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-inner bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400">
+        <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-inner bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400">
           <Info className="w-8 h-8" />
         </div>
         
@@ -34,7 +34,7 @@ export function AlertModal({
           <button 
             type="button" 
             onClick={onClose}
-            className="w-full px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            className="w-full px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 rounded-xl transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
           >
             {buttonText}
           </button>

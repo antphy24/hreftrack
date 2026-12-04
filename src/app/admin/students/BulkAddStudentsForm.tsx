@@ -93,7 +93,7 @@ export function BulkAddStudentsForm() {
               
               <button 
                 onClick={downloadTemplate}
-                className="text-sm text-blue-600 hover:text-blue-800 font-medium underline"
+                className="text-sm text-brand-600 hover:text-brand-800 font-medium underline"
               >
                 Download Template CSV
               </button>
@@ -140,8 +140,8 @@ export function BulkAddStudentsForm() {
                   htmlFor="csv-upload" 
                   className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-2xl transition-all ${
                     isLoading 
-                      ? 'bg-blue-50/50 border-blue-200 dark:bg-blue-900/20 dark:border-blue-800 cursor-wait' 
-                      : 'border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-blue-400 dark:hover:border-blue-500 cursor-pointer shadow-sm'
+                      ? 'bg-brand-50/50 border-brand-200 dark:bg-brand-900/20 dark:border-brand-800 cursor-wait' 
+                      : 'border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-brand-400 dark:hover:border-brand-500 cursor-pointer shadow-sm'
                   }`}
                 >
                   <div className="flex flex-col items-center justify-center pt-5 pb-6 text-slate-500 dark:text-slate-400">
