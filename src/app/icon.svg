@@ -1,5 +1,1 @@
-<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M8 16l8-8" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HreFTrack"><title>HreFTrack</title><style>svg{--b:#2563eb;--f:#1b2438}@media (prefers-color-scheme:dark){svg{--b:#6b95f0;--f:#ffffff}}</style><defs><clipPath id="ha23"><rect x="11" y="11" width="30" height="30" rx="7"/></clipPath></defs><rect x="23" y="23" width="30" height="30" rx="7" fill="#e0a85a" clip-path="url(#ha23)"/><rect x="8" y="8" width="36" height="36" rx="10" fill="none" style="stroke:var(--b)" stroke-width="6"/><rect x="20" y="20" width="36" height="36" rx="10" fill="none" style="stroke:var(--f)" stroke-width="6"/><path d="M14 44H26" fill="none" style="stroke:var(--b)" stroke-width="6"/></svg>

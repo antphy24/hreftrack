@@ -58,7 +58,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
                   <ResetPasswordForm studentId={student.id} studentName={student.full_name} />
                   <form action={deleteStudent}>
                     <input type="hidden" name="id" value={student.id} />
-                    <DeleteFormButton title="Remove from Track" description={`Remove ${student.full_name} from HreF Track? Their Track history is kept, and their login still works in the other href.institute apps.`} />
+                    <DeleteFormButton title="Remove from Track" description={`Remove ${student.full_name} from HreFTrack? Their Track history is kept, and their login still works in the other href.institute apps.`} />
                   </form>
                 </div>
               </td>
@@ -130,7 +130,7 @@ export default function StudentsPage({ searchParams }: { searchParams: { page?: 
           <form action={deleteAllStudents}>
             <DeleteFormButton 
               title="Remove All Students" 
-              description="Remove every student from HreF Track? Their Track history is kept, and their logins still work in the other href.institute apps. Add them back one by one or with Bulk Add."
+              description="Remove every student from HreFTrack? Their Track history is kept, and their logins still work in the other href.institute apps. Add them back one by one or with Bulk Add."
               className="flex items-center space-x-2 bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-red-200"
               icon={<><Trash2 className="w-4 h-4" /><span>Remove All</span></>}
             />
