@@ -20,7 +20,7 @@ async function signInAndRoute(email: string, password: string, wrongMessage: str
 
   if (!profile || profile.role === 'removed') {
     await supabase.auth.signOut()
-    return { error: 'This account does not have access to HreF Track. Ask your teacher.' }
+    return { error: 'This account does not have access to HreFTrack. Ask your teacher.' }
   }
 
   if (profile.role === 'admin') redirect('/admin/dashboard')

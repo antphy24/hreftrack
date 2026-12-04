@@ -59,7 +59,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       <main className="flex min-h-dvh min-w-0 flex-1 flex-col overflow-hidden md:min-h-0">
         <header className="relative z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-sm sm:px-6 md:px-8">
           <div className="flex items-center gap-3 md:hidden">
-            <Logo />
+            <Logo variant="light" />
             <HrefAppsLink className="h-10 w-10 text-slate-700 hover:bg-slate-100" />
           </div>
           <h1 className="hidden text-xl font-semibold text-slate-800 md:block">Admin Dashboard</h1>
