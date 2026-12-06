@@ -57,8 +57,8 @@ export function ConfirmModal({
             disabled={isLoading}
             className={`flex-1 px-4 py-3 text-sm font-semibold text-white rounded-xl transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-offset-2 shadow-sm ${
               isDestructive 
-                ? 'bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 focus:ring-red-500' 
-                : 'bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 focus:ring-brand-500'
+                ? 'bg-red-600 hover:bg-red-500 focus:ring-red-500' 
+                : 'bg-brand-600 hover:bg-brand-500 focus:ring-brand-500'
             }`}
           >
             {isLoading ? 'Processing...' : confirmText}

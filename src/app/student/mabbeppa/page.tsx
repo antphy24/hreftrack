@@ -58,7 +58,7 @@ export default function StudentMabbeppaPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
-        <div className="w-12 h-12 border-4 border-teal-500 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
         <p className="text-slate-500 font-medium animate-pulse">Loading portal...</p>
       </div>
     )
@@ -100,7 +100,7 @@ export default function StudentMabbeppaPage() {
                   <td className="px-4 py-4 text-sm text-slate-300">{new Date(log.created_at).toLocaleString()}</td>
                   <td className="px-4 py-4 text-sm text-slate-300">{(log.area as any)?.name}</td>
                   <td className="px-4 py-4 text-sm text-slate-300">{log.cleaner?.full_name}</td>
-                  <td className="px-4 py-4 text-sm font-medium text-teal-400">{log.indicator?.label}</td>
+                  <td className="px-4 py-4 text-sm font-medium text-brand-400">{log.indicator?.label}</td>
                 </tr>
               ))}
               {data.recentLogs.length === 0 && (

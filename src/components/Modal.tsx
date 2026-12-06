@@ -70,16 +70,13 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-md' 
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className={`relative bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl shadow-[0_20px_50px_-12px_rgba(0,0,0,0.3)] w-full ${maxWidth} overflow-hidden border border-slate-200/50 dark:border-slate-700/50 animate-in zoom-in-95 duration-300 ease-out mx-auto`}
+        className={`relative bg-white/95 dark:bg-slate-900/95 rounded-2xl shadow-xl w-full ${maxWidth} overflow-hidden border border-slate-200/50 dark:border-slate-700/50 animate-in zoom-in-95 duration-300 ease-out mx-auto`}
       >
-        {/* Decorative ambient blobs */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br from-brand-400/20 to-purple-400/20 rounded-full blur-3xl pointer-events-none hidden sm:block"></div>
-        <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-gradient-to-tr from-emerald-400/20 to-cyan-400/20 rounded-full blur-3xl pointer-events-none hidden sm:block"></div>
         
         <div className="relative z-10 flex flex-col max-h-[85vh]">
           {/* Header */}
           <div className="px-8 py-5 border-b border-slate-100/50 dark:border-slate-800/50 flex justify-between items-center bg-white/50 dark:bg-slate-900/50">
-            <h3 id="modal-title" className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-800 to-slate-600 dark:from-white dark:to-slate-300 tracking-tight">
+            <h3 id="modal-title" className="text-xl font-bold text-slate-950 dark:text-white tracking-tight">
               {title}
             </h3>
             <button 

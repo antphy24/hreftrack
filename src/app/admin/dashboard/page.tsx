@@ -61,10 +61,10 @@ function DashboardStats() {
   if (loading) return <StatsSkeleton />
 
   const stats = [
-    { label: 'Total Students', value: counts.students, icon: Users, color: 'text-indigo-600', bg: 'bg-indigo-100' },
-    { label: 'Mabbeppa Logs', value: counts.mabbeppa, icon: ClipboardList, color: 'text-teal-600', bg: 'bg-teal-100' },
+    { label: 'Total Students', value: counts.students, icon: Users, color: 'text-brand-600', bg: 'bg-brand-100' },
+    { label: 'Mabbeppa Logs', value: counts.mabbeppa, icon: ClipboardList, color: 'text-brand-600', bg: 'bg-brand-100' },
     { label: 'Action Plan Logs', value: counts.adab, icon: CheckSquare, color: 'text-emerald-600', bg: 'bg-emerald-100' },
-    { label: 'English Hours Logs', value: counts.english, icon: MessageSquare, color: 'text-purple-600', bg: 'bg-purple-100' },
+    { label: 'English Hours Logs', value: counts.english, icon: MessageSquare, color: 'text-brand-600', bg: 'bg-brand-100' },
   ]
 
   return (

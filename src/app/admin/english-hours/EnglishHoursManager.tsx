@@ -42,7 +42,7 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`px-6 py-4 text-sm font-medium capitalize transition-colors ${
-              activeTab === tab ? 'border-b-2 border-purple-500 text-purple-600' : 'text-slate-500 hover:text-slate-700'
+              activeTab === tab ? 'border-b-2 border-brand-500 text-brand-600' : 'text-slate-500 hover:text-slate-700'
             }`}
           >
             {tab}
@@ -54,8 +54,8 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
         {activeTab === 'statements' && (
           <div className="space-y-6">
             <form action={addStatement} className="flex gap-4">
-              <input type="text" name="statement" placeholder="New Statement" required className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" />
-              <button type="submit" className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 font-medium">Add Statement</button>
+              <input type="text" name="statement" placeholder="New Statement" required className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium">Add Statement</button>
             </form>
             <div className="overflow-x-auto border rounded-lg">
               <table className="min-w-full divide-y divide-slate-200">
@@ -72,9 +72,9 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
                       <td colSpan={3} className="px-4 py-3">
                         <form action={(formData) => { updateStatement(formData).then(() => setEditingStatement(null)) }} className="flex gap-4 items-center w-full">
                           <input type="hidden" name="id" value={s.id} />
-                          <input type="text" name="statement" defaultValue={s.statement} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" autoFocus />
+                          <input type="text" name="statement" defaultValue={s.statement} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
                           <div className="flex gap-2">
-                            <button type="submit" className="px-3 py-1.5 bg-purple-600 text-white rounded-lg text-sm font-medium hover:bg-purple-700">Save</button>
+                            <button type="submit" className="px-3 py-1.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Save</button>
                             <button type="button" onClick={() => setEditingStatement(null)} className="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-300">Cancel</button>
                           </div>
                         </form>
@@ -84,7 +84,7 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
                     <tr key={s.id}>
                       <td className="px-4 py-3 text-sm">{s.statement}</td>
                       <td className="px-4 py-3 text-sm">
-                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${s.is_active ? 'bg-purple-100 text-purple-800' : 'bg-slate-100 text-slate-800'}`}>
+                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${s.is_active ? 'bg-brand-100 text-brand-800' : 'bg-slate-100 text-slate-800'}`}>
                           {s.is_active ? 'Active' : 'Inactive'}
                         </span>
                       </td>
@@ -94,7 +94,7 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
                         </button>
                         <button 
                           onClick={() => toggleStatementActive(s.id, s.is_active)}
-                          className={`p-2 rounded ${s.is_active ? 'text-amber-500 hover:bg-amber-50' : 'text-purple-500 hover:bg-purple-50'}`}
+                          className={`p-2 rounded ${s.is_active ? 'text-amber-500 hover:bg-amber-50' : 'text-brand-500 hover:bg-brand-50'}`}
                           title={s.is_active ? 'Deactivate' : 'Activate'}
                         >
                           {s.is_active ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
@@ -133,7 +133,7 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
                     <tr key={log.id}>
                       <td className="px-4 py-3 text-sm whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
                       <td className="px-4 py-3 text-sm">{log.student?.full_name} ({log.student?.nis})</td>
-                      <td className="px-4 py-3 text-sm font-medium text-purple-600">{log.statement?.statement}</td>
+                      <td className="px-4 py-3 text-sm font-medium text-brand-600">{log.statement?.statement}</td>
                     </tr>
                   ))}
                   {selfLogs.length === 0 && (
