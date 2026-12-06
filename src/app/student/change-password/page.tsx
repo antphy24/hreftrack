@@ -34,7 +34,6 @@ export default function ChangePasswordPage() {
     <div className="max-w-md mx-auto mt-12">
       <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden relative">
         {/* Glow effect */}
-        <div className="absolute top-[-50px] left-[-50px] w-32 h-32 bg-brand-500 rounded-full mix-blend-screen filter blur-[64px] opacity-20 pointer-events-none"></div>
 
         <div className="p-8 relative z-10">
           <div className="flex justify-center mb-6">
@@ -82,7 +81,7 @@ export default function ChangePasswordPage() {
             <button 
               type="submit" 
               disabled={isLoading}
-              className="group w-full flex justify-center items-center py-3 px-4 rounded-xl text-white font-bold bg-gradient-to-r from-brand-600 to-purple-600 hover:from-brand-500 hover:to-purple-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-brand-500 transition-all duration-300 disabled:opacity-50"
+              className="group w-full flex justify-center items-center py-3 px-4 rounded-xl text-white font-bold bg-brand-600 hover:bg-brand-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-900 focus:ring-brand-500 transition-all duration-300 disabled:opacity-50"
             >
               {isLoading ? 'Updating...' : (
                 <span className="flex items-center">

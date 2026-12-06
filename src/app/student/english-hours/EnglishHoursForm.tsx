@@ -45,7 +45,7 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
       )}
       
       {success && (
-        <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm font-medium flex items-center">
+        <div className="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 text-sm font-medium flex items-center">
           <Check className="w-5 h-5 mr-2" />
           Practice logged successfully!
         </div>
@@ -57,7 +57,7 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
           {statements.map((stmt: any) => {
             const isLogged = loggedStatementIds.includes(stmt.id)
             return (
-              <label key={stmt.id} className={`flex items-start p-4 rounded-xl border transition-all cursor-pointer ${isLogged ? 'bg-purple-500/10 border-purple-500/30' : 'bg-slate-950 border-slate-800 hover:border-slate-700'}`}>
+              <label key={stmt.id} className={`flex items-start p-4 rounded-xl border transition-all cursor-pointer ${isLogged ? 'bg-brand-500/10 border-brand-500/30' : 'bg-slate-950 border-slate-800 hover:border-slate-700'}`}>
                 <div className="flex items-center h-5">
                   <input 
                     type="radio" 
@@ -65,12 +65,12 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
                     value={stmt.id} 
                     required 
                     disabled={isLogged}
-                    className="w-5 h-5 border-slate-700 text-purple-600 focus:ring-purple-500 bg-slate-900 disabled:opacity-50" 
+                    className="w-5 h-5 border-slate-700 text-brand-600 focus:ring-brand-500 bg-slate-900 disabled:opacity-50" 
                   />
                 </div>
                 <div className="ml-3 text-sm">
-                  <span className={`font-medium ${isLogged ? 'text-purple-400' : 'text-slate-300'}`}>{stmt.statement}</span>
-                  {isLogged && <p className="text-xs text-purple-500/70 mt-1">Logged today</p>}
+                  <span className={`font-medium ${isLogged ? 'text-brand-400' : 'text-slate-300'}`}>{stmt.statement}</span>
+                  {isLogged && <p className="text-xs text-brand-500/70 mt-1">Logged today</p>}
                 </div>
               </label>
             )
@@ -81,7 +81,7 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
       <button 
         type="submit" 
         disabled={isLoading}
-        className="w-full py-4 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl transition-colors disabled:opacity-50 mt-auto"
+        className="w-full py-4 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl transition-colors disabled:opacity-50 mt-auto"
       >
         {isLoading ? 'Submitting...' : 'Log Practice'}
       </button>

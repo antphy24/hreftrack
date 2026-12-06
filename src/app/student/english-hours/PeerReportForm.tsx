@@ -73,7 +73,7 @@ export function PeerReportForm({ students }: any) {
       )}
       
       {success && (
-        <div className="p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 text-sm font-medium flex items-center">
+        <div className="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 text-sm font-medium flex items-center">
           <Check className="w-5 h-5 mr-2" />
           Peer report submitted successfully!
         </div>
@@ -97,7 +97,7 @@ export function PeerReportForm({ students }: any) {
               setSelectedStudentId('') // Clear selection if user starts typing again
             }}
             onFocus={() => setIsDropdownOpen(true)}
-            className="w-full pl-11 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-slate-500"
+            className="w-full pl-11 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-500 placeholder-slate-500"
             required={!selectedStudentId}
           />
           {selectedStudentId && (
@@ -117,7 +117,7 @@ export function PeerReportForm({ students }: any) {
                       setSearchTerm(s.full_name)
                       setIsDropdownOpen(false)
                     }}
-                    className={`px-4 py-3 cursor-pointer text-sm transition-colors ${selectedStudentId === s.id ? 'bg-purple-600/20 text-purple-400' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
+                    className={`px-4 py-3 cursor-pointer text-sm transition-colors ${selectedStudentId === s.id ? 'bg-brand-600/20 text-brand-400' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
                   >
                     {s.full_name}
                   </li>
@@ -138,7 +138,7 @@ export function PeerReportForm({ students }: any) {
           name="notes" 
           required 
           rows={4}
-          className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none h-32 placeholder-slate-600"
+          className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none h-32 placeholder-slate-600"
           placeholder="Describe the incident or reason for report..."
         ></textarea>
       </div>
@@ -146,7 +146,7 @@ export function PeerReportForm({ students }: any) {
       <button 
         type="submit" 
         disabled={isLoading || !selectedStudentId}
-        className="w-full py-4 bg-slate-800 border border-purple-500/50 hover:bg-purple-600 hover:border-purple-600 text-white font-bold rounded-xl transition-colors disabled:opacity-50 mt-auto"
+        className="w-full py-4 bg-slate-800 border border-brand-500/50 hover:bg-brand-600 hover:border-brand-600 text-white font-bold rounded-xl transition-colors disabled:opacity-50 mt-auto"
       >
         {isLoading ? 'Submitting...' : 'Submit Report'}
       </button>

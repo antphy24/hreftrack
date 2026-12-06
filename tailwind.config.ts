@@ -1,5 +1,19 @@
 import type { Config } from "tailwindcss"
 
+const HREF_NEUTRAL = {
+  50: "#f5f6f9",
+  100: "#eef0f5",
+  200: "#dfe2ea",
+  300: "#c8ccd8",
+  400: "#9aa1b4",
+  500: "#656d82",
+  600: "#596075",
+  700: "#3d4354",
+  800: "#2c3243",
+  900: "#1a1e28",
+  950: "#12151d",
+}
+
 const config = {
   darkMode: ["class"],
   content: [
@@ -19,6 +33,10 @@ const config = {
     },
     extend: {
       colors: {
+        // HreF family neutrals (href-institute brand/family/neutral-scale.json): Paper at 50, Night at 950.
+        // Mapping slate and gray here moves every existing slate-*/gray-* utility onto the family ground.
+        slate: HREF_NEUTRAL,
+        gray: HREF_NEUTRAL,
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

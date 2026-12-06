@@ -16,17 +16,18 @@ export function LogoIcon({ className = "w-6 h-6", variant = 'dark' }: { classNam
   )
 }
 
-export function LogoText({ className = "text-xl font-bold tracking-wider", variant = 'dark' }: { className?: string, variant?: 'light' | 'dark' }) {
+/** "HreF" in the text colour and "Track" in the logo green, Geist 650 at -2% like the brand kit lockups. */
+export function LogoText({ className = "text-lg font-[650] tracking-[-0.02em]", variant = 'dark' }: { className?: string, variant?: 'light' | 'dark' }) {
   const isDarkBg = variant === 'dark'
   return (
     <span className={`flex items-center ${className}`}>
-      <span className={isDarkBg ? "text-white" : "text-slate-900"}>HreF</span>
+      <span className={isDarkBg ? "text-white" : "text-slate-950"}>HreF</span>
       <span className={isDarkBg ? "text-brand-400" : "text-brand-600"}>Track</span>
     </span>
   )
 }
 
-export function Logo({ className = "text-xl font-bold tracking-wider", iconClassName = "w-6 h-6 mr-2", variant = 'dark' }: { className?: string, iconClassName?: string, variant?: 'light' | 'dark' }) {
+export function Logo({ className = "text-lg font-[650] tracking-[-0.02em]", iconClassName = "w-8 h-8 mr-2", variant = 'dark' }: { className?: string, iconClassName?: string, variant?: 'light' | 'dark' }) {
   return (
     <div className="flex items-center">
       <LogoIcon className={iconClassName} variant={variant} />

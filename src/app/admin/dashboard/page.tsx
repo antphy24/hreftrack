@@ -61,10 +61,10 @@ function DashboardStats() {
   if (loading) return <StatsSkeleton />
 
   const stats = [
-    { label: 'Total Students', value: counts.students, icon: Users, color: 'text-indigo-600', bg: 'bg-indigo-100' },
-    { label: 'Mabbeppa Logs', value: counts.mabbeppa, icon: ClipboardList, color: 'text-teal-600', bg: 'bg-teal-100' },
+    { label: 'Total Students', value: counts.students, icon: Users, color: 'text-brand-600', bg: 'bg-brand-100' },
+    { label: 'Mabbeppa Logs', value: counts.mabbeppa, icon: ClipboardList, color: 'text-brand-600', bg: 'bg-brand-100' },
     { label: 'Action Plan Logs', value: counts.adab, icon: CheckSquare, color: 'text-emerald-600', bg: 'bg-emerald-100' },
-    { label: 'English Hours Logs', value: counts.english, icon: MessageSquare, color: 'text-purple-600', bg: 'bg-purple-100' },
+    { label: 'English Hours Logs', value: counts.english, icon: MessageSquare, color: 'text-brand-600', bg: 'bg-brand-100' },
   ]
 
   return (
@@ -90,7 +90,7 @@ export default function AdminDashboard() {
       <DashboardStats />
       
       <div className="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
-        <h2 className="text-lg font-bold text-slate-800 mb-4 flex items-center">Welcome to <LogoText className="mx-2 text-lg font-bold tracking-wider" variant="light" /> Admin</h2>
+        <h2 className="text-lg font-bold text-slate-800 mb-4 flex items-center">Welcome to <LogoText className="mx-2 text-lg font-[650] tracking-[-0.02em]" variant="light" /> Admin</h2>
         <p className="text-slate-600">
           Use the sidebar to navigate through the different management modules.
           Make sure to populate students before assigning them to Mabbeppa areas.

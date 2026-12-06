@@ -45,10 +45,10 @@ function StudentDashboardData() {
       desc: 'Submit your cleaning duty report.',
       icon: ClipboardList, 
       href: '/student/mabbeppa',
-      color: 'text-teal-400',
-      bg: 'bg-teal-400/10',
-      border: 'border-teal-500/20',
-      hover: 'hover:border-teal-500/50'
+      color: 'text-brand-400',
+      bg: 'bg-brand-400/10',
+      border: 'border-brand-500/20',
+      hover: 'hover:border-brand-500/50'
     },
     { 
       title: 'Action Plan', 
@@ -65,16 +65,16 @@ function StudentDashboardData() {
       desc: 'Submit speaking practice or report peers.',
       icon: MessageSquare, 
       href: '/student/english-hours',
-      color: 'text-purple-400',
-      bg: 'bg-purple-400/10',
-      border: 'border-purple-500/20',
-      hover: 'hover:border-purple-500/50'
+      color: 'text-brand-400',
+      bg: 'bg-brand-400/10',
+      border: 'border-brand-500/20',
+      hover: 'hover:border-brand-500/50'
     },
   ]
 
   return (
     <>
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 p-8 rounded-3xl border border-slate-700 shadow-2xl relative overflow-hidden">
+      <div className="bg-slate-900 p-8 rounded-3xl border border-slate-700 shadow-2xl relative overflow-hidden">
         <div className="relative z-10">
           <h2 className="text-3xl font-bold text-white mb-2">Welcome, {profile?.full_name || 'Student'}!</h2>
           <p className="text-slate-400">NIS: {profile?.nis}</p>
@@ -82,7 +82,6 @@ function StudentDashboardData() {
             Complete your daily reports and tracking below. Make sure to submit your Action Plan every day.
           </p>
         </div>
-        <div className="absolute right-0 top-0 h-full w-1/3 bg-gradient-to-l from-brand-500/20 to-transparent pointer-events-none"></div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
