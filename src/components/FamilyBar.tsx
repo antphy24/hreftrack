@@ -24,19 +24,19 @@ export function FamilyBar({ home, variant = 'dark' }: { home: string; variant?: 
         href="https://href.institute"
         aria-label="All HreF apps"
         title="All HreF apps"
-        className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 ${
+        className={`inline-flex h-9 w-9 shrink-0 items-center group-data-[collapsed=true]/sidebar:hidden justify-center rounded-[10px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 ${
           dark ? 'text-slate-100 hover:bg-slate-800 focus-visible:ring-brand-400' : 'text-slate-950 hover:bg-slate-100 focus-visible:ring-brand-600'
         }`}
       >
         <InstituteMark className="h-6 w-6" />
       </a>
-      <span aria-hidden="true" className={`h-5 w-px shrink-0 ${dark ? 'bg-slate-700' : 'bg-slate-200'}`} />
+      <span aria-hidden="true" className={`h-5 w-px shrink-0 group-data-[collapsed=true]/sidebar:hidden ${dark ? 'bg-slate-700' : 'bg-slate-200'}`} />
       <Link
         href={home}
         aria-label="HreFTrack home"
         className={`min-w-0 rounded-[10px] focus-visible:outline-none focus-visible:ring-2 ${dark ? 'focus-visible:ring-brand-400' : 'focus-visible:ring-brand-600'}`}
       >
-        <Logo variant={variant} />
+        <Logo variant={variant} iconClassName="mr-2 h-8 w-8 shrink-0 group-data-[collapsed=true]/sidebar:mr-0" className="text-lg font-[650] tracking-[-0.02em] group-data-[collapsed=true]/sidebar:sr-only" />
       </Link>
     </div>
   )
@@ -45,9 +45,9 @@ export function FamilyBar({ home, variant = 'dark' }: { home: string; variant?: 
 /** One quiet line at the foot of the sidebar: the small Institute mark and the institution's name. */
 export function InstituteLine() {
   return (
-    <p className="flex items-center gap-1.5 px-4 pt-3 text-xs text-slate-500">
-      <InstituteMark className="h-3.5 w-3.5" />
-      HreF Institute
+    <p className="flex items-center gap-1.5 px-4 pt-3 text-xs text-slate-500 group-data-[collapsed=true]/sidebar:justify-center group-data-[collapsed=true]/sidebar:px-0">
+      <InstituteMark className="h-3.5 w-3.5 shrink-0" />
+      <span className="group-data-[collapsed=true]/sidebar:sr-only">HreF Institute</span>
     </p>
   )
 }

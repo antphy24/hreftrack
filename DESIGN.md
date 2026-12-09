@@ -6,7 +6,7 @@ HreF Track adopts the shared HREF semantic design contract while keeping a green
 
 - **Identity:** hybrid. Shared semantic neutrals, typography, spacing, radii, focus, motion, and status roles; HreFTrack green is the only brand colour in the UI. `--brand-secondary` (emerald) stays defined for compatibility but is not used for UI.
 - **Theme:** system preference by default for semantic page surfaces; explicit `.light` and `.dark` root classes are supported as overrides.
-- **Shell:** the HreF family shell (href-institute `DESIGN.md`, "HreF family"): family bar at the top of a Night sidebar, active item with a 2px green leading line, the Institute line at the foot. Admin works on Paper (the wrapper carries `.light`) and student on Night (the wrapper carries `.dark`), so semantic and status tokens resolve to the right palette inside each workspace. The header shows the current section's name (`components/PageTitle.tsx`). Students reach Change password and Log out from the foot of the navigation. Desktop keeps the persistent sidebar; mobile uses a compact top bar with a native disclosure navigation menu.
+- **Shell:** the HreF family shell (href-institute `DESIGN.md`, "HreF family"): family bar at the top of a Night sidebar, active item with a 2px green leading line, the Institute line at the foot. Admin works on Paper (the wrapper carries `.light`) and student on Night (the wrapper carries `.dark`), so semantic and status tokens resolve to the right palette inside each workspace. The header shows the current section's name (`components/PageTitle.tsx`). Students reach Change password and Log out from the foot of the navigation. On desktop the sidebar can be collapsed to an icon rail (`components/Sidebar.tsx`); the choice is kept in the `track-sidebar` cookie so the server renders the same width on the next visit, and labels stay available to screen readers and as tooltips. Mobile uses a compact top bar with a native disclosure navigation menu.
 - **Components:** keep the current Tailwind 3 utilities, Lucide icons, and existing component patterns. No component-library migration.
 
 ## Semantic roles
@@ -97,4 +97,5 @@ System preference sets the default semantic palette when neither `.light` nor `.
 - Charts use the `--chart-1` to `--chart-5` values, green first.
 - Motion: colour transitions of about 150ms ease-out. No hover lifts, scaling or sliding arrows.
 - Labels in sentence case; no all-caps or tracked table headers. Program names (Action Plan, English Hours, Mabbeppa, Adab) keep their capitals.
+- Tables sit in a `custom-scrollbar overflow-x-auto` wrapper with unwrapped headers, so a wide table scrolls sideways inside its card instead of squeezing or widening the page.
 - No page heading that repeats the header title, and no helper paragraphs that restate the navigation.

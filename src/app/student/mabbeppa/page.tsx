@@ -85,7 +85,7 @@ export default function StudentMabbeppaPage() {
 
       <div className={night.card}>
         <h3 className={`${night.title} mb-4`}>Your recent reports</h3>
-        <div className="overflow-x-auto">
+        <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap">
           <table className="min-w-full divide-y divide-slate-800">
             <thead>
               <tr>

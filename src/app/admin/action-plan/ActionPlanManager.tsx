@@ -153,7 +153,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
               <input type="text" name="description" placeholder="Item description" required className="px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
               <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium">Add item</button>
             </form>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>
@@ -220,7 +220,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                 <Download className="w-4 h-4 mr-2" /> Export CSV
               </button>
             </div>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>

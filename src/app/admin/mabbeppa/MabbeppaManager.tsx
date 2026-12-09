@@ -244,7 +244,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                 <button type="submit" disabled={selectedCleaners.length === 0 || !selectedArea || !selectedReporter} className="w-full px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium h-[42px] disabled:opacity-50">Assign</button>
               </div>
             </form>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>
@@ -281,7 +281,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                 <Download className="w-4 h-4 mr-2" /> Export CSV
               </button>
             </div>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>

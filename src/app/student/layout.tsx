@@ -1,4 +1,7 @@
 import { ReactNode } from 'react'
+import { cookies } from 'next/headers'
+import { Sidebar } from '@/components/Sidebar'
+import { SIDEBAR_COOKIE } from '@/lib/sidebar'
 import { LayoutDashboard, CheckSquare, MessageSquare, ClipboardList, KeyRound, Menu } from 'lucide-react'
 import { SignOutButton } from '@/components/SignOutButton'
 import { FamilyBar, InstituteLine } from '@/components/FamilyBar'
@@ -28,12 +31,12 @@ function AccountLinks() {
 
 function StudentNavigation({ mobile = false }: { mobile?: boolean }) {
   return (
-    <nav aria-label="Student" className={mobile ? 'space-y-1 p-3' : 'flex-1 space-y-1 overflow-y-auto px-4 py-6'}>
+    <nav aria-label="Student" className={mobile ? 'space-y-1 p-3' : 'flex-1 space-y-1 overflow-y-auto px-4 py-6 group-data-[collapsed=true]/sidebar:px-3'}>
       <NavLink href="/student/dashboard">
         <LayoutDashboard aria-hidden="true" />
         Dashboard
       </NavLink>
-      <p className="px-4 pb-1.5 pt-5 text-xs font-semibold text-slate-500">Your tasks</p>
+      <p className="px-4 pb-1.5 pt-5 text-xs font-medium text-slate-500 group-data-[collapsed=true]/sidebar:hidden">Your tasks</p>
       <NavLink href="/student/mabbeppa">
         <ClipboardList aria-hidden="true" />
         Mabbeppa Report
@@ -53,16 +56,18 @@ function StudentNavigation({ mobile = false }: { mobile?: boolean }) {
 export default function StudentLayout({ children }: { children: ReactNode }) {
   return (
     <div className="dark flex min-h-dvh w-full bg-slate-950 text-slate-200 md:h-dvh md:min-h-0" style={{ colorScheme: 'dark' }}>
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-900 md:flex">
-        <div className="flex h-16 shrink-0 items-center border-b border-slate-800 px-4">
-          <FamilyBar home="/student/dashboard" />
-        </div>
+      <Sidebar
+        defaultCollapsed={cookies().get(SIDEBAR_COOKIE)?.value === 'collapsed'}
+        header={<FamilyBar home="/student/dashboard" />}
+        footer={
+          <>
+            <AccountLinks />
+            <InstituteLine />
+          </>
+        }
+      >
         <StudentNavigation />
-        <div className="border-t border-slate-800 p-4">
-          <AccountLinks />
-          <InstituteLine />
-        </div>
-      </aside>
+      </Sidebar>
 
       <main className="relative flex min-h-dvh min-w-0 flex-1 flex-col overflow-hidden md:min-h-0">
         <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-4 sm:px-6 md:px-8">

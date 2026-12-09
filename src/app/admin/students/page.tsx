@@ -32,6 +32,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap">
       <table className="min-w-full divide-y divide-slate-200">
         <thead className="bg-slate-50">
           <tr>
@@ -73,6 +74,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
           )}
         </tbody>
       </table>
+      </div>
       {totalPages > 1 && (
         <div className="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
           <div className="text-sm text-slate-500">
