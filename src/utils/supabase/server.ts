@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
+import { cookieOptionsFor } from './cookies'
 
 export function createClient() {
   const cookieStore = cookies()
@@ -10,6 +11,7 @@ export function createClient() {
     {
       // Track's tables live in schema "track" of the shared href-school project.
       db: { schema: 'track' as any },
+      cookieOptions: cookieOptionsFor(headers().get('host')),
       cookies: {
         get(name: string) {
           return cookieStore.get(name)?.value
