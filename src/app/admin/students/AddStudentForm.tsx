@@ -48,7 +48,7 @@ export function AddStudentForm() {
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Add a student">
         <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
+                <div className="p-3 rounded-md bg-danger-soft text-danger-foreground text-sm font-medium">
                   {error}
                 </div>
               )}

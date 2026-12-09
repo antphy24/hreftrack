@@ -36,13 +36,16 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-      <div className="flex border-b border-slate-200">
+      <div role="tablist" aria-label="English Hours sections" className="flex overflow-x-auto border-b border-slate-200">
         {['statements', 'self logs', 'peer reports'].map(tab => (
           <button
             key={tab}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-6 py-4 text-sm font-medium capitalize transition-colors ${
-              activeTab === tab ? 'border-b-2 border-brand-600 text-slate-950' : 'text-slate-600 hover:text-slate-950'
+            className={`-mb-px whitespace-nowrap border-b-2 px-6 py-4 text-sm font-medium transition-colors duration-150 first-letter:uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600 ${
+              activeTab === tab ? 'border-brand-600 text-slate-950' : 'border-transparent text-slate-600 hover:text-slate-950'
             }`}
           >
             {tab}
@@ -133,7 +136,7 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
                     <tr key={log.id}>
                       <td className="px-4 py-3 text-sm whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
                       <td className="px-4 py-3 text-sm">{log.student?.full_name} ({log.student?.nis})</td>
-                      <td className="px-4 py-3 text-sm font-medium text-brand-600">{log.statement?.statement}</td>
+                      <td className="px-4 py-3 text-sm font-medium text-slate-900">{log.statement?.statement}</td>
                     </tr>
                   ))}
                   {selfLogs.length === 0 && (

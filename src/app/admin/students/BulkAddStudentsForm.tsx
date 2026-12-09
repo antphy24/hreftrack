@@ -99,13 +99,13 @@ export function BulkAddStudentsForm() {
               </button>
 
               {error && (
-                <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
+                <div className="p-3 rounded-md bg-danger-soft text-danger-foreground text-sm font-medium">
                   {error}
                 </div>
               )}
 
               {results && (
-                <div className={`p-4 rounded-lg border ${results.errors.length > 0 ? 'bg-warning-soft border-transparent' : 'bg-success-soft border-transparent'}`}>
+                <div className={`p-4 rounded-md border ${results.errors.length > 0 ? 'bg-warning-soft border-transparent' : 'bg-success-soft border-transparent'}`}>
                   <h4 className={`font-semibold ${results.errors.length > 0 ? 'text-warning-foreground' : 'text-success-foreground'}`}>
                     Import Complete
                   </h4>

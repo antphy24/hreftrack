@@ -83,13 +83,16 @@ export function ActionPlanManager({ categories, items, logs }: any) {
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative">
-      <div className="flex border-b border-slate-200 overflow-x-auto">
+      <div role="tablist" aria-label="Action Plan sections" className="flex overflow-x-auto border-b border-slate-200">
         {['categories', 'items', 'logs'].map(tab => (
           <button
             key={tab}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-6 py-4 text-sm font-medium capitalize transition-colors whitespace-nowrap ${
-              activeTab === tab ? 'border-b-2 border-brand-600 text-slate-950' : 'text-slate-600 hover:text-slate-950'
+            className={`-mb-px whitespace-nowrap border-b-2 px-6 py-4 text-sm font-medium transition-colors duration-150 first-letter:uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600 ${
+              activeTab === tab ? 'border-brand-600 text-slate-950' : 'border-transparent text-slate-600 hover:text-slate-950'
             }`}
           >
             {tab}
@@ -115,7 +118,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                 </button>
               </div>
             </div>
-            <ul className="divide-y divide-slate-100 border rounded-lg">
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
               {categories.map((c: any) => (
                 <li key={c.id} className="flex justify-between items-center p-4 hover:bg-slate-50">
                   {editingCategory === c.id ? (
@@ -262,7 +265,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
               </button>
 
               {importError && (
-                <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
+                <div className="p-3 rounded-md bg-danger-soft text-danger-foreground text-sm font-medium">
                   {importError}
                 </div>
               )}
