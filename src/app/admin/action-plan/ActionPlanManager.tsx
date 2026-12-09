@@ -82,14 +82,14 @@ export function ActionPlanManager({ categories, items, logs }: any) {
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden relative">
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative">
       <div className="flex border-b border-slate-200 overflow-x-auto">
         {['categories', 'items', 'logs'].map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`px-6 py-4 text-sm font-medium capitalize transition-colors whitespace-nowrap ${
-              activeTab === tab ? 'border-b-2 border-emerald-500 text-emerald-600' : 'text-slate-500 hover:text-slate-700'
+              activeTab === tab ? 'border-b-2 border-brand-600 text-slate-950' : 'text-slate-600 hover:text-slate-950'
             }`}
           >
             {tab}
@@ -102,16 +102,16 @@ export function ActionPlanManager({ categories, items, logs }: any) {
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
               <form action={addCategory} className="flex gap-4 w-full md:w-auto flex-1">
-                <input type="text" name="name" placeholder="New Category Name" required className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                <button type="submit" className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium whitespace-nowrap">Add Category</button>
+                <input type="text" name="name" placeholder="New category name" required className="flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
+                <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium whitespace-nowrap">Add category</button>
               </form>
               <div className="flex items-center gap-2">
                 <button 
                   onClick={() => setIsImportModalOpen(true)}
-                  className="flex items-center px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 font-medium whitespace-nowrap"
+                  className="flex items-center px-4 py-2 border border-slate-300 text-slate-700 rounded-md hover:bg-slate-50 font-medium whitespace-nowrap"
                 >
                   <Upload className="w-4 h-4 mr-2" />
-                  Import Categories
+                  Import categories
                 </button>
               </div>
             </div>
@@ -121,18 +121,18 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                   {editingCategory === c.id ? (
                     <form action={(formData) => { updateCategory(formData).then(() => setEditingCategory(null)) }} className="flex w-full gap-2 items-center">
                       <input type="hidden" name="id" value={c.id} />
-                      <input type="text" name="name" defaultValue={c.name} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" autoFocus />
-                      <button type="submit" className="p-1.5 bg-emerald-100 text-emerald-700 rounded-lg hover:bg-emerald-200"><Check className="w-4 h-4" /></button>
-                      <button type="button" onClick={() => setEditingCategory(null)} className="p-1.5 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200"><X className="w-4 h-4" /></button>
+                      <input type="text" name="name" defaultValue={c.name} required className="flex-1 px-3 py-1.5 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
+                      <button type="submit" className="p-1.5 bg-slate-100 text-slate-700 rounded-md hover:bg-slate-200"><Check className="w-4 h-4" /></button>
+                      <button type="button" onClick={() => setEditingCategory(null)} className="p-1.5 bg-slate-100 text-slate-700 rounded-md hover:bg-slate-200"><X className="w-4 h-4" /></button>
                     </form>
                   ) : (
                     <>
                       <span className="font-medium">{c.name}</span>
                       <div className="flex items-center gap-1">
-                        <button onClick={() => setEditingCategory(c.id)} className="text-brand-500 hover:bg-brand-50 p-2 rounded"><Edit2 className="w-4 h-4" /></button>
+                        <button onClick={() => setEditingCategory(c.id)} className="rounded-md p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950"><Edit2 className="w-4 h-4" /></button>
                         <form action={deleteCategory}>
                           <input type="hidden" name="id" value={c.id} />
-                          <DeleteFormButton title="Delete Category" description={`Are you sure you want to delete "${c.name}"? This action cannot be undone.`} />
+                          <DeleteFormButton title="Delete category" description={`Are you sure you want to delete "${c.name}"? This action cannot be undone.`} />
                         </form>
                       </div>
                     </>
@@ -146,21 +146,21 @@ export function ActionPlanManager({ categories, items, logs }: any) {
         {activeTab === 'items' && (
           <div className="space-y-6">
             <form action={addItem} className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <select name="category_id" required className="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+              <select name="category_id" required className="px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white">
                 <option value="">Select Category...</option>
                 {categories.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
-              <input type="text" name="description" placeholder="Item Description" required className="px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <button type="submit" className="px-4 py-2 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium">Add Item</button>
+              <input type="text" name="description" placeholder="Item description" required className="px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium">Add item</button>
             </form>
             <div className="overflow-x-auto border rounded-lg">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Category</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Description</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Status</th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-500 uppercase">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Category</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Description</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Status</th>
+                    <th className="px-4 py-3 text-right text-xs font-medium text-slate-600">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-200">
@@ -169,13 +169,13 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                       <td colSpan={4} className="px-4 py-3">
                         <form action={(formData) => { updateItem(formData).then(() => setEditingItem(null)) }} className="flex gap-4 items-center w-full">
                           <input type="hidden" name="id" value={i.id} />
-                          <select name="category_id" defaultValue={i.category_id} required className="w-1/3 px-3 py-1.5 border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                          <select name="category_id" defaultValue={i.category_id} required className="w-1/3 px-3 py-1.5 border rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
                             {categories.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
                           </select>
-                          <input type="text" name="description" defaultValue={i.description} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" autoFocus />
+                          <input type="text" name="description" defaultValue={i.description} required className="flex-1 px-3 py-1.5 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
                           <div className="flex gap-2">
-                            <button type="submit" className="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-sm font-medium hover:bg-emerald-700">Save</button>
-                            <button type="button" onClick={() => setEditingItem(null)} className="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-300">Cancel</button>
+                            <button type="submit" className="px-3 py-1.5 bg-brand-600 text-white rounded-md text-sm font-medium hover:bg-brand-700">Save</button>
+                            <button type="button" onClick={() => setEditingItem(null)} className="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-md text-sm font-medium hover:bg-slate-300">Cancel</button>
                           </div>
                         </form>
                       </td>
@@ -185,24 +185,24 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                       <td className="px-4 py-3 text-sm">{i.adab_categories?.name}</td>
                       <td className="px-4 py-3 text-sm">{i.description}</td>
                       <td className="px-4 py-3 text-sm">
-                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${i.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-800'}`}>
+                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${i.is_active ? 'bg-success-soft text-success-foreground' : 'bg-slate-100 text-slate-700'}`}>
                           {i.is_active ? 'Active' : 'Inactive'}
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right flex justify-end space-x-2">
-                        <button onClick={() => setEditingItem(i.id)} className="text-brand-500 hover:bg-brand-50 p-2 rounded" title="Edit">
+                        <button onClick={() => setEditingItem(i.id)} className="rounded-md p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950" title="Edit">
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button 
                           onClick={() => toggleItemActive(i.id, i.is_active)}
-                          className={`p-2 rounded ${i.is_active ? 'text-amber-500 hover:bg-amber-50' : 'text-emerald-500 hover:bg-emerald-50'}`}
+                          className={`p-2 rounded-md ${i.is_active ? 'text-warning hover:bg-warning-soft' : 'text-success hover:bg-success-soft'}`}
                           title={i.is_active ? 'Deactivate' : 'Activate'}
                         >
                           {i.is_active ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
                         </button>
                         <form action={deleteItem}>
                           <input type="hidden" name="id" value={i.id} />
-                          <DeleteFormButton title="Delete Item" description={`Are you sure you want to delete "${i.description}"?`} />
+                          <DeleteFormButton title="Delete item" description={`Are you sure you want to delete "${i.description}"?`} />
                         </form>
                       </td>
                     </tr>
@@ -216,7 +216,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
         {activeTab === 'logs' && (
           <div className="space-y-4">
             <div className="flex justify-end">
-              <button onClick={handleExportLogs} className="flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium text-sm">
+              <button onClick={handleExportLogs} className="flex items-center rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100">
                 <Download className="w-4 h-4 mr-2" /> Export CSV
               </button>
             </div>
@@ -224,10 +224,10 @@ export function ActionPlanManager({ categories, items, logs }: any) {
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Student</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Category</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Item</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Date</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Student</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Category</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Item</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-200">
@@ -236,7 +236,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                       <td className="px-4 py-3 text-sm whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
                       <td className="px-4 py-3 text-sm">{log.student?.full_name} ({log.student?.nis})</td>
                       <td className="px-4 py-3 text-sm">{log.item?.adab_categories?.name}</td>
-                      <td className="px-4 py-3 text-sm font-medium text-emerald-600">{log.item?.description}</td>
+                      <td className="px-4 py-3 text-sm font-medium text-slate-900">{log.item?.description}</td>
                     </tr>
                   ))}
                   {logs.length === 0 && (
@@ -251,25 +251,25 @@ export function ActionPlanManager({ categories, items, logs }: any) {
         )}
       </div>
 
-      <Modal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} title="Import Categories & Items" maxWidth="max-w-lg">
+      <Modal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} title="Import categories & items" maxWidth="max-w-lg">
         <div className="space-y-4">
               <p className="text-sm text-slate-600">
                 Upload a CSV file containing Adab Categories and their Item Descriptions. The file must have exactly two columns: <strong>Category Name, Item Description</strong>.
               </p>
               
-              <button onClick={downloadTemplate} className="text-sm text-brand-600 hover:text-brand-800 font-medium underline">
+              <button onClick={downloadTemplate} className="text-sm font-medium text-slate-700 underline hover:text-slate-950">
                 Download Template CSV
               </button>
 
               {importError && (
-                <div className="p-3 rounded-lg bg-red-50 text-red-600 text-sm font-medium border border-red-100">
+                <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
                   {importError}
                 </div>
               )}
 
               <div className="mt-4">
                 <input type="file" accept=".csv" ref={fileInputRef} onChange={handleFileUpload} className="hidden" id="csv-upload-categories" disabled={isUploading} />
-                <label htmlFor="csv-upload-categories" className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-xl transition-colors ${isUploading ? 'bg-emerald-50 border-emerald-200 cursor-wait' : 'border-slate-300 hover:bg-slate-50 hover:border-emerald-400 cursor-pointer'}`}>
+                <label htmlFor="csv-upload-categories" className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed rounded-xl transition-colors ${isUploading ? 'bg-slate-50 border-slate-300 cursor-wait' : 'border-slate-300 hover:bg-slate-50 hover:border-slate-400 cursor-pointer'}`}>
                   <div className="flex flex-col items-center justify-center pt-5 pb-6 text-slate-500">
                     <Upload className="w-8 h-8 mb-3 text-slate-400" />
                     <p className="mb-2 text-sm font-semibold">{isUploading ? 'Processing...' : 'Click to upload CSV'}</p>
@@ -278,7 +278,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
               </div>
 
               <div className="pt-4 flex justify-end">
-                <button type="button" onClick={() => setIsImportModalOpen(false)} className="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+                <button type="button" onClick={() => setIsImportModalOpen(false)} className="px-4 py-2 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md transition-colors">
                   Close
                 </button>
               </div>

@@ -39,30 +39,30 @@ export function AddStudentForm() {
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="flex items-center px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors shadow-sm"
+        className="flex items-center px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-md hover:bg-brand-700 transition-colors"
       >
         <Plus className="w-4 h-4 mr-2" />
-        Add Student
+        Add student
       </button>
 
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Add New Student">
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Add a student">
         <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
-                <div className="p-3 rounded-lg bg-red-50 text-red-600 text-sm font-medium border border-red-100">
+                <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
                   {error}
                 </div>
               )}
               
               <div>
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                Full Name
+                Full name
               </label>
               <input 
                 type="text" 
                 name="fullName" 
                 required 
                 placeholder="e.g. John Doe"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500 shadow-sm"
+                className="w-full px-4 py-3 bg-white border border-slate-200 rounded-md text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-colors duration-150 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
               />
             </div>
 
@@ -75,7 +75,7 @@ export function AddStudentForm() {
                 name="nis" 
                 required 
                 placeholder="e.g. 2024001"
-                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500 shadow-sm"
+                className="w-full px-4 py-3 bg-white border border-slate-200 rounded-md text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-colors duration-150 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
               />
             </div>
 
@@ -83,16 +83,16 @@ export function AddStudentForm() {
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)}
-                  className="px-6 py-3 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-slate-500"
+                  className="px-6 py-3 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-slate-500"
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit" 
                   disabled={isLoading}
-                  className="px-6 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-xl transition-all shadow-md disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+                  className="px-6 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-md transition-colors duration-150 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
                 >
-                  {isLoading ? 'Creating...' : 'Create Student'}
+                  {isLoading ? 'Creating...' : 'Create student'}
                 </button>
               </div>
         </form>

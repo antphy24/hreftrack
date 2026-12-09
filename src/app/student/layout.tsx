@@ -1,8 +1,30 @@
 import { ReactNode } from 'react'
-import { LayoutDashboard, CheckSquare, MessageSquare, ClipboardList, Menu } from 'lucide-react'
+import { LayoutDashboard, CheckSquare, MessageSquare, ClipboardList, KeyRound, Menu } from 'lucide-react'
 import { SignOutButton } from '@/components/SignOutButton'
 import { FamilyBar, InstituteLine } from '@/components/FamilyBar'
 import { NavLink } from '@/components/NavLink'
+import { PageTitle } from '@/components/PageTitle'
+
+const TITLES = {
+  '/student/dashboard': 'Dashboard',
+  '/student/mabbeppa': 'Mabbeppa Report',
+  '/student/action-plan': 'Action Plan',
+  '/student/english-hours': 'English Hours',
+  '/student/change-password': 'Change password',
+}
+
+/** Account actions at the foot of the navigation: change password, then log out. */
+function AccountLinks() {
+  return (
+    <div className="space-y-1">
+      <NavLink href="/student/change-password">
+        <KeyRound aria-hidden="true" />
+        Change password
+      </NavLink>
+      <SignOutButton />
+    </div>
+  )
+}
 
 function StudentNavigation({ mobile = false }: { mobile?: boolean }) {
   return (
@@ -30,14 +52,14 @@ function StudentNavigation({ mobile = false }: { mobile?: boolean }) {
 
 export default function StudentLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh w-full bg-slate-950 text-slate-200 md:h-dvh md:min-h-0">
+    <div className="dark flex min-h-dvh w-full bg-slate-950 text-slate-200 md:h-dvh md:min-h-0" style={{ colorScheme: 'dark' }}>
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-900 md:flex">
         <div className="flex h-16 shrink-0 items-center border-b border-slate-800 px-4">
           <FamilyBar home="/student/dashboard" />
         </div>
         <StudentNavigation />
         <div className="border-t border-slate-800 p-4">
-          <SignOutButton />
+          <AccountLinks />
           <InstituteLine />
         </div>
       </aside>
@@ -47,15 +69,15 @@ export default function StudentLayout({ children }: { children: ReactNode }) {
           <div className="md:hidden">
             <FamilyBar home="/student/dashboard" />
           </div>
-          <h1 className="hidden text-xl font-semibold text-white md:block">Student Dashboard</h1>
+          <PageTitle titles={TITLES} className="hidden text-lg font-semibold text-white md:block" />
           <details className="group relative md:hidden">
             <summary aria-label="Open navigation menu" className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-[10px] text-slate-200 hover:bg-slate-800 [&::-webkit-details-marker]:hidden">
               <Menu className="h-5 w-5" />
             </summary>
-            <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 text-slate-200 shadow-xl">
+            <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-700 bg-slate-900 text-slate-200 shadow-lg">
               <StudentNavigation mobile />
               <div className="border-t border-slate-800 p-3">
-                <SignOutButton />
+                <AccountLinks />
               </div>
             </div>
           </details>

@@ -12,10 +12,10 @@ export default async function LogsHistoryPage() {
   const logs = await getCounselingLogs()
 
   return (
-    <div className="py-6">
+    <div>
       <div className="sm:flex sm:items-center mb-6">
         <div className="sm:flex-auto">
-          <h2 className="text-xl font-semibold text-gray-900">Session History</h2>
+          <h2 className="text-xl font-semibold text-gray-900">Session history</h2>
           <p className="mt-2 text-sm text-gray-700">
             A complete list of all logged counseling sessions. Notes are masked by default for privacy.
           </p>
@@ -25,7 +25,7 @@ export default async function LogsHistoryPage() {
       <div className="mt-8 flex flex-col">
         <div className="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
           <div className="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
-            <div className="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+            <div className="overflow-hidden border border-slate-200 md:rounded-xl">
               <table className="min-w-full divide-y divide-gray-300">
                 <thead className="bg-gray-50">
                   <tr>
@@ -34,7 +34,7 @@ export default async function LogsHistoryPage() {
                     <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Category</th>
                     <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Intervention</th>
                     <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Follow-up</th>
-                    <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Notes (Masked)</th>
+                    <th scope="col" className="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Notes (masked)</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200 bg-white">
@@ -59,9 +59,9 @@ export default async function LogsHistoryPage() {
                       </td>
                       <td className="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
                         {log.requires_followup ? (
-                          <CheckCircle2 className="h-5 w-5 text-red-500" />
+                          <CheckCircle2 className="h-5 w-5 text-danger" aria-label="Needs follow-up" />
                         ) : (
-                          <XCircle className="h-5 w-5 text-gray-300" />
+                          <XCircle className="h-5 w-5 text-gray-300" aria-label="No follow-up" />
                         )}
                       </td>
                       <td className="px-3 py-4 text-sm text-gray-500 max-w-xs truncate">

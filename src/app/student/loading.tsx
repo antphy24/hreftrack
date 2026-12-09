@@ -3,8 +3,8 @@ import { Loader2 } from 'lucide-react'
 export default function StudentLoading() {
   return (
     <div className="flex flex-col items-center justify-center h-full min-h-[400px] space-y-4">
-      <Loader2 className="w-12 h-12 text-brand-500 animate-spin" />
-      <p className="text-slate-500 font-medium animate-pulse">Loading data...</p>
+      <Loader2 className="h-8 w-8 animate-spin text-brand-400" aria-hidden="true" />
+      <p className="text-sm text-slate-400">Loading…</p>
     </div>
   )
 }

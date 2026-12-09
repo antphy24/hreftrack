@@ -64,20 +64,20 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
   }
 
   return (
-    <div className="max-w-2xl mx-auto bg-white shadow rounded-lg p-6">
-      <h2 className="text-lg font-medium text-gray-900 mb-6">Log New Counseling Session</h2>
+    <div className="max-w-2xl mx-auto rounded-xl border border-slate-200 bg-white p-6">
+      <h2 className="text-lg font-medium text-gray-900 mb-6">Log a counseling session</h2>
       
       {success && (
-        <div className="mb-6 bg-green-50 p-4 rounded-md flex items-start">
-          <CheckCircle2 className="h-5 w-5 text-green-400 mt-0.5 mr-3" />
-          <p className="text-sm text-green-800">Session successfully logged!</p>
+        <div className="mb-6 bg-success-soft p-4 rounded-md flex items-start">
+          <CheckCircle2 className="h-5 w-5 text-success mt-0.5 mr-3" />
+          <p className="text-sm text-success-foreground">Session logged.</p>
         </div>
       )}
 
       {error && (
-        <div className="mb-6 bg-red-50 p-4 rounded-md flex items-start">
-          <AlertCircle className="h-5 w-5 text-red-400 mt-0.5 mr-3" />
-          <p className="text-sm text-red-800">{error}</p>
+        <div className="mb-6 bg-danger-soft p-4 rounded-md flex items-start">
+          <AlertCircle className="h-5 w-5 text-danger mt-0.5 mr-3" />
+          <p className="text-sm text-danger-foreground">{error}</p>
         </div>
       )}
 
@@ -91,7 +91,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
             required
             autoComplete="off"
             placeholder="Type to search students..."
-            className="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
+            className="mt-1 block w-full sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
           />
           <datalist id="student_options">
             {students.map(s => (
@@ -147,7 +147,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
             id="date"
             required
             defaultValue={new Date().toISOString().split('T')[0]}
-            className="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
+            className="mt-1 block w-full sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
           />
         </div>
 
@@ -169,7 +169,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
           </div>
 
           <div>
-            <label htmlFor="intervention_type" className="block text-sm font-medium text-gray-700">Intervention Type</label>
+            <label htmlFor="intervention_type" className="block text-sm font-medium text-gray-700">Intervention type</label>
             <select
               id="intervention_type"
               name="intervention_type"
@@ -185,13 +185,13 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
         </div>
 
         <div>
-          <label htmlFor="notes" className="block text-sm font-medium text-gray-700">Notes (Private)</label>
+          <label htmlFor="notes" className="block text-sm font-medium text-gray-700">Notes (private)</label>
           <div className="mt-1">
             <textarea
               id="notes"
               name="notes"
               rows={4}
-              className="shadow-sm focus:ring-brand-500 focus:border-brand-500 block w-full sm:text-sm border border-gray-300 rounded-md px-3 py-2"
+              className=" focus:ring-brand-500 focus:border-brand-500 block w-full sm:text-sm border border-gray-300 rounded-md px-3 py-2"
               placeholder="Session details..."
             />
           </div>
@@ -218,9 +218,9 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 disabled:opacity-50"
+            className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 disabled:opacity-50"
           >
-            {isSubmitting ? 'Logging...' : 'Log Session'}
+            {isSubmitting ? 'Logging...' : 'Log session'}
           </button>
         </div>
       </form>

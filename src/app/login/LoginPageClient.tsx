@@ -176,7 +176,7 @@ function SearchableStudentSelect({ options }: { options: any[] }) {
         onClick={() => { setIsOpen(!isOpen); if (!isOpen) setSearch('') }}
       >
         <span className={`truncate text-base sm:text-sm ${selectedOption ? 'text-slate-950' : 'text-slate-500'}`}>
-          {selectedOption ? (selectedOption.full_name || 'Unnamed Student') : 'Find your name'}
+          {selectedOption ? (selectedOption.full_name || 'Unnamed student') : 'Find your name'}
         </span>
         <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
       </button>
@@ -211,7 +211,7 @@ function SearchableStudentSelect({ options }: { options: any[] }) {
                     setSearch('')
                   }}
                 >
-                  <span>{o?.full_name || 'Unnamed Student'}</span>
+                  <span>{o?.full_name || 'Unnamed student'}</span>
                   {selectedId === o.id && <Check className="h-4 w-4 text-brand-600" aria-hidden="true" />}
                 </div>
               ))

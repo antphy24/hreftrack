@@ -11,27 +11,27 @@ export default async function CounselingDashboard() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div className="bg-white overflow-hidden shadow rounded-lg">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           <div className="p-5 flex items-center">
             <div className="flex-shrink-0">
-              <FileText className="h-6 w-6 text-brand-400" />
+              <FileText className="h-6 w-6 text-slate-500" aria-hidden="true" />
             </div>
             <div className="ml-5 w-0 flex-1">
               <dl>
-                <dt className="text-sm font-medium text-gray-500 truncate">Total Sessions</dt>
+                <dt className="text-sm font-medium text-gray-500 truncate">Total sessions</dt>
                 <dd className="text-2xl font-semibold text-gray-900">{analytics.totalSessions}</dd>
               </dl>
             </div>
           </div>
         </div>
-        <div className="bg-white overflow-hidden shadow rounded-lg">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
           <div className="p-5 flex items-center">
             <div className="flex-shrink-0">
-              <AlertCircle className="h-6 w-6 text-red-400" />
+              <AlertCircle className="h-6 w-6 text-danger" aria-hidden="true" />
             </div>
             <div className="ml-5 w-0 flex-1">
               <dl>
-                <dt className="text-sm font-medium text-gray-500 truncate">Open Follow-ups</dt>
+                <dt className="text-sm font-medium text-gray-500 truncate">Open follow-ups</dt>
                 <dd className="text-2xl font-semibold text-gray-900">{analytics.followupStudents.length}</dd>
               </dl>
             </div>
@@ -40,13 +40,13 @@ export default async function CounselingDashboard() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white shadow rounded-lg p-6">
-          <h2 className="text-lg font-medium text-gray-900 mb-4">Sessions by Category</h2>
+        <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <h2 className="text-lg font-medium text-gray-900 mb-4">Sessions by category</h2>
           <CategoryChart data={analytics.categoryCounts} />
         </div>
 
-        <div className="bg-white shadow rounded-lg p-6 flex flex-col">
-          <h2 className="text-lg font-medium text-gray-900 mb-4">Students Needing Follow-up</h2>
+        <div className="rounded-xl border border-slate-200 bg-white p-6 flex flex-col">
+          <h2 className="text-lg font-medium text-gray-900 mb-4">Students needing follow-up</h2>
           {analytics.followupStudents.length > 0 ? (
             <ul className="divide-y divide-gray-200 h-64 overflow-y-auto pr-2">
               {analytics.followupStudents.map((student) => (
@@ -57,9 +57,9 @@ export default async function CounselingDashboard() {
                   </div>
                   <Link
                     href={`/admin/dashboard/counseling/logs?student_id=${student.student_id}`}
-                    className="mt-2 sm:mt-0 px-3 py-1 bg-brand-50 text-brand-600 rounded text-xs font-medium hover:bg-brand-100 transition-colors"
+                    className="mt-2 sm:mt-0 rounded-md border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100"
                   >
-                    View Record
+                    View record
                   </Link>
                 </li>
               ))}

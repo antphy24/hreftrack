@@ -3,6 +3,16 @@ import { LayoutDashboard, Users, CheckSquare, MessageSquare, ClipboardList, Hear
 import { SignOutButton } from '@/components/SignOutButton'
 import { FamilyBar, InstituteLine } from '@/components/FamilyBar'
 import { NavLink } from '@/components/NavLink'
+import { PageTitle } from '@/components/PageTitle'
+
+const TITLES = {
+  '/admin/dashboard': 'Dashboard',
+  '/admin/students': 'Students',
+  '/admin/mabbeppa': 'Mabbeppa',
+  '/admin/action-plan': 'Action Plan',
+  '/admin/english-hours': 'English Hours',
+  '/admin/dashboard/counseling': 'Counseling',
+}
 
 function AdminNavigation({ mobile = false }: { mobile?: boolean }) {
   return (
@@ -15,7 +25,7 @@ function AdminNavigation({ mobile = false }: { mobile?: boolean }) {
         <Users aria-hidden="true" />
         Students
       </NavLink>
-      <p className="px-4 pb-1.5 pt-5 text-xs font-semibold text-slate-500">Portals</p>
+      <p className="px-4 pb-1.5 pt-5 text-xs font-medium text-slate-500">Programs</p>
       <NavLink href="/admin/mabbeppa">
         <ClipboardList aria-hidden="true" />
         Mabbeppa
@@ -39,7 +49,7 @@ function AdminNavigation({ mobile = false }: { mobile?: boolean }) {
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div
-      className="flex min-h-dvh w-full bg-slate-50 text-slate-900 md:h-dvh md:min-h-0"
+      className="light flex min-h-dvh w-full bg-slate-50 text-slate-900 md:h-dvh md:min-h-0"
       style={{ colorScheme: 'light' }}
     >
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-800 bg-slate-900 text-slate-300 md:flex">
@@ -58,12 +68,12 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           <div className="md:hidden">
             <FamilyBar home="/admin/dashboard" variant="light" />
           </div>
-          <h1 className="hidden text-xl font-semibold text-slate-950 md:block">Admin Dashboard</h1>
+          <PageTitle titles={TITLES} className="hidden text-lg font-semibold text-slate-950 md:block" />
           <details className="group relative md:hidden">
             <summary aria-label="Open navigation menu" className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-[10px] text-slate-700 hover:bg-slate-100 [&::-webkit-details-marker]:hidden">
               <Menu className="h-5 w-5" />
             </summary>
-            <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 text-slate-200 shadow-xl">
+            <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-800 bg-slate-900 text-slate-200 shadow-lg">
               <AdminNavigation mobile />
               <div className="border-t border-slate-800 p-3">
                 <SignOutButton />

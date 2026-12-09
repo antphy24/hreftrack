@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import { night } from '@/lib/ui'
 import { ActionPlanForm } from './ActionPlanForm'
 
 export default function StudentActionPlanPage() {
@@ -52,8 +53,8 @@ export default function StudentActionPlanPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
-        <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-slate-500 font-medium animate-pulse">Loading action plan...</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-400 border-t-transparent"></div>
+        <p className="text-sm text-slate-400">Loading action plan…</p>
       </div>
     )
   }
@@ -61,10 +62,10 @@ export default function StudentActionPlanPage() {
   if (!data) return null
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl">
-        <h2 className="text-2xl font-bold text-white mb-2">Daily Action Plan</h2>
-        <p className="text-slate-400 mb-8">Check off the Adab items you have practiced today.</p>
+    <div className="mx-auto max-w-4xl space-y-6">
+      <div className={night.card}>
+        <h2 className={night.title}>Daily action plan</h2>
+        <p className={`${night.lead} mb-6`}>Check off the Adab items you practised today.</p>
         
         {Object.keys(data.groupedItems).length === 0 ? (
           <div className="text-center py-8 text-slate-500">

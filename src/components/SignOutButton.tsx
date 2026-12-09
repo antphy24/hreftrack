@@ -11,9 +11,9 @@ interface SignOutButtonProps {
 }
 
 export function SignOutButton({ 
-  className = "flex items-center w-full px-4 py-3 text-sm font-medium rounded-[10px] text-slate-400 hover:bg-slate-800 hover:text-white transition-colors duration-150 group",
-  icon = <LogOut className="w-5 h-5 mr-3 group-hover:-translate-x-1 transition-transform" />,
-  label = "Sign Out"
+  className = "flex items-center w-full px-4 py-3 text-sm font-medium rounded-[10px] text-slate-300 hover:bg-slate-800/60 hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400",
+  icon = <LogOut className="w-5 h-5 mr-3 text-slate-400" aria-hidden="true" />,
+  label = "Log out"
 }: SignOutButtonProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
@@ -51,10 +51,9 @@ export function SignOutButton({
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         onConfirm={handleConfirm}
-        title="Sign Out"
-        description="Are you sure you want to sign out of your account?"
-        confirmText="Sign Out"
-        isDestructive={true}
+        title="Log out"
+        description="You will need your password to log in again."
+        confirmText="Log out"
         isLoading={isSigningOut}
       />
     </>

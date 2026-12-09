@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import { night } from '@/lib/ui'
 import { EnglishHoursForm } from './EnglishHoursForm'
 import { PeerReportForm } from './PeerReportForm'
 
@@ -54,8 +55,8 @@ export default function StudentEnglishHoursPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
-        <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-slate-500 font-medium animate-pulse">Loading english hours...</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-400 border-t-transparent"></div>
+        <p className="text-sm text-slate-400">Loading English Hours…</p>
       </div>
     )
   }
@@ -63,12 +64,12 @@ export default function StudentEnglishHoursPage() {
   if (!data) return null
 
   return (
-    <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 lg:grid-cols-2">
       
       {/* Self Log Form */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl flex flex-col">
-        <h2 className="text-2xl font-bold text-white mb-2">My English Practice</h2>
-        <p className="text-slate-400 mb-8">Select the statement you practiced speaking today.</p>
+      <div className={`${night.card} flex flex-col`}>
+        <h2 className={night.title}>My English practice</h2>
+        <p className={`${night.lead} mb-6`}>Choose the statement you practised speaking today.</p>
         
         <div className="flex-1">
           {data.statements.length > 0 ? (
@@ -80,9 +81,9 @@ export default function StudentEnglishHoursPage() {
       </div>
 
       {/* Peer Report Form */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl flex flex-col">
-        <h2 className="text-2xl font-bold text-white mb-2">Peer Report</h2>
-        <p className="text-slate-400 mb-8">Report a peer's English speaking violation or note.</p>
+      <div className={`${night.card} flex flex-col`}>
+        <h2 className={night.title}>Peer report</h2>
+        <p className={`${night.lead} mb-6`}>Report a peer who did not speak English, or add a note.</p>
         
         <div className="flex-1">
           {data.students.length > 0 ? (
