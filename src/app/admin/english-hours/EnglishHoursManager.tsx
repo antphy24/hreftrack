@@ -35,14 +35,14 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
       <div className="flex border-b border-slate-200">
         {['statements', 'self logs', 'peer reports'].map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`px-6 py-4 text-sm font-medium capitalize transition-colors ${
-              activeTab === tab ? 'border-b-2 border-brand-500 text-brand-600' : 'text-slate-500 hover:text-slate-700'
+              activeTab === tab ? 'border-b-2 border-brand-600 text-slate-950' : 'text-slate-600 hover:text-slate-950'
             }`}
           >
             {tab}
@@ -54,16 +54,16 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
         {activeTab === 'statements' && (
           <div className="space-y-6">
             <form action={addStatement} className="flex gap-4">
-              <input type="text" name="statement" placeholder="New Statement" required className="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" />
-              <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 font-medium">Add Statement</button>
+              <input type="text" name="statement" placeholder="New statement" required className="flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
+              <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium">Add statement</button>
             </form>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Statement</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Status</th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-slate-500 uppercase">Actions</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Statement</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Status</th>
+                    <th className="px-4 py-3 text-right text-xs font-medium text-slate-600">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-200">
@@ -72,10 +72,10 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
                       <td colSpan={3} className="px-4 py-3">
                         <form action={(formData) => { updateStatement(formData).then(() => setEditingStatement(null)) }} className="flex gap-4 items-center w-full">
                           <input type="hidden" name="id" value={s.id} />
-                          <input type="text" name="statement" defaultValue={s.statement} required className="flex-1 px-3 py-1.5 border rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
+                          <input type="text" name="statement" defaultValue={s.statement} required className="flex-1 px-3 py-1.5 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" autoFocus />
                           <div className="flex gap-2">
-                            <button type="submit" className="px-3 py-1.5 bg-brand-600 text-white rounded-lg text-sm font-medium hover:bg-brand-700">Save</button>
-                            <button type="button" onClick={() => setEditingStatement(null)} className="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-300">Cancel</button>
+                            <button type="submit" className="px-3 py-1.5 bg-brand-600 text-white rounded-md text-sm font-medium hover:bg-brand-700">Save</button>
+                            <button type="button" onClick={() => setEditingStatement(null)} className="px-3 py-1.5 bg-slate-200 text-slate-700 rounded-md text-sm font-medium hover:bg-slate-300">Cancel</button>
                           </div>
                         </form>
                       </td>
@@ -84,24 +84,24 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
                     <tr key={s.id}>
                       <td className="px-4 py-3 text-sm">{s.statement}</td>
                       <td className="px-4 py-3 text-sm">
-                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${s.is_active ? 'bg-brand-100 text-brand-800' : 'bg-slate-100 text-slate-800'}`}>
+                        <span className={`px-2 py-1 text-xs font-semibold rounded-full ${s.is_active ? 'bg-success-soft text-success-foreground' : 'bg-slate-100 text-slate-700'}`}>
                           {s.is_active ? 'Active' : 'Inactive'}
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right flex justify-end space-x-2">
-                        <button onClick={() => setEditingStatement(s.id)} className="text-brand-500 hover:bg-brand-50 p-2 rounded" title="Edit">
+                        <button onClick={() => setEditingStatement(s.id)} className="rounded-md p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950" title="Edit">
                           <Edit2 className="w-4 h-4" />
                         </button>
                         <button 
                           onClick={() => toggleStatementActive(s.id, s.is_active)}
-                          className={`p-2 rounded ${s.is_active ? 'text-amber-500 hover:bg-amber-50' : 'text-brand-500 hover:bg-brand-50'}`}
+                          className={`p-2 rounded-md ${s.is_active ? 'text-warning hover:bg-warning-soft' : 'text-success hover:bg-success-soft'}`}
                           title={s.is_active ? 'Deactivate' : 'Activate'}
                         >
                           {s.is_active ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
                         </button>
                         <form action={deleteStatement}>
                           <input type="hidden" name="id" value={s.id} />
-                          <button type="submit" className="text-red-500 hover:text-red-700 p-2 rounded hover:bg-red-50" title="Delete"><Trash2 className="w-4 h-4" /></button>
+                          <button type="submit" className="rounded-md p-2 text-danger transition-colors duration-150 hover:bg-danger-soft" title="Delete"><Trash2 className="w-4 h-4" /></button>
                         </form>
                       </td>
                     </tr>
@@ -115,17 +115,17 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
         {activeTab === 'self logs' && (
           <div className="space-y-4">
             <div className="flex justify-end">
-              <button onClick={handleExportSelfLogs} className="flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium text-sm">
+              <button onClick={handleExportSelfLogs} className="flex items-center rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100">
                 <Download className="w-4 h-4 mr-2" /> Export CSV
               </button>
             </div>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Student</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Statement</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Date</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Student</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Statement</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-200">
@@ -150,18 +150,18 @@ export function EnglishHoursManager({ statements, selfLogs, peerReports }: any) 
         {activeTab === 'peer reports' && (
           <div className="space-y-4">
             <div className="flex justify-end">
-              <button onClick={handleExportPeerReports} className="flex items-center px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 font-medium text-sm">
+              <button onClick={handleExportPeerReports} className="flex items-center rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100">
                 <Download className="w-4 h-4 mr-2" /> Export CSV
               </button>
             </div>
-            <div className="overflow-x-auto border rounded-lg">
+            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
               <table className="min-w-full divide-y divide-slate-200">
                 <thead className="bg-slate-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Reporter</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Reported Student</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-slate-500 uppercase">Notes</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Date</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Reporter</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Reported student</th>
+                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Notes</th>
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-slate-200">

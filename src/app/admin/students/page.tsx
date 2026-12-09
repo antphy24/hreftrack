@@ -31,15 +31,16 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
   const totalPages = Math.ceil((count || 0) / ITEMS_PER_PAGE)
 
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap">
       <table className="min-w-full divide-y divide-slate-200">
         <thead className="bg-slate-50">
           <tr>
-            <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Name</th>
-            <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">NIS</th>
-            <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Credentials</th>
-            <th className="px-6 py-4 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Joined</th>
-            <th className="px-6 py-4 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
+            <th className="px-6 py-4 text-left text-xs font-medium text-slate-600">Name</th>
+            <th className="px-6 py-4 text-left text-xs font-medium text-slate-600">NIS</th>
+            <th className="px-6 py-4 text-left text-xs font-medium text-slate-600">Credentials</th>
+            <th className="px-6 py-4 text-left text-xs font-medium text-slate-600">Joined</th>
+            <th className="px-6 py-4 text-right text-xs font-medium text-slate-600">Actions</th>
           </tr>
         </thead>
         <tbody className="bg-white divide-y divide-slate-200">
@@ -48,7 +49,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
               <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-slate-900">{student.full_name}</td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">{student.nis}</td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
-                <span className="bg-slate-100 px-2 py-1 rounded text-xs font-mono">href.institute login: NIS {student.nis}</span>
+                <span className="bg-slate-100 px-2 py-1 rounded-md text-xs font-mono">href.institute login: NIS {student.nis}</span>
               </td>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-slate-500">
                 {new Date(student.created_at).toLocaleDateString()}
@@ -73,6 +74,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
           )}
         </tbody>
       </table>
+      </div>
       {totalPages > 1 && (
         <div className="bg-slate-50 px-6 py-4 border-t border-slate-200 flex items-center justify-between">
           <div className="text-sm text-slate-500">
@@ -80,14 +82,14 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
           </div>
           <div className="flex space-x-2">
             {currentPage > 1 ? (
-              <Link href={`/admin/students?page=${currentPage - 1}${query ? `&query=${encodeURIComponent(query)}` : ''}`} className="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-600 hover:bg-slate-50">Previous</Link>
+              <Link href={`/admin/students?page=${currentPage - 1}${query ? `&query=${encodeURIComponent(query)}` : ''}`} className="px-3 py-1 bg-white border border-slate-300 rounded-md text-sm text-slate-600 hover:bg-slate-50">Previous</Link>
             ) : (
-              <button disabled className="px-3 py-1 bg-slate-100 border border-slate-200 rounded text-sm text-slate-400 cursor-not-allowed">Previous</button>
+              <button disabled className="px-3 py-1 bg-slate-100 border border-slate-200 rounded-md text-sm text-slate-400 cursor-not-allowed">Previous</button>
             )}
             {currentPage < totalPages ? (
-              <Link href={`/admin/students?page=${currentPage + 1}${query ? `&query=${encodeURIComponent(query)}` : ''}`} className="px-3 py-1 bg-white border border-slate-300 rounded text-sm text-slate-600 hover:bg-slate-50">Next</Link>
+              <Link href={`/admin/students?page=${currentPage + 1}${query ? `&query=${encodeURIComponent(query)}` : ''}`} className="px-3 py-1 bg-white border border-slate-300 rounded-md text-sm text-slate-600 hover:bg-slate-50">Next</Link>
             ) : (
-              <button disabled className="px-3 py-1 bg-slate-100 border border-slate-200 rounded text-sm text-slate-400 cursor-not-allowed">Next</button>
+              <button disabled className="px-3 py-1 bg-slate-100 border border-slate-200 rounded-md text-sm text-slate-400 cursor-not-allowed">Next</button>
             )}
           </div>
         </div>
@@ -98,7 +100,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
 
 function StudentsSkeleton() {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden animate-pulse">
+    <div className="bg-white rounded-xl border border-slate-200 overflow-hidden animate-pulse">
       <div className="h-12 bg-slate-50 border-b border-slate-200"></div>
       <div className="divide-y divide-slate-100">
         {[...Array(5)].map((_, i) => (
@@ -121,27 +123,20 @@ export default function StudentsPage({ searchParams }: { searchParams: { page?: 
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-        <div>
-          <h2 className="text-xl font-bold text-slate-800">Students Management</h2>
-          <p className="text-sm text-slate-500 mt-1">Add, view, or remove student accounts.</p>
-        </div>
-        <div className="flex items-center space-x-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <SearchStudents />
+        <div className="flex flex-wrap items-center gap-3">
           <form action={deleteAllStudents}>
             <DeleteFormButton 
-              title="Remove All Students" 
+              title="Remove all students" 
               description="Remove every student from HreFTrack? Their Track history is kept, and their logins still work in the other href.institute apps. Add them back one by one or with Bulk Add."
-              className="flex items-center space-x-2 bg-red-50 hover:bg-red-100 text-red-600 px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-red-200"
-              icon={<><Trash2 className="w-4 h-4" /><span>Remove All</span></>}
+              className="flex items-center space-x-2 bg-white hover:bg-danger-soft text-danger px-4 py-2 rounded-md text-sm font-medium transition-colors duration-150 border border-slate-200"
+              icon={<><Trash2 className="w-4 h-4" /><span>Remove all</span></>}
             />
           </form>
           <BulkAddStudentsForm />
           <AddStudentForm />
         </div>
-      </div>
-
-      <div className="flex justify-between items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
-        <SearchStudents />
       </div>
 
       <Suspense fallback={<StudentsSkeleton />} key={`${currentPage}-${query}`}>

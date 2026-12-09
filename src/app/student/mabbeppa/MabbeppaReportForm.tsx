@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { submitMabbeppaLog } from './actions'
 import { Check } from 'lucide-react'
+import { night, note } from '@/lib/ui'
 
 export function MabbeppaReportForm({ assignments, indicators }: any) {
   const [isLoading, setIsLoading] = useState(false)
@@ -35,41 +36,42 @@ export function MabbeppaReportForm({ assignments, indicators }: any) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium">
+        <div role="alert" className={note.error}>
           {error}
         </div>
       )}
       
       {success && (
-        <div className="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 text-sm font-medium flex items-center">
-          <Check className="w-5 h-5 mr-2" />
-          Report submitted successfully!
+        <div role="status" className={note.success}>
+          <Check className="mr-2 h-4 w-4" aria-hidden="true" />
+          Report sent.
         </div>
       )}
 
       <div>
-        <label className="block text-sm font-medium text-slate-300 mb-2">Select Assignment (Area & Cleaner)</label>
+        <label htmlFor="assignment_id" className={night.label}>Area and cleaner</label>
         <select 
+          id="assignment_id"
           name="assignment_id" 
           required 
-          className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+          className={night.input}
         >
-          <option value="">Choose...</option>
+          <option value="">Choose…</option>
           {assignments.map((a: any) => (
             <option key={a.id} value={a.id}>
-              {a.area?.name} - {a.cleaner?.full_name}
+              {a.area?.name} · {a.cleaner?.full_name}
             </option>
           ))}
         </select>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-slate-300 mb-2">Indicator Status</label>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <span className={night.label}>Result</span>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {indicators.map((ind: any) => (
             <label key={ind.id} className="cursor-pointer">
               <input type="radio" name="indicator_id" value={ind.id} required className="peer sr-only" />
-              <div className="px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-300 text-center peer-checked:bg-brand-500/20 peer-checked:border-brand-500 peer-checked:text-brand-400 transition-all font-medium">
+              <div className={`px-4 py-2.5 text-center text-sm font-medium text-slate-300 ${night.choice} peer-checked:border-brand-400 peer-checked:bg-slate-800 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-400`}>
                 {ind.label}
               </div>
             </label>
@@ -80,9 +82,9 @@ export function MabbeppaReportForm({ assignments, indicators }: any) {
       <button 
         type="submit" 
         disabled={isLoading}
-        className="w-full py-4 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl transition-colors disabled:opacity-50"
+        className={night.button}
       >
-        {isLoading ? 'Submitting...' : 'Submit Report'}
+        {isLoading ? 'Sending…' : 'Send report'}
       </button>
     </form>
   )

@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect } from 'react'
 import { submitPeerReport } from './actions'
-import { Check, Search, ChevronDown } from 'lucide-react'
+import { Check, Search } from 'lucide-react'
+import { night, note } from '@/lib/ui'
 
 export function PeerReportForm({ students }: any) {
   const [isLoading, setIsLoading] = useState(false)
@@ -67,29 +68,30 @@ export function PeerReportForm({ students }: any) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6 flex flex-col h-full">
       {error && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium">
+        <div role="alert" className={note.error}>
           {error}
         </div>
       )}
       
       {success && (
-        <div className="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 text-sm font-medium flex items-center">
-          <Check className="w-5 h-5 mr-2" />
-          Peer report submitted successfully!
+        <div role="status" className={note.success}>
+          <Check className="mr-2 h-4 w-4" aria-hidden="true" />
+          Peer report sent.
         </div>
       )}
 
       <div className="relative" ref={dropdownRef}>
-        <label className="block text-sm font-medium text-slate-300 mb-2">Select Peer</label>
+        <label htmlFor="peer-search" className={night.label}>Peer</label>
         
         {/* Hidden input to ensure form submission includes the student ID */}
         <input type="hidden" name="reported_student_id" value={selectedStudentId} required />
         
         <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
           <input 
+            id="peer-search"
             type="text" 
-            placeholder="Search by name or NIS..." 
+            placeholder="Search by name" 
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value)
@@ -97,16 +99,16 @@ export function PeerReportForm({ students }: any) {
               setSelectedStudentId('') // Clear selection if user starts typing again
             }}
             onFocus={() => setIsDropdownOpen(true)}
-            className="w-full pl-11 pr-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-500 placeholder-slate-500"
+            className={`${night.input} pl-9`}
             required={!selectedStudentId}
           />
           {selectedStudentId && (
-            <Check className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-500" />
+            <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-300" aria-hidden="true" />
           )}
         </div>
 
         {isDropdownOpen && (
-          <div className="absolute z-10 w-full mt-2 bg-slate-900 border border-slate-800 rounded-xl shadow-xl overflow-hidden">
+          <div className="absolute z-10 mt-2 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-lg">
             <ul className="max-h-60 overflow-y-auto py-2">
               {filteredStudents.length > 0 ? (
                 filteredStudents.map((s: any) => (
@@ -117,14 +119,14 @@ export function PeerReportForm({ students }: any) {
                       setSearchTerm(s.full_name)
                       setIsDropdownOpen(false)
                     }}
-                    className={`px-4 py-3 cursor-pointer text-sm transition-colors ${selectedStudentId === s.id ? 'bg-brand-600/20 text-brand-400' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
+                    className={`cursor-pointer px-3 py-2.5 text-sm transition-colors duration-150 ${selectedStudentId === s.id ? 'bg-slate-800 font-medium text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
                   >
                     {s.full_name}
                   </li>
                 ))
               ) : (
                 <li className="px-4 py-4 text-center text-slate-500 text-sm">
-                  No students found matching "{searchTerm}"
+                  No students match “{searchTerm}”
                 </li>
               )}
             </ul>
@@ -133,22 +135,23 @@ export function PeerReportForm({ students }: any) {
       </div>
 
       <div className="flex-1">
-        <label className="block text-sm font-medium text-slate-300 mb-2">Notes / Description</label>
+        <label htmlFor="peer-notes" className={night.label}>Notes</label>
         <textarea 
+          id="peer-notes"
           name="notes" 
           required 
           rows={4}
-          className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none h-32 placeholder-slate-600"
-          placeholder="Describe the incident or reason for report..."
+          className={`${night.input} h-32 resize-none`}
+          placeholder="What happened?"
         ></textarea>
       </div>
 
       <button 
         type="submit" 
         disabled={isLoading || !selectedStudentId}
-        className="w-full py-4 bg-slate-800 border border-brand-500/50 hover:bg-brand-600 hover:border-brand-600 text-white font-bold rounded-xl transition-colors disabled:opacity-50 mt-auto"
+        className={`${night.button} mt-auto`}
       >
-        {isLoading ? 'Submitting...' : 'Submit Report'}
+        {isLoading ? 'Sending…' : 'Send report'}
       </button>
     </form>
   )

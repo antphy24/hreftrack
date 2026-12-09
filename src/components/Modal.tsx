@@ -60,7 +60,7 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-md' 
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"
+        className="absolute inset-0 bg-slate-950/60"
         onClick={onClose}
       />
       
@@ -70,26 +70,27 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-md' 
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-title"
-        className={`relative bg-white/95 dark:bg-slate-900/95 rounded-2xl shadow-xl w-full ${maxWidth} overflow-hidden border border-slate-200/50 dark:border-slate-700/50 animate-in zoom-in-95 duration-300 ease-out mx-auto`}
+        className={`relative mx-auto w-full ${maxWidth} overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-lg animate-in fade-in zoom-in-95 duration-150 ease-out`}
       >
         
         <div className="relative z-10 flex flex-col max-h-[85vh]">
           {/* Header */}
-          <div className="px-8 py-5 border-b border-slate-100/50 dark:border-slate-800/50 flex justify-between items-center bg-white/50 dark:bg-slate-900/50">
-            <h3 id="modal-title" className="text-xl font-bold text-slate-950 dark:text-white tracking-tight">
+          <div className="flex items-center justify-between border-b border-border px-6 py-4">
+            <h3 id="modal-title" className="text-lg font-semibold">
               {title}
             </h3>
             <button 
               onClick={onClose} 
               type="button"
-              className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 rounded-full transition-all focus:outline-none focus:ring-2 focus:ring-slate-400"
+              aria-label="Close"
+              className="rounded-[10px] p-2 text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <X className="w-5 h-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
           
           {/* Content Body with break-words to fix overflow */}
-          <div className="overflow-y-auto overflow-x-hidden px-8 py-6 break-words whitespace-normal text-slate-700 dark:text-slate-300">
+          <div className="overflow-y-auto overflow-x-hidden whitespace-normal break-words px-6 py-5 text-muted-foreground">
             <div className="w-full max-w-full">
               {children}
             </div>

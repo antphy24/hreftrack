@@ -42,14 +42,15 @@ export function SearchStudents() {
   return (
     <div className="relative w-full max-w-md">
       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-        <Search className="h-5 w-5 text-slate-400" />
+        <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
       </div>
       <input
         type="text"
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Search by name or NIS..."
-        className="block w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl leading-5 bg-slate-50 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 sm:text-sm transition-all"
+        placeholder="Search by name or NIS"
+        aria-label="Search students"
+        className="block w-full pl-10 pr-4 py-2 border border-slate-200 rounded-md leading-5 bg-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-600/30 focus:border-brand-600 sm:text-sm transition-colors duration-150"
       />
     </div>
   )

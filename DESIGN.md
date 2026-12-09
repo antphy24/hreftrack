@@ -4,9 +4,9 @@ HreF Track adopts the shared HREF semantic design contract while keeping a green
 
 ## Decisions
 
-- **Identity:** hybrid. Shared semantic neutrals, typography, spacing, radii, focus, motion, and status roles; green is the primary brand and emerald the secondary brand accent.
+- **Identity:** hybrid. Shared semantic neutrals, typography, spacing, radii, focus, motion, and status roles; HreFTrack green is the only brand colour in the UI. `--brand-secondary` (emerald) stays defined for compatibility but is not used for UI.
 - **Theme:** system preference by default for semantic page surfaces; explicit `.light` and `.dark` root classes are supported as overrides.
-- **Shell:** preserve distinct role-specific workspaces. Admin remains light and student remains dark. Desktop keeps the persistent sidebar; mobile uses a compact top bar with a native disclosure navigation menu and responsive content spacing.
+- **Shell:** the HreF family shell (href-institute `DESIGN.md`, "HreF family"): family bar at the top of a Night sidebar, active item with a 2px green leading line, the Institute line at the foot. Admin works on Paper (the wrapper carries `.light`) and student on Night (the wrapper carries `.dark`), so semantic and status tokens resolve to the right palette inside each workspace. The header shows the current section's name (`components/PageTitle.tsx`). Students reach Change password and Log out from the foot of the navigation. On desktop the sidebar can be collapsed to an icon rail (`components/Sidebar.tsx`); the choice is kept in the `track-sidebar` cookie so the server renders the same width on the next visit, and labels stay available to screen readers and as tooltips. Mobile uses a compact top bar with a native disclosure navigation menu.
 - **Components:** keep the current Tailwind 3 utilities, Lucide icons, and existing component patterns. No component-library migration.
 
 ## Semantic roles
@@ -14,14 +14,14 @@ HreF Track adopts the shared HREF semantic design contract while keeping a green
 CSS variables use HSL channel values because the Tailwind 3 config wraps them with `hsl(var(--token))`.
 
 - `--brand` / `--brand-foreground`: Track's green identity. `brand-50` to `brand-950` in `tailwind.config.ts` give the shade scale (600 = logo colour).
-- `--brand-secondary`: Track's existing emerald identity accent.
+- `--brand-secondary`: legacy emerald, kept for compatibility; do not use it in new UI.
 - `--primary`: compatibility alias to the brand pair for existing shadcn-style utilities.
 - `--accent` and `--selection`: neutral hover and selection surfaces, not brand colors.
 - `--success`, `--warning`, `--danger`, and `--info`: semantic status roles.
 - `--background`, `--card`, `--popover`, `--muted`, `--border`, and `--ring`: semantic surfaces and interaction states.
 - `--sidebar` family: optional semantic roles for future gradual shell adoption; existing role-specific sidebar classes remain unchanged.
 
-Prefer semantic utilities such as `bg-background`, `bg-card`, `text-foreground`, `border-border`, `bg-brand`, and `bg-accent` when touching components. Avoid introducing new literal colors in new UI.
+Shared class strings for cards, fields, buttons, tabs and status messages live in `src/lib/ui.ts` (`night` for the student workspace, `paper` for admin). Prefer them, and semantic utilities such as `bg-background`, `bg-card`, `text-foreground`, `border-border`, `bg-brand`, and `bg-accent` when touching components. Avoid introducing new literal colors in new UI.
 
 ## Typography and density
 
@@ -33,7 +33,7 @@ Prefer semantic utilities such as `bg-background`, `bg-card`, `text-foreground`,
 
 - Admin management navigation, student management, counseling, and reporting workflows.
 - Student dashboard, Mabbeppa reports, Action Plan, and English Hours.
-- Existing green/emerald identity and status distinctions.
+- The green identity and the semantic status distinctions.
 - Supabase authentication, role access, and data flows.
 - Responsive layouts and current navigation behavior.
 
@@ -47,7 +47,7 @@ Prefer semantic utilities such as `bg-background`, `bg-card`, `text-foreground`,
 
 ## Theme behavior
 
-System preference sets the default semantic palette when neither `.light` nor `.dark` is applied to the root element. Explicit root classes take precedence. The current role-specific shells include intentionally fixed slate surfaces; these remain unchanged in this foundation.
+System preference sets the default semantic palette when neither `.light` nor `.dark` is applied. A `.light` or `.dark` class on any element sets the palette for everything inside it; the admin and student workspaces use this. `slate-*` and `gray-*` utilities are mapped to the HreF neutral scale (Paper at 50, Night at 950) in `tailwind.config.ts`.
 
 
 ## HreF app launcher shell extension
@@ -88,3 +88,14 @@ System preference sets the default semantic palette when neither `.light` nor `.
 - `tailwind.config.ts` maps `slate` and `gray` to the family neutral scale, so existing utilities land on Paper and Night.
 - Sidebar links use `src/components/NavLink.tsx` for the active state. The login page is the family login, with the student/admin choice as a segmented control.
 - Page content (dashboard cards, forms) still carries older purple, teal and gradient accents; bring those in line one screen group at a time.
+
+## Page rules (from the HreF family contract)
+
+- Cards: 12px corners (`rounded-xl`), a border, no shadow. Controls: 10px (`rounded-md` or `rounded-[10px]`). Dialogs and the login card: 16px.
+- Colour budget: green only on the mark and app name, the main button, the active navigation and tab line, focus rings, and progress and charts. Navigation and card icons stay neutral. No second accent colour, no gradients, glows or blur.
+- Status messages use the `success`, `warning` and `danger` tokens (`note` in `src/lib/ui.ts`), never literal red, green or amber, and never the brand colour.
+- Charts use the `--chart-1` to `--chart-5` values, green first.
+- Motion: colour transitions of about 150ms ease-out. No hover lifts, scaling or sliding arrows.
+- Labels in sentence case; no all-caps or tracked table headers. Program names (Action Plan, English Hours, Mabbeppa, Adab) keep their capitals.
+- Tables sit in a `custom-scrollbar overflow-x-auto` wrapper with unwrapped headers, so a wide table scrolls sideways inside its card instead of squeezing or widening the page.
+- No page heading that repeats the header title, and no helper paragraphs that restate the navigation.

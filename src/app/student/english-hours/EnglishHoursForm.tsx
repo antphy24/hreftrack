@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { submitSelfLog } from './actions'
 import { Check } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import { night, note } from '@/lib/ui'
 
 export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
   const router = useRouter()
@@ -39,25 +40,25 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium">
+        <div role="alert" className={note.error}>
           {error}
         </div>
       )}
       
       {success && (
-        <div className="p-4 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 text-sm font-medium flex items-center">
-          <Check className="w-5 h-5 mr-2" />
-          Practice logged successfully!
+        <div role="status" className={note.success}>
+          <Check className="mr-2 h-4 w-4" aria-hidden="true" />
+          Practice logged.
         </div>
       )}
 
       <div>
-        <label className="block text-sm font-medium text-slate-300 mb-2">Select Statement</label>
+        <span className={night.label}>Statement</span>
         <div className="space-y-3">
           {statements.map((stmt: any) => {
             const isLogged = loggedStatementIds.includes(stmt.id)
             return (
-              <label key={stmt.id} className={`flex items-start p-4 rounded-xl border transition-all cursor-pointer ${isLogged ? 'bg-brand-500/10 border-brand-500/30' : 'bg-slate-950 border-slate-800 hover:border-slate-700'}`}>
+              <label key={stmt.id} className={`flex cursor-pointer items-start p-4 ${night.choice}`}>
                 <div className="flex items-center h-5">
                   <input 
                     type="radio" 
@@ -65,12 +66,12 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
                     value={stmt.id} 
                     required 
                     disabled={isLogged}
-                    className="w-5 h-5 border-slate-700 text-brand-600 focus:ring-brand-500 bg-slate-900 disabled:opacity-50" 
+                    className="h-5 w-5 border-slate-600 bg-slate-900 text-brand-600 focus:ring-2 focus:ring-brand-400 disabled:opacity-60" 
                   />
                 </div>
                 <div className="ml-3 text-sm">
-                  <span className={`font-medium ${isLogged ? 'text-brand-400' : 'text-slate-300'}`}>{stmt.statement}</span>
-                  {isLogged && <p className="text-xs text-brand-500/70 mt-1">Logged today</p>}
+                  <span className={`font-medium ${isLogged ? 'text-slate-400' : 'text-slate-200'}`}>{stmt.statement}</span>
+                  {isLogged && <p className="mt-1 text-xs font-medium text-success">Logged today</p>}
                 </div>
               </label>
             )
@@ -81,9 +82,9 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
       <button 
         type="submit" 
         disabled={isLoading}
-        className="w-full py-4 bg-brand-600 hover:bg-brand-500 text-white font-bold rounded-xl transition-colors disabled:opacity-50 mt-auto"
+        className={`${night.button} mt-auto`}
       >
-        {isLoading ? 'Submitting...' : 'Log Practice'}
+        {isLoading ? 'Logging…' : 'Log practice'}
       </button>
     </form>
   )

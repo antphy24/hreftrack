@@ -9,7 +9,8 @@
  * and it keeps its distinct admin/student shells.
  * Neutrals are the HreF family Paper/Night set (href-institute brand/family/tokens.hsl.css).
  */
-:root {
+:root,
+.light {
   color-scheme: light;
 
   --background: 225 25% 96.9%;
@@ -201,12 +202,6 @@ body {
 @layer utilities {
   .text-balance {
     text-wrap: balance;
-  }
-  .animation-delay-2000 {
-    animation-delay: 2s;
-  }
-  .animation-delay-4000 {
-    animation-delay: 4s;
   }
 }
 

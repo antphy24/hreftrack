@@ -7,17 +7,16 @@ import { createClient } from '@/utils/supabase/client'
 
 function StudentDashboardSkeleton() {
   return (
-    <div className="animate-pulse space-y-8">
-      <div className="bg-slate-800 p-8 rounded-3xl border border-slate-700 h-48"></div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div className="animate-pulse space-y-6">
+      <div className="h-14 w-72 rounded-[10px] bg-slate-800"></div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {[...Array(3)].map((_, i) => (
-          <div key={i} className="bg-slate-800 h-64 rounded-3xl border border-slate-700"></div>
+          <div key={i} className="h-44 rounded-xl border border-slate-800 bg-slate-900"></div>
         ))}
       </div>
     </div>
   )
 }
-
 function StudentDashboardData() {
   const [profile, setProfile] = useState<{ full_name: string, nis: string } | null>(null)
   const [loading, setLoading] = useState(true)
@@ -40,61 +39,35 @@ function StudentDashboardData() {
   if (loading) return <StudentDashboardSkeleton />
 
   const cards = [
-    { 
-      title: 'Mabbeppa Report', 
-      desc: 'Submit your cleaning duty report.',
-      icon: ClipboardList, 
-      href: '/student/mabbeppa',
-      color: 'text-brand-400',
-      bg: 'bg-brand-400/10',
-      border: 'border-brand-500/20',
-      hover: 'hover:border-brand-500/50'
-    },
-    { 
-      title: 'Action Plan', 
-      desc: 'Check off your daily Adab items.',
-      icon: CheckSquare, 
-      href: '/student/action-plan',
-      color: 'text-emerald-400',
-      bg: 'bg-emerald-400/10',
-      border: 'border-emerald-500/20',
-      hover: 'hover:border-emerald-500/50'
-    },
-    { 
-      title: 'English Hours', 
-      desc: 'Submit speaking practice or report peers.',
-      icon: MessageSquare, 
-      href: '/student/english-hours',
-      color: 'text-brand-400',
-      bg: 'bg-brand-400/10',
-      border: 'border-brand-500/20',
-      hover: 'hover:border-brand-500/50'
-    },
+    { title: 'Mabbeppa Report', desc: 'Submit your cleaning duty report.', icon: ClipboardList, href: '/student/mabbeppa' },
+    { title: 'Action Plan', desc: 'Check off your daily Adab items.', icon: CheckSquare, href: '/student/action-plan' },
+    { title: 'English Hours', desc: 'Log speaking practice or report a peer.', icon: MessageSquare, href: '/student/english-hours' },
   ]
 
   return (
     <>
-      <div className="bg-slate-900 p-8 rounded-3xl border border-slate-700 shadow-2xl relative overflow-hidden">
-        <div className="relative z-10">
-          <h2 className="text-3xl font-bold text-white mb-2">Welcome, {profile?.full_name || 'Student'}!</h2>
-          <p className="text-slate-400">NIS: {profile?.nis}</p>
-          <p className="text-slate-300 mt-4 max-w-xl text-lg">
-            Complete your daily reports and tracking below. Make sure to submit your Action Plan every day.
-          </p>
-        </div>
+      <div>
+        <h2 className="text-2xl font-semibold text-white">Welcome, {profile?.full_name || 'Student'}</h2>
+        <p className="mt-1 text-sm text-slate-400">
+          {profile?.nis ? <>NIS {profile.nis} · </> : null}Submit your Action Plan every day.
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {cards.map((card, idx) => (
-          <Link key={idx} href={card.href} className={`group bg-slate-900 rounded-3xl p-6 border ${card.border} ${card.hover} transition-all duration-300 hover:shadow-xl hover:-translate-y-1 relative overflow-hidden flex flex-col h-full`}>
-            <div className={`w-14 h-14 rounded-2xl ${card.bg} flex items-center justify-center mb-6 transition-transform group-hover:scale-110`}>
-              <card.icon className={`w-7 h-7 ${card.color}`} />
-            </div>
-            <h3 className="text-xl font-bold text-white mb-2">{card.title}</h3>
-            <p className="text-slate-400 text-sm flex-1">{card.desc}</p>
-            <div className="mt-6 flex items-center text-sm font-semibold text-slate-300 group-hover:text-white transition-colors">
-              Go to Portal <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-            </div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {cards.map((card) => (
+          <Link
+            key={card.href}
+            href={card.href}
+            className="group flex h-full flex-col rounded-xl border border-slate-800 bg-slate-900 p-5 transition-colors duration-150 ease-out hover:border-slate-700 hover:bg-slate-800/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+          >
+            <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-[10px] border border-slate-700 text-slate-300">
+              <card.icon className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 className="text-base font-semibold text-white">{card.title}</h3>
+            <p className="mt-1 flex-1 text-sm text-slate-400">{card.desc}</p>
+            <span className="mt-4 flex items-center text-sm font-medium text-slate-300 transition-colors duration-150 group-hover:text-white">
+              Open <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+            </span>
           </Link>
         ))}
       </div>
@@ -104,7 +77,7 @@ function StudentDashboardData() {
 
 export default function StudentDashboard() {
   return (
-    <div className="space-y-8 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       <StudentDashboardData />
     </div>
   )

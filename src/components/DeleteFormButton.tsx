@@ -13,9 +13,9 @@ interface DeleteFormButtonProps {
 }
 
 export function DeleteFormButton({ 
-  title = 'Confirm Deletion', 
+  title = 'Confirm deletion', 
   description = 'Are you sure you want to delete this item? This action cannot be undone.',
-  className = "text-red-500 hover:text-red-700 p-2 rounded-lg hover:bg-red-50 transition-colors",
+  className = "rounded-[10px] p-2 text-danger transition-colors duration-150 hover:bg-danger-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-danger",
   icon = <Trash2 className="w-4 h-4" />
 }: DeleteFormButtonProps) {
   const [isOpen, setIsOpen] = useState(false)

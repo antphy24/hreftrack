@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import { night } from '@/lib/ui'
 import { MabbeppaReportForm } from './MabbeppaReportForm'
 
 export default function StudentMabbeppaPage() {
@@ -58,40 +59,40 @@ export default function StudentMabbeppaPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
-        <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin"></div>
-        <p className="text-slate-500 font-medium animate-pulse">Loading portal...</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-400 border-t-transparent"></div>
+        <p className="text-sm text-slate-400">Loading reports…</p>
       </div>
     )
   }
 
   if (!data || data.assignments.length === 0) {
     return (
-      <div className="max-w-3xl mx-auto mt-12 bg-slate-900 border border-slate-800 rounded-3xl p-12 text-center shadow-xl">
-        <h2 className="text-2xl font-bold text-white mb-4">No Assignments Found</h2>
-        <p className="text-slate-400 text-lg">You have not been assigned as a reporter for any Mabbeppa areas.</p>
+      <div className={`${night.card} mx-auto mt-6 max-w-3xl py-12 text-center`}>
+        <h2 className={night.title}>No assignments yet</h2>
+        <p className={night.lead}>You are not a reporter for any Mabbeppa area.</p>
       </div>
     )
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl">
-        <h2 className="text-2xl font-bold text-white mb-2">Submit Mabbeppa Report</h2>
-        <p className="text-slate-400 mb-8">Select the area/cleaner you are responsible for reporting on.</p>
+    <div className="mx-auto max-w-4xl space-y-6">
+      <div className={night.card}>
+        <h2 className={night.title}>Submit a Mabbeppa report</h2>
+        <p className={`${night.lead} mb-6`}>Choose the area and cleaner you report on.</p>
         
         <MabbeppaReportForm assignments={data.assignments} indicators={data.indicators} />
       </div>
 
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-xl">
-        <h3 className="text-xl font-bold text-white mb-6">Your Recent Reports</h3>
-        <div className="overflow-x-auto">
+      <div className={night.card}>
+        <h3 className={`${night.title} mb-4`}>Your recent reports</h3>
+        <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap">
           <table className="min-w-full divide-y divide-slate-800">
             <thead>
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Date</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Area</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Cleaner</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</th>
+                <th className={night.th}>Date</th>
+                <th className={night.th}>Area</th>
+                <th className={night.th}>Cleaner</th>
+                <th className={night.th}>Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/50">
@@ -100,7 +101,7 @@ export default function StudentMabbeppaPage() {
                   <td className="px-4 py-4 text-sm text-slate-300">{new Date(log.created_at).toLocaleString()}</td>
                   <td className="px-4 py-4 text-sm text-slate-300">{(log.area as any)?.name}</td>
                   <td className="px-4 py-4 text-sm text-slate-300">{log.cleaner?.full_name}</td>
-                  <td className="px-4 py-4 text-sm font-medium text-brand-400">{log.indicator?.label}</td>
+                  <td className="px-4 py-4 text-sm font-medium text-slate-100">{log.indicator?.label}</td>
                 </tr>
               ))}
               {data.recentLogs.length === 0 && (

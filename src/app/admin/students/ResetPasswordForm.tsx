@@ -45,8 +45,8 @@ export function ResetPasswordForm({ studentId, studentName }: { studentId: strin
           setSuccess(false)
           setError(null)
         }}
-        title="Reset Password"
-        className="text-brand-500 hover:text-brand-700 p-2 rounded-lg hover:bg-brand-50 transition-colors"
+        title="Reset password"
+        className="rounded-md p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950"
       >
         <Key className="w-4 h-4" />
       </button>
@@ -55,25 +55,25 @@ export function ResetPasswordForm({ studentId, studentName }: { studentId: strin
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}
         onConfirm={handleConfirm}
-        title="Reset Password"
+        title="Reset password"
         description={
           <div className="space-y-4">
             <p>
               Are you sure you want to reset <span className="font-semibold text-slate-800 dark:text-white">{studentName}</span>'s password to their NIS? This is their href.institute login, so it changes for all apps.
             </p>
             {error && (
-              <div className="p-3 rounded-lg bg-red-50 text-red-600 text-sm font-medium border border-red-100">
+              <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
                 {error}
               </div>
             )}
             {success && (
-              <div className="p-3 rounded-lg bg-emerald-50 text-emerald-600 text-sm font-medium border border-emerald-100">
+              <div className="p-3 rounded-lg bg-success-soft text-success-foreground text-sm font-medium">
                 Password updated successfully!
               </div>
             )}
           </div>
         }
-        confirmText="Reset Password"
+        confirmText="Reset password"
         isLoading={isLoading}
       />
 

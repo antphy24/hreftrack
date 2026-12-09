@@ -79,13 +79,13 @@ export function BulkAddStudentsForm() {
           setError(null)
           setResults(null)
         }}
-        className="flex items-center px-4 py-2 bg-slate-100 text-slate-700 text-sm font-medium rounded-lg hover:bg-slate-200 transition-colors shadow-sm"
+        className="flex items-center rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100"
       >
         <Upload className="w-4 h-4 mr-2" />
-        Import Students
+        Import students
       </button>
 
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Bulk Add Students" maxWidth="max-w-lg">
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Bulk add students" maxWidth="max-w-lg">
         <div className="space-y-4">
               <p className="text-sm text-slate-600">
                 Upload a CSV file containing student information. The file must have a header row and two columns exactly in this order: <strong>Full Name, NIS</strong>.
@@ -93,30 +93,30 @@ export function BulkAddStudentsForm() {
               
               <button 
                 onClick={downloadTemplate}
-                className="text-sm text-brand-600 hover:text-brand-800 font-medium underline"
+                className="text-sm font-medium text-slate-700 underline hover:text-slate-950"
               >
                 Download Template CSV
               </button>
 
               {error && (
-                <div className="p-3 rounded-lg bg-red-50 text-red-600 text-sm font-medium border border-red-100">
+                <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
                   {error}
                 </div>
               )}
 
               {results && (
-                <div className={`p-4 rounded-lg border ${results.errors.length > 0 ? 'bg-amber-50 border-amber-200' : 'bg-emerald-50 border-emerald-200'}`}>
-                  <h4 className={`font-semibold ${results.errors.length > 0 ? 'text-amber-800' : 'text-emerald-800'}`}>
+                <div className={`p-4 rounded-lg border ${results.errors.length > 0 ? 'bg-warning-soft border-transparent' : 'bg-success-soft border-transparent'}`}>
+                  <h4 className={`font-semibold ${results.errors.length > 0 ? 'text-warning-foreground' : 'text-success-foreground'}`}>
                     Import Complete
                   </h4>
-                  <p className={`text-sm mt-1 ${results.errors.length > 0 ? 'text-amber-700' : 'text-emerald-700'}`}>
+                  <p className={`text-sm mt-1 ${results.errors.length > 0 ? 'text-warning-foreground' : 'text-success-foreground'}`}>
                     Successfully created {results.successCount} student(s).
                   </p>
                   
                   {results.errors.length > 0 && (
                     <div className="mt-3">
-                      <p className="text-sm font-semibold text-amber-800 mb-1">Errors ({results.errors.length}):</p>
-                      <ul className="text-xs text-amber-700 list-disc list-inside max-h-32 overflow-y-auto space-y-1">
+                      <p className="text-sm font-semibold text-warning-foreground mb-1">Errors ({results.errors.length}):</p>
+                      <ul className="text-xs text-warning-foreground list-disc list-inside max-h-32 overflow-y-auto space-y-1">
                         {results.errors.map((err, i) => (
                           <li key={i}>{err}</li>
                         ))}
@@ -138,10 +138,10 @@ export function BulkAddStudentsForm() {
                 />
                 <label 
                   htmlFor="csv-upload" 
-                  className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-2xl transition-all ${
+                  className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-xl transition-colors duration-150 ${
                     isLoading 
-                      ? 'bg-brand-50/50 border-brand-200 dark:bg-brand-900/20 dark:border-brand-800 cursor-wait' 
-                      : 'border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-brand-400 dark:hover:border-brand-500 cursor-pointer shadow-sm'
+                      ? 'bg-slate-50 border-slate-300 cursor-wait' 
+                      : 'border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-slate-400 cursor-pointer'
                   }`}
                 >
                   <div className="flex flex-col items-center justify-center pt-5 pb-6 text-slate-500 dark:text-slate-400">
@@ -157,7 +157,7 @@ export function BulkAddStudentsForm() {
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)}
-                  className="px-6 py-3 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl transition-all focus:outline-none focus:ring-2 focus:ring-slate-500"
+                  className="px-6 py-3 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-slate-500"
                 >
                   Close
                 </button>

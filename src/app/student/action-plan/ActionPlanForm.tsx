@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { submitActionPlan } from './actions'
 import { Check } from 'lucide-react'
+import { night, note } from '@/lib/ui'
 
 export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
   const [isLoading, setIsLoading] = useState(false)
@@ -32,29 +33,29 @@ export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-8">
+    <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium">
+        <div role="alert" className={note.error}>
           {error}
         </div>
       )}
       
       {success && (
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm font-medium flex items-center">
-          <Check className="w-5 h-5 mr-2" />
-          Action Plan updated successfully!
+        <div role="status" className={note.success}>
+          <Check className="mr-2 h-4 w-4" aria-hidden="true" />
+          Action plan saved.
         </div>
       )}
 
-      <div className="space-y-8">
+      <div className="space-y-6">
         {Object.keys(groupedItems).map(category => (
-          <div key={category} className="space-y-4">
-            <h3 className="text-lg font-semibold text-emerald-400 border-b border-slate-800 pb-2">{category}</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div key={category} className="space-y-3">
+            <h3 className="border-b border-slate-800 pb-2 text-sm font-semibold text-slate-200">{category}</h3>
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {groupedItems[category].map((item: any) => {
                 const isLogged = loggedItemIds.includes(item.id)
                 return (
-                  <label key={item.id} className={`flex items-start p-4 rounded-xl border transition-all cursor-pointer ${isLogged ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-slate-950 border-slate-800 hover:border-slate-700'}`}>
+                  <label key={item.id} className={`flex cursor-pointer items-start p-4 ${night.choice}`}>
                     <div className="flex items-center h-5">
                       <input 
                         type="checkbox" 
@@ -62,12 +63,12 @@ export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
                         value={item.id} 
                         defaultChecked={isLogged}
                         disabled={isLogged}
-                        className="w-5 h-5 rounded border-slate-700 text-emerald-600 focus:ring-emerald-500 bg-slate-900 disabled:opacity-50" 
+                        className="h-5 w-5 rounded border-slate-600 bg-slate-900 text-brand-600 focus:ring-2 focus:ring-brand-400 disabled:opacity-60" 
                       />
                     </div>
                     <div className="ml-3 text-sm">
-                      <span className={`font-medium ${isLogged ? 'text-emerald-400' : 'text-slate-300'}`}>{item.description}</span>
-                      {isLogged && <p className="text-xs text-emerald-500/70 mt-1">Completed today</p>}
+                      <span className={`font-medium ${isLogged ? 'text-slate-400' : 'text-slate-200'}`}>{item.description}</span>
+                      {isLogged && <p className="mt-1 text-xs font-medium text-success">Done today</p>}
                     </div>
                   </label>
                 )
@@ -80,9 +81,9 @@ export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
       <button 
         type="submit" 
         disabled={isLoading}
-        className="w-full py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl transition-colors disabled:opacity-50"
+        className={night.button}
       >
-        {isLoading ? 'Saving...' : 'Save Action Plan'}
+        {isLoading ? 'Saving…' : 'Save action plan'}
       </button>
     </form>
   )

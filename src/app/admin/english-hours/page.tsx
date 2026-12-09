@@ -34,7 +34,7 @@ async function EnglishHoursData() {
 
 function EnglishHoursSkeleton() {
   return (
-    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 animate-pulse space-y-6">
+    <div className="bg-white rounded-xl border border-slate-200 p-6 animate-pulse space-y-6">
       <div className="h-10 bg-slate-200 rounded w-1/4"></div>
       <div className="space-y-4">
         {[...Array(3)].map((_, i) => (
@@ -48,10 +48,6 @@ function EnglishHoursSkeleton() {
 export default function EnglishHoursPage() {
   return (
     <div className="space-y-6">
-      <div className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-        <h2 className="text-xl font-bold text-slate-800">English Hours Management</h2>
-        <p className="text-sm text-slate-500 mt-1">Manage statements, self logs, and peer reports.</p>
-      </div>
 
       <Suspense fallback={<EnglishHoursSkeleton />}>
         <EnglishHoursData />

@@ -22,19 +22,19 @@ export function AlertModal({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title}>
       <div className="flex flex-col items-center text-center">
-        <div className="w-16 h-16 rounded-full flex items-center justify-center mb-6 shadow-inner bg-brand-50 text-brand-600 dark:bg-brand-950/50 dark:text-brand-400">
-          <Info className="w-8 h-8" />
+        <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-muted text-muted-foreground">
+          <Info className="h-5 w-5" aria-hidden="true" />
         </div>
         
-        <div className="text-base text-slate-600 dark:text-slate-300 mb-8 break-words whitespace-normal w-full px-2 max-w-full overflow-x-hidden whitespace-pre-wrap">
+        <div className="mb-6 text-sm text-muted-foreground break-words whitespace-normal w-full px-2 max-w-full overflow-x-hidden whitespace-pre-wrap">
           {description}
         </div>
         
-        <div className="flex w-full pt-2">
+        <div className="flex w-full">
           <button 
             type="button" 
             onClick={onClose}
-            className="w-full px-4 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-500 rounded-xl transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+            className="w-full rounded-[10px] bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
           >
             {buttonText}
           </button>
