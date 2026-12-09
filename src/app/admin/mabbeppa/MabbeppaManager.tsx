@@ -98,13 +98,16 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative">
-      <div className="flex border-b border-slate-200 overflow-x-auto">
+      <div role="tablist" aria-label="Mabbeppa sections" className="flex overflow-x-auto border-b border-slate-200">
         {['areas', 'indicators', 'assignments', 'logs'].map(tab => (
           <button
             key={tab}
+            type="button"
+            role="tab"
+            aria-selected={activeTab === tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-6 py-4 text-sm font-medium capitalize transition-colors whitespace-nowrap ${
-              activeTab === tab ? 'border-b-2 border-brand-600 text-slate-950' : 'text-slate-600 hover:text-slate-950'
+            className={`whitespace-nowrap border-b-2 px-6 py-4 text-sm font-medium transition-colors duration-150 first-letter:uppercase focus-visible:bg-slate-100 focus-visible:text-slate-950 focus-visible:outline-none ${
+              activeTab === tab ? 'border-brand-600 text-slate-950' : 'border-transparent text-slate-600 hover:text-slate-950'
             }`}
           >
             {tab}
@@ -131,7 +134,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
               </div>
             </div>
             
-            <ul className="divide-y divide-slate-100 border rounded-lg">
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
               {areas.map((a: any) => (
                 <li key={a.id} className="flex justify-between items-center p-4 hover:bg-slate-50">
                   {editingArea === a.id ? (
@@ -165,7 +168,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
               <input type="text" name="label" placeholder="New indicator label" required className="flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
               <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium">Add indicator</button>
             </form>
-            <ul className="divide-y divide-slate-100 border rounded-lg">
+            <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
               {indicators.map((i: any) => (
                 <li key={i.id} className="flex justify-between items-center p-4 hover:bg-slate-50">
                   {editingIndicator === i.id ? (
@@ -298,7 +301,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                       <td className="px-4 py-3 text-sm whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
                       <td className="px-4 py-3 text-sm">{log.mabbeppa_areas?.name}</td>
                       <td className="px-4 py-3 text-sm">{log.cleaner?.full_name}</td>
-                      <td className="px-4 py-3 text-sm font-medium text-brand-600">{log.mabbeppa_indicators?.label}</td>
+                      <td className="px-4 py-3 text-sm font-medium text-slate-900">{log.mabbeppa_indicators?.label}</td>
                       <td className="px-4 py-3 text-sm">{log.reporter?.full_name}</td>
                     </tr>
                   ))}
@@ -327,7 +330,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
               </button>
 
               {importError && (
-                <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
+                <div className="p-3 rounded-md bg-danger-soft text-danger-foreground text-sm font-medium">
                   {importError}
                 </div>
               )}
@@ -392,7 +395,7 @@ function SearchableSelect({ options, value, onChange, placeholder, name }: any) 
       </div>
       
       {isOpen && (
-        <div className="absolute z-10 w-full mt-1 bg-white border rounded-lg shadow-xl">
+        <div className="absolute z-10 w-full mt-1 bg-white border border-slate-200 rounded-md shadow-lg">
           <div className="p-2 border-b flex items-center bg-slate-50 rounded-t-lg">
             <Search className="w-4 h-4 text-slate-400 mr-2" />
             <input 
@@ -475,8 +478,8 @@ function SearchableMultiSelect({ options, values, onChange, placeholder }: any) 
           return (
             <span key={v} className="bg-slate-100 border border-slate-200 text-slate-800 text-xs px-2 py-1 rounded-md flex items-center font-medium">
               {opt.label}
-              <button type="button" onClick={(e) => removeValue(e, v)} className="ml-1.5 hover:text-slate-950 focus:outline-none">
-                <X className="w-3 h-3" />
+              <button type="button" onClick={(e) => removeValue(e, v)} aria-label={`Remove ${opt.label}`} className="ml-1.5 rounded-[4px] transition-colors duration-150 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+                <X className="w-3 h-3" aria-hidden="true" />
               </button>
             </span>
           )
@@ -497,7 +500,7 @@ function SearchableMultiSelect({ options, values, onChange, placeholder }: any) 
       </div>
       
       {isOpen && (
-        <div className="absolute z-10 w-full mt-1 bg-white border rounded-lg shadow-xl">
+        <div className="absolute z-10 w-full mt-1 bg-white border border-slate-200 rounded-md shadow-lg">
           <div className="max-h-60 overflow-y-auto">
             {filteredOptions.length === 0 ? (
               <div className="p-3 text-sm text-slate-500 text-center">No results found</div>

@@ -62,12 +62,12 @@ export function ResetPasswordForm({ studentId, studentName }: { studentId: strin
               Are you sure you want to reset <span className="font-semibold text-slate-800 dark:text-white">{studentName}</span>'s password to their NIS? This is their href.institute login, so it changes for all apps.
             </p>
             {error && (
-              <div className="p-3 rounded-lg bg-danger-soft text-danger-foreground text-sm font-medium">
+              <div className="p-3 rounded-md bg-danger-soft text-danger-foreground text-sm font-medium">
                 {error}
               </div>
             )}
             {success && (
-              <div className="p-3 rounded-lg bg-success-soft text-success-foreground text-sm font-medium">
+              <div className="p-3 rounded-md bg-success-soft text-success-foreground text-sm font-medium">
                 Password updated successfully!
               </div>
             )}
