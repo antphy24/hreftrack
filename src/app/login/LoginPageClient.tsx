@@ -1,12 +1,11 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState } from 'react'
 import { login, studentLogin } from './actions'
-import { Search, ChevronDown, Check } from 'lucide-react'
 import { Logo } from '@/components/Logo'
 import { InstituteMark } from '@/components/FamilyBar'
 
-export function LoginPageClient({ students = [] }: { students?: any[] }) {
+export function LoginPageClient() {
   const [activeTab, setActiveTab] = useState<'student' | 'admin'>('student')
   
   const [error, setError] = useState<string | null>(null)
@@ -74,10 +73,10 @@ export function LoginPageClient({ students = [] }: { students?: any[] }) {
 
         {activeTab === 'student' ? (
           <form onSubmit={handleStudentSubmit} className="mt-5 space-y-4">
-            <div className="space-y-1.5">
-              <span className="block text-sm font-medium">Your name</span>
-              <SearchableStudentSelect options={students} />
-            </div>
+            <label className="block space-y-1.5">
+              <span className="block text-sm font-medium">NIS</span>
+              <input type="text" name="nis" required autoComplete="username" inputMode="numeric" placeholder="04.0985.2025" className={inputClass} />
+            </label>
             <label className="block space-y-1.5">
               <span className="block text-sm font-medium">Password</span>
               <input type="password" name="password" required autoComplete="current-password" className={inputClass} />
@@ -141,84 +140,5 @@ function SubmitButton({ isLoading }: { isLoading: boolean }) {
         'Log in'
       )}
     </button>
-  )
-}
-
-function SearchableStudentSelect({ options }: { options: any[] }) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [search, setSearch] = useState('')
-  const [selectedId, setSelectedId] = useState('')
-  const wrapperRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (wrapperRef.current && !wrapperRef.current.contains(event.target as Node)) {
-        setIsOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  const filteredOptions = options.filter(o => 
-    (o?.full_name || '').toLowerCase().includes(search.toLowerCase())
-  )
-  const selectedOption = options.find(o => o.id === selectedId)
-
-  return (
-    <div className="relative w-full" ref={wrapperRef}>
-      <input type="hidden" name="pid" value={selectedId} required />
-      <button
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={isOpen}
-        className="flex w-full items-center justify-between rounded-[10px] border border-slate-200 bg-white px-3 py-2.5 text-left transition-colors duration-150 hover:border-slate-300 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30"
-        onClick={() => { setIsOpen(!isOpen); if (!isOpen) setSearch('') }}
-      >
-        <span className={`truncate text-base sm:text-sm ${selectedOption ? 'text-slate-950' : 'text-slate-500'}`}>
-          {selectedOption ? (selectedOption.full_name || 'Unnamed student') : 'Find your name'}
-        </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
-      </button>
-
-      {isOpen && (
-        <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg">
-          <div className="flex items-center border-b border-slate-200 px-3 py-2.5">
-            <Search className="mr-2 h-4 w-4 text-slate-500" aria-hidden="true" />
-            <input
-              type="text"
-              aria-label="Search names"
-              className="w-full bg-transparent text-base text-slate-950 placeholder-slate-500 outline-none sm:text-sm"
-              placeholder="Type to search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              autoFocus
-            />
-          </div>
-          <div role="listbox" className="custom-scrollbar max-h-60 overflow-y-auto">
-            {filteredOptions.length === 0 ? (
-              <div className="p-4 text-center text-sm text-slate-600">No students found</div>
-            ) : (
-              filteredOptions.map((o) => (
-                <div
-                  key={o.id}
-                  role="option"
-                  aria-selected={selectedId === o.id}
-                  className={`flex cursor-pointer items-center justify-between px-3 py-2.5 text-sm transition-colors hover:bg-slate-100 ${selectedId === o.id ? 'font-medium text-slate-950' : 'text-slate-700'}`}
-                  onClick={() => {
-                    setSelectedId(o.id)
-                    setIsOpen(false)
-                    setSearch('')
-                  }}
-                >
-                  <span>{o?.full_name || 'Unnamed student'}</span>
-                  {selectedId === o.id && <Check className="h-4 w-4 text-brand-600" aria-hidden="true" />}
-                </div>
-              ))
-            )}
-          </div>
-        </div>
-      )}
-    </div>
   )
 }

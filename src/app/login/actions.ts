@@ -2,7 +2,6 @@
 
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
-import { createAdminClient } from '@/utils/supabase/admin'
 import { loginEmailOf } from '@/lib/login-id'
 
 /** Signs in with the shared href.institute login, then sends the person to their side of Track. */
@@ -36,25 +35,13 @@ export async function login(formData: FormData) {
   return signInAndRoute(loginEmailOf(id), password, 'Wrong NIK or password')
 }
 
-/** Student tab: the name picked from the list (pid), or a typed NIS. */
+/** Student tab: the student's NIS. */
 export async function studentLogin(formData: FormData) {
-  const pid = formData.get('pid')?.toString()
   const nis = formData.get('nis')?.toString().trim()
   const password = formData.get('password')?.toString()
 
-  if (!pid && !nis) return { error: 'Please choose your name or type your NIS' }
+  if (!nis) return { error: 'Please type your NIS' }
   if (!password) return { error: 'Please enter your password' }
 
-  let email: string
-  if (nis) {
-    email = loginEmailOf(nis)
-  } else {
-    // The list only holds names and ids; the login email is looked up here, on the server.
-    const adminClient = createAdminClient()
-    const { data: authUser, error } = await adminClient.auth.admin.getUserById(pid!)
-    if (error || !authUser?.user?.email) return { error: 'Wrong name or password' }
-    email = authUser.user.email
-  }
-
-  return signInAndRoute(email, password, nis ? 'Wrong NIS or password' : 'Wrong name or password')
+  return signInAndRoute(loginEmailOf(nis), password, 'Wrong NIS or password')
 }
