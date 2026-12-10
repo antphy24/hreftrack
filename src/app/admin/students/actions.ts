@@ -3,7 +3,7 @@
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { revalidatePath } from 'next/cache'
-import { LOGIN_DOMAIN, loginIdOf, startingPassword } from '@/lib/login-id'
+import { LOGIN_DOMAIN, loginIdOf, newFirstPassword } from '@/lib/login-id'
 
 /*
  * Students now share one href.institute login across the apps (href-school project).
@@ -48,7 +48,7 @@ async function addOne(fullName: string, nis: string): Promise<{ password?: strin
   let authId = person!.auth_user_id as string | null
   let password: string | undefined
   if (!authId) {
-    password = startingPassword(nis)
+    password = newFirstPassword()
     const { data, error } = await admin.auth.admin.createUser({
       email: `${lid}@${LOGIN_DOMAIN}`,
       password,
@@ -113,16 +113,16 @@ export async function deleteStudent(formData: FormData) {
   revalidatePath('/login')
 }
 
-/** Resets the student's shared login (used by all apps) to their NIS; they must change it at next sign-in. */
+/** Resets the student's shared login (used by all apps) to a random password; they must change it at next sign-in. */
 export async function updateStudentPassword(formData: FormData) {
   const { error: authError, supabase } = await requireAdmin()
   if (authError) return { error: authError }
 
   const id = formData.get('id') as string
-  const { data: profile, error: profileFetchError } = await supabase.from('profiles').select('nis').eq('id', id).single()
-  if (profileFetchError || !profile?.nis) return { error: 'Failed to retrieve student NIS.' }
+  const { data: profile, error: profileFetchError } = await supabase.from('profiles').select('id').eq('id', id).eq('role', 'student').single()
+  if (profileFetchError || !profile) return { error: 'Student not found.' }
 
-  const newPassword = startingPassword(profile.nis)
+  const newPassword = newFirstPassword()
   const admin = createAdminClient()
   const { data: current } = await admin.auth.admin.getUserById(id)
   const { error } = await admin.auth.admin.updateUserById(id, {
@@ -145,15 +145,21 @@ export async function bulkCreateStudents(students: { fullName: string, nis: stri
 
   let successCount = 0
   const errors: string[] = []
+  // First passwords of the logins made now (random, shown once). Students who already had a login keep theirs.
+  const created: { name: string; nis: string; password: string }[] = []
   for (const student of students) {
-    const res = await addOne(String(student.fullName ?? '').trim(), String(student.nis ?? '').trim())
+    const name = String(student.fullName ?? '').trim()
+    const nis = String(student.nis ?? '').trim()
+    const res = await addOne(name, nis)
     if (res.error) errors.push(res.error)
-    else successCount++
+    else {
+      successCount++
+      if (res.password) created.push({ name, nis, password: res.password })
+    }
   }
 
   revalidatePath('/admin/students')
-  revalidatePath('/login')
-  return { successCount, errors }
+  return { successCount, errors, created }
 }
 
 /** Takes every student off Track (logins, other apps and history are kept). */

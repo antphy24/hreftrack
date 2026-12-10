@@ -18,7 +18,28 @@ export function loginEmailOf(typed: string): string {
   return `${loginIdOf(v)}@${LOGIN_DOMAIN}`
 }
 
-/** First password after an admin adds or resets someone: their ID, padded to Supabase's 6-character minimum. */
-export function startingPassword(typed: string): string {
-  return loginIdOf(typed).padEnd(6, '0')
+/**
+ * A random first password for a new login, or after a reset: 12 characters without look-alikes (no 0/O, 1/l/I),
+ * with at least one capital, one small letter and one digit. Never derived from the NIS or NIK, which other people
+ * can know. The person changes it at the Portal on first login.
+ */
+export function newFirstPassword(length = 12): string {
+  const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const lower = 'abcdefghijkmnpqrstuvwxyz';
+  const digits = '23456789';
+  const all = upper + lower + digits;
+  const pick = (set: string) => {
+    // Rejection sampling, so every character is equally likely.
+    const limit = 256 - (256 % set.length);
+    const b = new Uint8Array(1);
+    for (;;) {
+      crypto.getRandomValues(b);
+      if (b[0] < limit) return set[b[0] % set.length];
+    }
+  };
+  for (;;) {
+    let s = '';
+    for (let i = 0; i < length; i++) s += pick(all);
+    if (/[A-Z]/.test(s) && /[a-z]/.test(s) && /[0-9]/.test(s)) return s;
+  }
 }
