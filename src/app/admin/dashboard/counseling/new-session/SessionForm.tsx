@@ -5,8 +5,21 @@ import { useRouter } from 'next/navigation'
 import { logCounselingSession, StudentProfile } from '@/lib/actions/counseling'
 import { CheckCircle2, AlertCircle } from 'lucide-react'
 
-export default function SessionForm({ students }: { students: StudentProfile[] }) {
+const LEVELS: Record<string, number> = { VII: 7, VIII: 8, IX: 9, X: 10, XI: 11, XII: 12 }
+
+/** "XI Al Hafidz" -> grade 11, section "Al Hafidz" (the roman prefix of the official class name). */
+function splitClass(name: string): { grade: number; section: string } | null {
+  const [first, ...rest] = name.trim().split(/\s+/)
+  const grade = LEVELS[first?.toUpperCase() ?? '']
+  return grade && rest.length ? { grade, section: rest.join(' ') } : null
+}
+
+export default function SessionForm({ students, classes = {} }: { students: StudentProfile[]; classes?: Record<string, string> }) {
   const router = useRouter()
+  const [picked, setPicked] = useState('')
+  const pickedStudent = students.find(s => `${s.full_name} (${s.nis || 'No NIS'})` === picked)
+  const pickedClass = pickedStudent ? classes[pickedStudent.id] : undefined
+  const fromList = pickedClass ? splitClass(pickedClass) : null
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -54,6 +67,7 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
         requires_followup
       })
       setSuccess(true)
+      setPicked('')
       e.currentTarget.reset()
       // Optional: router.push('/admin/dashboard/counseling/logs')
     } catch (err: any) {
@@ -91,6 +105,8 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
             required
             autoComplete="off"
             placeholder="Type to search students..."
+            value={picked}
+            onChange={(e) => setPicked(e.target.value)}
             className="mt-1 block w-full sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
           />
           <datalist id="student_options">
@@ -100,44 +116,54 @@ export default function SessionForm({ students }: { students: StudentProfile[] }
           </datalist>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {fromList ? (
           <div>
-            <label htmlFor="grade_level" className="block text-sm font-medium text-gray-700">Grade</label>
-            <select
-              name="grade_level"
-              id="grade_level"
-              required
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
-            >
-              <option value="">Select grade...</option>
-              <option value="10">10</option>
-              <option value="11">11</option>
-              <option value="12">12</option>
-            </select>
+            <span className="block text-sm font-medium text-gray-700">Class</span>
+            <p className="mt-1 text-sm text-gray-900">{pickedClass}</p>
+            <p className="text-xs text-gray-500">From the class list in HreF Institute.</p>
+            <input type="hidden" name="grade_level" value={fromList.grade} />
+            <input type="hidden" name="class_section" value={fromList.section} />
           </div>
-          <div>
-            <label htmlFor="class_section" className="block text-sm font-medium text-gray-700">Class</label>
-            <select
-              name="class_section"
-              id="class_section"
-              required
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
-            >
-              <option value="">Select class...</option>
-              <option value="Al Fattah">Al Fattah</option>
-              <option value="Al Majid">Al Majid</option>
-              <option value="Al Alim">Al Alim</option>
-              <option value="Al Hakam">Al Hakam</option>
-              <option value="Al Hasib">Al Hasib</option>
-              <option value="Al Hamid">Al Hamid</option>
-              <option value="Al Hafidz">Al Hafidz</option>
-              <option value="Al Halim">Al Halim</option>
-              <option value="Al Wajid">Al Wajid</option>
-              <option value="Al Hadi">Al Hadi</option>
-              <option value="Al Wahid">Al Wahid</option>
-            </select>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label htmlFor="grade_level" className="block text-sm font-medium text-gray-700">Grade</label>
+              <select
+                name="grade_level"
+                id="grade_level"
+                required
+                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
+              >
+                <option value="">Select grade...</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="class_section" className="block text-sm font-medium text-gray-700">Class</label>
+              <select
+                name="class_section"
+                id="class_section"
+                required
+                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
+              >
+                <option value="">Select class...</option>
+                <option value="Al Fattah">Al Fattah</option>
+                <option value="Al Majid">Al Majid</option>
+                <option value="Al Alim">Al Alim</option>
+                <option value="Al Hakam">Al Hakam</option>
+                <option value="Al Hasib">Al Hasib</option>
+                <option value="Al Hamid">Al Hamid</option>
+                <option value="Al Hafidz">Al Hafidz</option>
+                <option value="Al Halim">Al Halim</option>
+                <option value="Al Wajid">Al Wajid</option>
+                <option value="Al Hadi">Al Hadi</option>
+                <option value="Al Wahid">Al Wahid</option>
+              </select>
+            </div>
           </div>
-        </div>
+        )}
 
         <div>
           <label htmlFor="date" className="block text-sm font-medium text-gray-700">Date</label>
