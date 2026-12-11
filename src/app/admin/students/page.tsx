@@ -5,7 +5,7 @@ import { Plus, Trash2 } from 'lucide-react'
 import { deleteStudent, deleteAllStudents } from './actions'
 import { AddStudentForm } from './AddStudentForm'
 import { BulkAddStudentsForm } from './BulkAddStudentsForm'
-import { ResetPasswordForm } from './ResetPasswordForm'
+import { PasswordInPortal } from './PasswordInPortal'
 import { DeleteFormButton } from '@/components/DeleteFormButton'
 import { SearchStudents } from './SearchStudents'
 
@@ -56,7 +56,7 @@ async function StudentsList({ currentPage, query }: { currentPage: number, query
               </td>
               <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                 <div className="flex items-center justify-end space-x-2">
-                  <ResetPasswordForm studentId={student.id} studentName={student.full_name} />
+                  <PasswordInPortal nis={student.nis} studentName={student.full_name} />
                   <form action={deleteStudent}>
                     <input type="hidden" name="id" value={student.id} />
                     <DeleteFormButton title="Remove from Track" description={`Remove ${student.full_name} from HreFTrack? Their Track history is kept, and their login still works in the other href.institute apps.`} />
@@ -129,7 +129,7 @@ export default function StudentsPage({ searchParams }: { searchParams: { page?: 
           <form action={deleteAllStudents}>
             <DeleteFormButton 
               title="Remove all students" 
-              description="Remove every student from HreFTrack? Their Track history is kept, and their logins still work in the other href.institute apps. Add them back one by one or with Bulk Add."
+              description="Remove every student from HreFTrack? Their Track history is kept, and their logins still work in the other href.institute apps. Add them back one by one or with Import students."
               className="flex items-center space-x-2 bg-white hover:bg-danger-soft text-danger px-4 py-2 rounded-md text-sm font-medium transition-colors duration-150 border border-slate-200"
               icon={<><Trash2 className="w-4 h-4" /><span>Remove all</span></>}
             />

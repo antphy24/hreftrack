@@ -9,7 +9,7 @@ import { parseCSV } from '@/utils/csv'
 export function BulkAddStudentsForm() {
   const [isOpen, setIsOpen] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [results, setResults] = useState<{ successCount: number, errors: string[], created?: { name: string, nis: string, password: string }[] } | null>(null)
+  const [results, setResults] = useState<{ successCount: number, errors: string[] } | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -88,7 +88,7 @@ export function BulkAddStudentsForm() {
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Bulk add students" maxWidth="max-w-lg">
         <div className="space-y-4">
               <p className="text-sm text-slate-600">
-                Upload a CSV file containing student information. The file must have a header row and two columns exactly in this order: <strong>Full Name, NIS</strong>.
+                Upload a CSV file with a header row and two columns in this order: <strong>Full Name, NIS</strong>. Students are found on the school list by NIS; anyone not on it is added in the Portal first (href.institute → Manage people).
               </p>
               
               <button 
@@ -110,27 +110,9 @@ export function BulkAddStudentsForm() {
                     Import Complete
                   </h4>
                   <p className={`text-sm mt-1 ${results.errors.length > 0 ? 'text-warning-foreground' : 'text-success-foreground'}`}>
-                    Successfully created {results.successCount} student(s).
+                    {results.successCount} student(s) can now use HreFTrack.
                   </p>
 
-                  {results.created && results.created.length > 0 && (
-                    <div className="mt-3">
-                      <p className="text-sm font-semibold text-success-foreground mb-1">
-                        New logins ({results.created.length}). These first passwords are shown only now: copy or print them for the students.
-                      </p>
-                      <table className="w-full text-xs text-success-foreground">
-                        <thead>
-                          <tr className="text-left"><th className="py-1 pr-2">Name</th><th className="py-1 pr-2">NIS</th><th className="py-1">First password</th></tr>
-                        </thead>
-                        <tbody>
-                          {results.created.map((c) => (
-                            <tr key={c.nis}><td className="py-0.5 pr-2">{c.name}</td><td className="py-0.5 pr-2">{c.nis}</td><td className="py-0.5 font-mono">{c.password}</td></tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  )}
-                  
                   {results.errors.length > 0 && (
                     <div className="mt-3">
                       <p className="text-sm font-semibold text-warning-foreground mb-1">Errors ({results.errors.length}):</p>
