@@ -23,9 +23,7 @@ export function AddStudentForm() {
       if (res?.error) {
         setError(res.error)
       } else {
-        setAlertMessage(res?.existing
-          ? 'Student added to Track. They already have an href.institute login, so they sign in with their NIS and their current password.'
-          : `Student added! Their first password is ${res?.password}. Give it to them on paper; they must change it at their first login.`)
+        setAlertMessage(`${res?.name ?? 'The student'} can now use HreFTrack. They log in at href.institute with their NIS and their own password.`)
         setIsOpen(false)
       }
     } catch {
@@ -45,7 +43,7 @@ export function AddStudentForm() {
         Add student
       </button>
 
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Add a student">
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Add a student from the school list">
         <form onSubmit={handleSubmit} className="space-y-4">
               {error && (
                 <div className="p-3 rounded-md bg-danger-soft text-danger-foreground text-sm font-medium">
@@ -53,19 +51,6 @@ export function AddStudentForm() {
                 </div>
               )}
               
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                Full name
-              </label>
-              <input 
-                type="text" 
-                name="fullName" 
-                required 
-                placeholder="e.g. John Doe"
-                className="w-full px-4 py-3 bg-white border border-slate-200 rounded-md text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-colors duration-150 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
-              />
-            </div>
-
             <div>
               <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                 NIS
@@ -78,6 +63,13 @@ export function AddStudentForm() {
                 className="w-full px-4 py-3 bg-white border border-slate-200 rounded-md text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-colors duration-150 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
               />
             </div>
+
+            <p className="text-sm text-slate-600">
+              The student must be on the school list. New students are added in the Portal first:{' '}
+              <a href="https://href.institute/admin/people/new" target="_blank" rel="noopener" className="font-medium text-slate-900 underline underline-offset-4">
+                Manage people
+              </a>.
+            </p>
 
               <div className="pt-6 flex justify-end space-x-3 border-t border-slate-100 dark:border-slate-800/50 mt-6">
                 <button 
@@ -92,7 +84,7 @@ export function AddStudentForm() {
                   disabled={isLoading}
                   className="px-6 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-md transition-colors duration-150 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
                 >
-                  {isLoading ? 'Creating...' : 'Create student'}
+                  {isLoading ? 'Adding...' : 'Add to Track'}
                 </button>
               </div>
         </form>

@@ -3,13 +3,16 @@
 import { createClient } from '@/utils/supabase/server'
 import { createAdminClient } from '@/utils/supabase/admin'
 import { revalidatePath } from 'next/cache'
-import { LOGIN_DOMAIN, loginIdOf, newFirstPassword } from '@/lib/login-id'
+import { loginIdOf } from '@/lib/login-id'
 
 /*
- * Students now share one href.institute login across the apps (href-school project).
- * Adding a student to Track reuses their login if they already have one; removing a student takes away
- * Track access only. Their login, their other apps and their Track history stay.
+ * Accounts are made and managed in the Portal (href.institute → Manage people): one login per person for every
+ * HreF app. Track only gives or takes away Track access to people already on the school list, through
+ * core.set_access, which checks the rules and logs the change. Their login, other apps and Track history stay.
  */
+
+/** Where Portal admins add people and reset passwords. */
+const PORTAL_PEOPLE = 'https://href.institute/admin/people'
 
 /** Verifies the current user is a Track admin (core.app_access, via track.is_admin()). */
 async function requireAdmin() {
@@ -23,121 +26,86 @@ async function requireAdmin() {
   return { error: null, user, supabase }
 }
 
+/** Gives, keeps or takes away Track access (role null) through core.set_access, as the admin who clicked. */
+async function setTrackAccess(personId: string, role: 'student' | null, actorId: string) {
+  const admin = createAdminClient()
+  const { error } = await admin.schema('core').rpc('set_access', { p_person: personId, p_app: 'track', p_role: role, p_actor: actorId })
+  return error?.message ?? null
+}
+
 /**
- * Gives one student Track access, creating their shared login if they have none yet.
- * Returns the first password only when a new login was made.
+ * Gives one person on the school list Track access as a student (an admin stays an admin), and makes their Track
+ * profile. Nobody new is created here: someone not on the school list is added in the Portal first.
  */
-async function addOne(fullName: string, nis: string): Promise<{ password?: string; existing?: boolean; error?: string }> {
+async function addOne(nis: string, actorId: string): Promise<{ name?: string; error?: string }> {
   const admin = createAdminClient()
   const core = admin.schema('core')
   const lid = loginIdOf(nis)
   if (!lid) return { error: `NIS "${nis}" has no letters or digits.` }
 
-  // 1. Person in the shared list
-  let { data: person } = await core.from('people').select('id, auth_user_id, full_name, id_as_written, status').eq('login_id', lid).maybeSingle()
-  if (person?.status && person.status !== 'active') return { error: `${person.full_name} (${nis}) is marked as having left school.` }
-  if (!person) {
-    const { data, error } = await core.from('people')
-      .insert({ login_id: lid, id_as_written: nis, kind: 'student', full_name: fullName })
-      .select('id, auth_user_id, full_name, id_as_written, status').single()
-    if (error) return { error: `${nis}: ${error.message}` }
-    person = data
-  }
+  const { data: person } = await core.from('people').select('id, auth_user_id, full_name, id_as_written, status').eq('login_id', lid).maybeSingle()
+  if (!person) return { error: `${nis} is not on the school list. Add them in the Portal first (${PORTAL_PEOPLE}/new).` }
+  if (person.status !== 'active') return { error: `${person.full_name} (${nis}) is marked as having left school.` }
+  if (!person.auth_user_id) return { error: `${person.full_name} (${nis}) has no login yet. Add them in the Portal first.` }
 
-  // 2. Shared login
-  let authId = person!.auth_user_id as string | null
-  let password: string | undefined
-  if (!authId) {
-    password = newFirstPassword()
-    const { data, error } = await admin.auth.admin.createUser({
-      email: `${lid}@${LOGIN_DOMAIN}`,
-      password,
-      email_confirm: true,
-      user_metadata: { full_name: person!.full_name },
-      app_metadata: { person_login_id: lid, kind: 'student', must_change_password: true },
-    })
-    if (error || !data.user) return { error: `${nis}: ${error?.message ?? 'could not create the login'}` }
-    authId = data.user.id
-    await core.from('people').update({ auth_user_id: authId }).eq('id', person!.id)
+  const { data: current } = await core.from('app_access').select('role').eq('person_id', person.id).eq('app', 'track').maybeSingle()
+  const role = current?.role === 'admin' ? 'admin' : 'student'
+  if (!current) {
+    const err = await setTrackAccess(person.id, 'student', actorId)
+    if (err) return { error: `${nis}: ${err}` }
   }
-
-  // 3. Track access + Track profile (name and NIS from the shared list)
-  await core.from('app_access').upsert({ person_id: person!.id, app: 'track', role: 'student' }, { onConflict: 'person_id,app' })
+  const { data: login } = await admin.auth.admin.getUserById(person.auth_user_id)
   const { error: profileError } = await admin.from('profiles').upsert({
-    id: authId,
-    role: 'student',
-    full_name: person!.full_name,
-    nis: person!.id_as_written,
-    ...(password ? { needs_password_change: true } : {}),
+    id: person.auth_user_id,
+    role,
+    full_name: person.full_name,
+    nis: person.id_as_written,
+    ...(login?.user?.app_metadata?.must_change_password === true ? { needs_password_change: true } : {}),
   }, { onConflict: 'id' })
   if (profileError) return { error: `${nis}: ${profileError.message}` }
-
-  return password ? { password } : { existing: true }
+  return { name: person.full_name }
 }
 
 export async function createStudent(formData: FormData) {
-  const { error: authError } = await requireAdmin()
-  if (authError) return { error: authError }
+  const { error: authError, user } = await requireAdmin()
+  if (authError || !user) return { error: authError ?? 'Not authenticated' }
 
-  const fullName = formData.get('fullName')?.toString().trim()
   const nis = formData.get('nis')?.toString().trim()
-  if (!fullName || fullName.length < 2 || fullName.length > 100) return { error: 'Full name must be between 2 and 100 characters.' }
   if (!nis || nis.length < 3 || nis.length > 20) return { error: 'NIS must be between 3 and 20 characters.' }
 
-  const res = await addOne(fullName, nis)
+  const res = await addOne(nis, user.id)
   if (res.error) return { error: res.error }
 
   revalidatePath('/admin/students')
   revalidatePath('/login')
-  // password is undefined when the student already had an href.institute login (they keep their password)
-  return { password: res.password, existing: res.existing === true }
+  return { name: res.name }
 }
 
 /** Takes the student off Track. Their login, other apps and Track history are kept. */
 export async function deleteStudent(formData: FormData) {
-  const { error: authError } = await requireAdmin()
-  if (authError) throw new Error(authError)
+  const { error: authError, user } = await requireAdmin()
+  if (authError || !user) throw new Error(authError ?? 'Not authenticated')
 
   const id = formData.get('id')?.toString().trim()
   if (!id) throw new Error('Student ID is required')
 
   const admin = createAdminClient()
+  const { data: person } = await admin.schema('core').from('people').select('id').eq('auth_user_id', id).maybeSingle()
+  if (person) {
+    const err = await setTrackAccess(person.id, null, user.id)
+    if (err) throw new Error(err)
+  }
   const { error } = await admin.from('profiles').update({ role: 'removed' }).eq('id', id).eq('role', 'student')
   if (error) throw new Error(error.message)
-
-  const core = admin.schema('core')
-  const { data: person } = await core.from('people').select('id').eq('auth_user_id', id).maybeSingle()
-  if (person) await core.from('app_access').delete().eq('person_id', person.id).eq('app', 'track')
 
   revalidatePath('/admin/students')
   revalidatePath('/login')
 }
 
-/** Resets the student's shared login (used by all apps) to a random password; they must change it at next sign-in. */
-export async function updateStudentPassword(formData: FormData) {
-  const { error: authError, supabase } = await requireAdmin()
-  if (authError) return { error: authError }
-
-  const id = formData.get('id') as string
-  const { data: profile, error: profileFetchError } = await supabase.from('profiles').select('id').eq('id', id).eq('role', 'student').single()
-  if (profileFetchError || !profile) return { error: 'Student not found.' }
-
-  const newPassword = newFirstPassword()
-  const admin = createAdminClient()
-  const { data: current } = await admin.auth.admin.getUserById(id)
-  const { error } = await admin.auth.admin.updateUserById(id, {
-    password: newPassword,
-    app_metadata: { ...(current?.user?.app_metadata ?? {}), must_change_password: true },
-  })
-  if (error) return { error: error.message }
-
-  await admin.from('profiles').update({ needs_password_change: true }).eq('id', id)
-  return { success: true, password: newPassword }
-}
-
+/** Adds many people from the school list by NIS (the name column of the CSV is only for the coach's own reading). */
 export async function bulkCreateStudents(students: { fullName: string, nis: string }[]) {
-  const { error: authError } = await requireAdmin()
-  if (authError) return { successCount: 0, errors: [authError] }
+  const { error: authError, user } = await requireAdmin()
+  if (authError || !user) return { successCount: 0, errors: [authError ?? 'Not authenticated'] }
 
   if (!Array.isArray(students)) return { successCount: 0, errors: ['Invalid input format'] }
   if (students.length === 0) return { successCount: 0, errors: ['No students provided'] }
@@ -145,27 +113,21 @@ export async function bulkCreateStudents(students: { fullName: string, nis: stri
 
   let successCount = 0
   const errors: string[] = []
-  // First passwords of the logins made now (random, shown once). Students who already had a login keep theirs.
-  const created: { name: string; nis: string; password: string }[] = []
   for (const student of students) {
-    const name = String(student.fullName ?? '').trim()
     const nis = String(student.nis ?? '').trim()
-    const res = await addOne(name, nis)
+    const res = await addOne(nis, user.id)
     if (res.error) errors.push(res.error)
-    else {
-      successCount++
-      if (res.password) created.push({ name, nis, password: res.password })
-    }
+    else successCount++
   }
 
   revalidatePath('/admin/students')
-  return { successCount, errors, created }
+  return { successCount, errors }
 }
 
 /** Takes every student off Track (logins, other apps and history are kept). */
 export async function deleteAllStudents() {
-  const { error: authError } = await requireAdmin()
-  if (authError) throw new Error(authError)
+  const { error: authError, user } = await requireAdmin()
+  if (authError || !user) throw new Error(authError ?? 'Not authenticated')
 
   const admin = createAdminClient()
   const { data: students, error: fetchError } = await admin.from('profiles').select('id').eq('role', 'student')
@@ -173,12 +135,18 @@ export async function deleteAllStudents() {
 
   const ids = (students ?? []).map((s: { id: string }) => s.id)
   if (ids.length) {
-    const { error } = await admin.from('profiles').update({ role: 'removed' }).in('id', ids)
-    if (error) throw new Error(error.message)
     const core = admin.schema('core')
     const { data: people } = await core.from('people').select('id').in('auth_user_id', ids)
     const personIds = (people ?? []).map((p: { id: string }) => p.id)
-    if (personIds.length) await core.from('app_access').delete().eq('app', 'track').eq('role', 'student').in('person_id', personIds)
+    const { data: studentRows } = personIds.length
+      ? await core.from('app_access').select('person_id').eq('app', 'track').eq('role', 'student').in('person_id', personIds)
+      : { data: [] }
+    for (const row of (studentRows ?? []) as { person_id: string }[]) {
+      const err = await setTrackAccess(row.person_id, null, user.id)
+      if (err) throw new Error(err)
+    }
+    const { error } = await admin.from('profiles').update({ role: 'removed' }).in('id', ids)
+    if (error) throw new Error(error.message)
   }
 
   revalidatePath('/admin/students')
