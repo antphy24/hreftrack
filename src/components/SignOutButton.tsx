@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { LogOut } from 'lucide-react'
 import { ConfirmModal } from './ConfirmModal'
+import { portalLoginUrl } from '@/lib/portal'
 
 interface SignOutButtonProps {
   className?: string
@@ -18,22 +19,16 @@ export function SignOutButton({
   const [isOpen, setIsOpen] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
 
-  // SECURITY FIX: Use a proper form submission instead of fragile DOM manipulation.
-  // The previous approach used document.getElementById with a hidden button and setTimeout,
-  // which was brittle and could fail with duplicate IDs.
+  // Log out here (the login is shared by every HreF app), then go to the portal's login. The redirect is not
+  // followed by fetch: it points at another site (the portal), which fetch may refuse to follow.
   const handleConfirm = async () => {
     setIsSigningOut(true)
     try {
-      const response = await fetch('/auth/signout', { method: 'POST' })
-      if (response.redirected) {
-        window.location.href = response.url
-      } else {
-        window.location.href = '/login'
-      }
+      await fetch('/auth/signout', { method: 'POST', redirect: 'manual' })
     } catch {
-      // If fetch fails, force navigate to signout
-      window.location.href = '/auth/signout'
+      // The portal's login page also offers "Log in as someone else", which logs out there.
     }
+    window.location.href = portalLoginUrl()
   }
 
   return (
