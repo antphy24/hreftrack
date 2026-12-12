@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { Sidebar } from '@/components/Sidebar'
 import { SIDEBAR_COOKIE } from '@/lib/sidebar'
 import { LayoutDashboard, CheckSquare, MessageSquare, ClipboardList, KeyRound, Menu } from 'lucide-react'
@@ -7,20 +7,24 @@ import { SignOutButton } from '@/components/SignOutButton'
 import { FamilyBar, InstituteLine } from '@/components/FamilyBar'
 import { NavLink } from '@/components/NavLink'
 import { PageTitle } from '@/components/PageTitle'
+import { originFrom, portalPasswordUrl } from '@/lib/portal'
 
 const TITLES = {
   '/student/dashboard': 'Dashboard',
   '/student/mabbeppa': 'Mabbeppa Report',
   '/student/action-plan': 'Action Plan',
   '/student/english-hours': 'English Hours',
-  '/student/change-password': 'Change password',
 }
 
-/** Account actions at the foot of the navigation: change password, then log out. */
+/**
+ * Account actions at the foot of the navigation: change password (at the portal, which changes it in every HreF app
+ * and sends the student back to the dashboard), then log out.
+ */
 function AccountLinks() {
+  const origin = originFrom(headers())
   return (
     <div className="space-y-1">
-      <NavLink href="/student/change-password">
+      <NavLink href={portalPasswordUrl(origin ? `${origin}/student/dashboard` : undefined)}>
         <KeyRound aria-hidden="true" />
         Change password
       </NavLink>

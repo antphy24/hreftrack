@@ -1,8 +1,10 @@
 import { createClient } from '@/utils/supabase/server'
 import { revalidatePath } from 'next/cache'
-import { type NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
+import { portalLoginUrl } from '@/lib/portal'
 
-export async function POST(req: NextRequest) {
+/** Logs out (the login is shared, so every HreF app in this browser), then shows the portal's login. */
+export async function POST() {
   const supabase = createClient()
 
   // Check if a user's logged in
@@ -16,9 +18,8 @@ export async function POST(req: NextRequest) {
 
   revalidatePath('/', 'layout')
 
-  const response = NextResponse.redirect(new URL('/login', req.url), {
-    status: 302,
-  })
+  // 303: the browser follows with a GET, as the portal's /login expects.
+  const response = NextResponse.redirect(portalLoginUrl(), { status: 303 })
 
   // SECURITY FIX: Clear custom auth cookies on sign-out to prevent
   // stale role data from being inherited by the next user who logs in.
