@@ -1,8 +1,14 @@
-import { LoginPageClient } from './LoginPageClient'
+import { redirect } from 'next/navigation'
+import { headers } from 'next/headers'
+import { originFrom, portalLoginUrl } from '@/lib/portal'
 
 export const dynamic = 'force-dynamic'
 
-/** Students log in with their NIS, admins with their NIK. No list of names is sent to the page. */
+/**
+ * HreFTrack has no login form of its own: everyone logs in at the href.institute portal, which sends them back.
+ * The middleware already forwards /login; this page only covers the case where it did not run.
+ */
 export default function LoginPage() {
-  return <LoginPageClient />
+  const origin = originFrom(headers())
+  redirect(portalLoginUrl(origin ? `${origin}/` : undefined))
 }
