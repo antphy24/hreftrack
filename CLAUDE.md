@@ -45,7 +45,7 @@ locally), optional `LOGIN_DOMAIN`.
   no Track profile sees `/no-access`. Admin actions check `track.is_admin()`, which reads `core.app_access` (app `track`).
 - Students get Track access through `core.set_access` (`src/app/admin/students/actions.ts`); accounts themselves
   are made and reset in the Portal.
-- Sign out: `src/app/auth/signout/route.ts` (default `global` scope: ends the session on every device), then the Portal's login.
+- Sign out: `src/app/auth/signout/route.ts` (`scope: 'local'`: this browser only), then the Portal's login.
 
 ## Database
 
