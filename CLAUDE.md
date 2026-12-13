@@ -30,26 +30,22 @@ There is no `.env.example`. Env names: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_
 `SUPABASE_SERVICE_ROLE_KEY` (server only), `NEXT_PUBLIC_COOKIE_DOMAIN` (`.href.institute` in production, empty
 locally), optional `LOGIN_DOMAIN`.
 
-## Login and access (default branch)
+## Login and access
 
-- Own login page `/login` (Student and Admin tabs) and `/student/change-password`. Login ID = NIS or NIK →
+- No login form here: everyone logs in at the Portal. Signed out on any page → `https://href.institute/login?next=<page>`
+  (`src/middleware.ts`, helpers in `src/lib/portal.ts`, optional `NEXT_PUBLIC_PORTAL_URL` for a local Portal).
+  `/login` and `/student/change-password` only forward to the Portal. Login ID = NIS or NIK →
   `<login_id>@id.href.institute` (`src/lib/login-id.ts`).
+- First or reset passwords: when `app_metadata.must_change_password` is true the middleware sends the person to the
+  Portal's `/change-password?next=<page>` before anything else.
 - Shared cookie: `src/utils/supabase/cookies.ts` uses `NEXT_PUBLIC_COOKIE_DOMAIN` only when the page is on that
-  domain, so `*.vercel.app` previews and localhost keep their own cookie. `src/middleware.ts` clears old
-  track-only `sb-` cookies once (marker cookie `track-shared-cookie`).
-- Pages are guarded in `src/middleware.ts` by `track.profiles.role` (`admin` or `student`) and
-  `needs_password_change`. Admin actions check `track.is_admin()`, which reads `core.app_access` (app `track`).
+  domain, so `*.vercel.app` previews and localhost keep their own cookie (and can't log in through the Portal).
+  `src/middleware.ts` clears old track-only `sb-` cookies once (marker cookie `track-shared-cookie`).
+- Pages are guarded in `src/middleware.ts` by `track.profiles.role` (`admin` or `student`); a signed-in person with
+  no Track profile sees `/no-access`. Admin actions check `track.is_admin()`, which reads `core.app_access` (app `track`).
 - Students get Track access through `core.set_access` (`src/app/admin/students/actions.ts`); accounts themselves
   are made and reset in the Portal.
-- Sign out: `src/app/auth/signout/route.ts` (default scope), back to `/login`.
-
-### Once hreftrack#12 is merged (open on 13 Dec 2026)
-
-No login form here: signed out → `https://href.institute/login?next=<page>`; `/login` and
-`/student/change-password` only forward to the Portal; the password prompt follows only
-`app_metadata.must_change_password`; logout lands on the Portal's login; a login with no Track profile sees
-`/no-access`. New `src/lib/portal.ts` (optional `NEXT_PUBLIC_PORTAL_URL`). Roles still come from
-`track.profiles`. Update this section when it is merged.
+- Sign out: `src/app/auth/signout/route.ts` (default `global` scope: ends the session on every device), then the Portal's login.
 
 ## Database
 
