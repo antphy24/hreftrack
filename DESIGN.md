@@ -1,12 +1,13 @@
 # HREF Design System — HreF Track
 
-HreF Track adopts the shared HREF semantic design contract while keeping a green/emerald identity (brand green is the HreFTrack logo colour, #1f7a55, since 4 December 2026) and its separate admin and student workspace treatments.
+HreF Track adopts the shared HREF semantic design contract while keeping a green/emerald identity (brand green is the HreFTrack logo colour, #1f7a55, since 4 December 2026). Since December 2026 the admin and student sides share one shell, built like HreFCode's and HreFAstro's, with a light/dark switch.
 
 ## Decisions
 
 - **Identity:** hybrid. Shared semantic neutrals, typography, spacing, radii, focus, motion, and status roles; HreFTrack green is the only brand colour in the UI. `--brand-secondary` (emerald) stays defined for compatibility but is not used for UI.
-- **Theme:** system preference by default for semantic page surfaces; explicit `.light` and `.dark` root classes are supported as overrides.
-- **Shell:** the HreF family shell (href-institute `DESIGN.md`, "HreF family"): family bar at the top of a Night sidebar, active item with a 2px green leading line, the Institute line at the foot. Admin works on Paper (the wrapper carries `.light`) and student on Night (the wrapper carries `.dark`), so semantic and status tokens resolve to the right palette inside each workspace. The header shows the current section's name (`components/PageTitle.tsx`). Students reach Change password and Log out from the foot of the navigation. On desktop the sidebar can be collapsed to an icon rail (`components/Sidebar.tsx`); the choice is kept in the `track-sidebar` cookie so the server renders the same width on the next visit, and labels stay available to screen readers and as tooltips. Mobile uses a compact top bar with a native disclosure navigation menu. Sidebar rows follow HreF Class: 36px tall, 18px Lucide icons at a 1.75 stroke, neutral icons, a 2px green leading line on the current page (classes in `src/lib/nav.ts`, a plain module both server and client code import). The collapse button sits in the sidebar header next to the family bar; on the rail, group labels become short dividers and labels show as tooltips. Icons: Today `Sun`, English Hours `Languages`, Action Plan `ListChecks`, Mabbeppa `Sparkles`, Students `GraduationCap`, Counseling `HeartHandshake`; the student sidebar and dashboard use the same program icons. The admin sidebar is grouped (Today; Programs: English Hours, Action Plan, Mabbeppa; People: Students, Counseling), shows small counts only for today's news or waiting work (amber for work that waits: Mabbeppa areas not reported today, open follow-ups; neutral for information: peer reports today; 99+ above 99), and ends with an account row (initial, name, role, log out). Counts are worked out on the server in `src/lib/today.ts`, never in a `"use client"` file.
+- **Theme:** light and dark on both the admin and student sides, the same as HreFCode and HreFAstro. An inline script in the root layout (`themeInitScript` in `src/lib/theme.ts`, a plain module) puts `.dark` on `<html>` before first paint, from the saved choice (`localStorage` key `theme`, shared name with the other apps) or the operating system's preference. `ThemeToggle` (`src/components/ThemeToggle.tsx`) switches it. Every colour in the pages is a theme token, so nothing needs a fixed `.light` or `.dark` wrapper.
+- **Shell:** `src/components/AppSidebar.tsx`, a port of HreFCode's and HreFAstro's sidebar, so the top and bottom of the sidebar match across the HreF apps. Top: the family bar (`FamilyBar.tsx`: Institute link 36px box with a 24px mark, a hairline, the HreFTrack lockup with a 32px mark and `text-lg` name, 10px gap) and the collapse button (36px, 18px `PanelLeftClose`/`PanelLeftOpen`), in a 64px header (`pl-3.5 pr-3`). Width: 15rem open (`w-60`), 4.25rem as an icon rail; the rail header stacks the Institute mark over the expand button. The page makes room with the `body:has([data-app-sidebar])` padding in `globals.css`. The choice is kept in the `track-sidebar` cookie. Bottom: the account row (`AccountMenu.tsx`: initials badge, name, role, a chevron; its menu shows the login ID, Change password at the Portal, and Log out, which posts to `/auth/signout`) and the light/dark switch beside it. Other apps may put up to two app-specific links above the account row; Track has none. Rows: 36px, 18px Lucide icons, neutral icons, the current page on the muted surface with a 2px green leading line; group labels become short dividers on the rail, and labels show as tooltips. Phones: a 56px top bar (menu button, family bar, light/dark switch, account badge) and a drawer. Icons: Today `Sun`, English Hours `Languages`, Action Plan `ListChecks`, Mabbeppa `Sparkles`, Students `GraduationCap`, Counseling `HeartHandshake`. Admin groups: Today; Programs (English Hours, Action Plan, Mabbeppa); People (Students, Counseling). Student: Today; My reports. Counts on admin rows: amber for work that waits (Mabbeppa areas not reported today, open follow-ups), neutral for information (peer reports today), 99+ above 99; worked out on the server in `src/lib/today.ts`, never in a `"use client"` file.
+- **Page titles:** no top bar on desktop. The layouts show the section title with `PageHeader` (`text-3xl`, like HreFCode) through `components/PageTitle.tsx`. Today: "Today" with the school date under it ("Tuesday 15 December", WITA); on the student side followed by ". Good to see you, <first name>."
 - **Components:** keep the current Tailwind 3 utilities, Lucide icons, and existing component patterns. No component-library migration.
 
 ## Semantic roles
@@ -19,9 +20,9 @@ CSS variables use HSL channel values because the Tailwind 3 config wraps them wi
 - `--accent` and `--selection`: neutral hover and selection surfaces, not brand colors.
 - `--success`, `--warning`, `--danger`, and `--info`: semantic status roles.
 - `--background`, `--card`, `--popover`, `--muted`, `--border`, and `--ring`: semantic surfaces and interaction states.
-- `--sidebar` family: optional semantic roles for future gradual shell adoption; existing role-specific sidebar classes remain unchanged.
+- `--sidebar` family: kept for compatibility; the sidebar uses `bg-card` and the other semantic tokens, like HreFCode.
 
-Shared class strings for cards, fields, buttons, tabs and status messages live in `src/lib/ui.ts` (`night` for the student workspace, `paper` for admin). Prefer them, and semantic utilities such as `bg-background`, `bg-card`, `text-foreground`, `border-border`, `bg-brand`, and `bg-accent` when touching components. Avoid introducing new literal colors in new UI.
+Shared class strings for cards, fields, buttons, tabs and status messages live in `src/lib/ui.ts` (`paper` for admin, `night` for the student forms; both use theme tokens only). Prefer them, and semantic utilities such as `bg-background`, `bg-card`, `text-foreground`, `border-border`, `bg-brand`, and `bg-accent` when touching components. Avoid literal colours (`slate-*`, `white`) in pages: they don't change in dark mode. Brand-coloured text uses `text-brand-600 dark:text-brand-400` (`brandText` in `src/lib/ui.ts`); white text stays only on solid green buttons.
 
 ## Typography and density
 
@@ -47,14 +48,14 @@ Shared class strings for cards, fields, buttons, tabs and status messages live i
 
 ## Theme behavior
 
-System preference sets the default semantic palette when neither `.light` nor `.dark` is applied. A `.light` or `.dark` class on any element sets the palette for everything inside it; the admin and student workspaces use this. `slate-*` and `gray-*` utilities are mapped to the HreF neutral scale (Paper at 50, Night at 950) in `tailwind.config.ts`.
+The `.dark` class on `<html>` sets the palette (see Theme above). Theme colours in `tailwind.config.ts` are written `hsl(var(--x) / <alpha-value>)`, so opacity modifiers such as `bg-foreground/10` work. `slate-*` and `gray-*` utilities are mapped to the HreF neutral scale (Paper at 50, Night at 950) in `tailwind.config.ts`.
 
 
 ## HreF app launcher shell extension
 
 - Both the admin and student shells start with the HreF family bar (`src/components/FamilyBar.tsx`): the Institute mark linking to `https://href.institute`, a hairline, then the HreFTrack lockup, in the desktop sidebar and mobile top bar.
 - The Portal's authenticated app grid remains the central app launcher and applies its existing access filtering.
-- Preserve the distinct light admin and dark student shell treatments, role-specific navigation, mobile disclosure menus, and sign-out confirmation behavior.
+- Keep the shell the same as HreFCode's and HreFAstro's (see Shell above); change it in all apps together.
 - This is a cross-app navigation link only; do not change Track authentication, authorization, role routing, or workspace structure.
 
 ## HreF family (shared by every app)
@@ -86,7 +87,7 @@ System preference sets the default semantic palette when neither `.light` nor `.
 ### In HreFTrack
 
 - `tailwind.config.ts` maps `slate` and `gray` to the family neutral scale, so existing utilities land on Paper and Night.
-- Sidebar links use `src/components/NavLink.tsx` for the active state. The login page is the family login, with the student/admin choice as a segmented control.
+- Sidebar rows live in `src/components/AppSidebar.tsx`. The login page is the family login, with the student/admin choice as a segmented control.
 - Page content (dashboard cards, forms) still carries older purple, teal and gradient accents; bring those in line one screen group at a time.
 
 ## Page rules (from the HreF family contract)

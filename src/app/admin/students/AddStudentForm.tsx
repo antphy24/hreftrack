@@ -53,7 +53,7 @@ export function AddStudentForm() {
               )}
               
             <div>
-              <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+              <label className="block text-sm font-semibold text-foreground dark:text-slate-300 mb-2">
                 NIS
               </label>
               <input 
@@ -61,29 +61,29 @@ export function AddStudentForm() {
                 name="nis" 
                 required 
                 placeholder="e.g. 2024001"
-                className="w-full px-4 py-3 bg-white border border-slate-200 rounded-md text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-colors duration-150 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
+                className="w-full px-4 py-3 bg-card border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-ring dark:focus:border-ring transition-colors duration-150 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
               />
             </div>
 
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-muted-foreground">
               The student must be on the school list. New students are added in the Portal first:{' '}
-              <a href="https://href.institute/admin/people/new" target="_blank" rel="noopener" className="font-medium text-slate-900 underline underline-offset-4">
+              <a href="https://href.institute/admin/people/new" target="_blank" rel="noopener" className="font-medium text-foreground underline underline-offset-4">
                 Manage people
               </a>.
             </p>
 
-              <div className="pt-6 flex justify-end space-x-3 border-t border-slate-100 dark:border-slate-800/50 mt-6">
+              <div className="pt-6 flex justify-end space-x-3 border-t border-border dark:border-slate-800/50 mt-6">
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)}
-                  className="px-6 py-3 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-slate-500"
+                  className="px-6 py-3 text-sm font-semibold text-muted-foreground bg-muted hover:bg-foreground/10 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   Cancel
                 </button>
                 <button 
                   type="submit" 
                   disabled={isLoading}
-                  className="px-6 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-md transition-colors duration-150 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+                  className="px-6 py-3 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-md transition-colors duration-150 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                 >
                   {isLoading ? 'Adding...' : 'Add to Track'}
                 </button>

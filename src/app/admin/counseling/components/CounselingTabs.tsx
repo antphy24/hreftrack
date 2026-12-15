@@ -17,7 +17,7 @@ const TABS = [
 export function CounselingTabs() {
   const pathname = usePathname() ?? ''
   return (
-    <div className="flex items-end justify-between gap-4 border-b border-slate-200">
+    <div className="flex items-end justify-between gap-4 border-b border-border">
       <nav aria-label="Counseling" className="custom-scrollbar flex gap-1 overflow-x-auto overflow-y-hidden">
         {TABS.map((tab) => {
           const active = pathname === tab.href
@@ -26,8 +26,8 @@ export function CounselingTabs() {
               key={tab.href}
               href={tab.href}
               aria-current={active ? 'page' : undefined}
-              className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600 ${
-                active ? 'border-brand-600 text-slate-950' : 'border-transparent text-slate-600 hover:text-slate-950'
+              className={`shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+                active ? 'border-brand-600 dark:border-brand-400 text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}
             >
               {tab.label}

@@ -50,7 +50,7 @@ export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
       <div className="space-y-6">
         {Object.keys(groupedItems).map(category => (
           <div key={category} className="space-y-3">
-            <h3 className="border-b border-slate-800 pb-2 text-sm font-semibold text-slate-200">{category}</h3>
+            <h3 className="border-b border-border pb-2 text-sm font-semibold text-foreground">{category}</h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {groupedItems[category].map((item: any) => {
                 const isLogged = loggedItemIds.includes(item.id)
@@ -63,11 +63,11 @@ export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
                         value={item.id} 
                         defaultChecked={isLogged}
                         disabled={isLogged}
-                        className="h-5 w-5 rounded border-slate-600 bg-slate-900 text-brand-600 focus:ring-2 focus:ring-brand-400 disabled:opacity-60" 
+                        className="h-5 w-5 rounded border-input bg-card text-brand-600 focus:ring-2 focus:ring-ring disabled:opacity-60" 
                       />
                     </div>
                     <div className="ml-3 text-sm">
-                      <span className={`font-medium ${isLogged ? 'text-slate-400' : 'text-slate-200'}`}>{item.description}</span>
+                      <span className={`font-medium ${isLogged ? 'text-muted-foreground' : 'text-foreground'}`}>{item.description}</span>
                       {isLogged && <p className="mt-1 text-xs font-medium text-success">Done today</p>}
                     </div>
                   </label>

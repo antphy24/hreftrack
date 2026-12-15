@@ -77,8 +77,8 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
   }
 
   return (
-    <div className="max-w-2xl mx-auto rounded-xl border border-slate-200 bg-white p-6">
-      <h2 className="text-lg font-medium text-gray-900 mb-6">Log a counseling session</h2>
+    <div className="max-w-2xl mx-auto rounded-xl border border-border bg-card p-6">
+      <h2 className="text-lg font-medium text-foreground mb-6">Log a counseling session</h2>
       
       {success && (
         <div className="mb-6 bg-success-soft p-4 rounded-md flex items-start">
@@ -96,7 +96,7 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div>
-          <label htmlFor="student_search" className="block text-sm font-medium text-gray-700">Student</label>
+          <label htmlFor="student_search" className="block text-sm font-medium text-foreground">Student</label>
           <input
             list="student_options"
             id="student_search"
@@ -106,7 +106,7 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
             placeholder="Search by name or NIS"
             value={picked}
             onChange={(e) => setPicked(e.target.value)}
-            className="mt-1 block w-full sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
+            className="mt-1 block w-full sm:text-sm border-input rounded-md border px-3 py-2 focus:ring-ring focus:border-ring dark:focus:border-ring"
           />
           <datalist id="student_options">
             {students.map(s => (
@@ -117,21 +117,21 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
 
         {fromList ? (
           <div>
-            <span className="block text-sm font-medium text-gray-700">Class</span>
-            <p className="mt-1 text-sm text-gray-900">{pickedClass}</p>
-            <p className="text-xs text-gray-500">From the class list in HreF Institute.</p>
+            <span className="block text-sm font-medium text-foreground">Class</span>
+            <p className="mt-1 text-sm text-foreground">{pickedClass}</p>
+            <p className="text-xs text-muted-foreground">From the class list in HreF Institute.</p>
             <input type="hidden" name="grade_level" value={fromList.grade} />
             <input type="hidden" name="class_section" value={fromList.section} />
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
-              <label htmlFor="grade_level" className="block text-sm font-medium text-gray-700">Grade</label>
+              <label htmlFor="grade_level" className="block text-sm font-medium text-foreground">Grade</label>
               <select
                 name="grade_level"
                 id="grade_level"
                 required
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
+                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-input focus:outline-none focus:ring-ring focus:border-ring dark:focus:border-ring sm:text-sm rounded-md border"
               >
                 <option value="">Choose a grade</option>
                 <option value="10">10</option>
@@ -140,12 +140,12 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
               </select>
             </div>
             <div>
-              <label htmlFor="class_section" className="block text-sm font-medium text-gray-700">Class</label>
+              <label htmlFor="class_section" className="block text-sm font-medium text-foreground">Class</label>
               <select
                 name="class_section"
                 id="class_section"
                 required
-                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
+                className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-input focus:outline-none focus:ring-ring focus:border-ring dark:focus:border-ring sm:text-sm rounded-md border"
               >
                 <option value="">Choose a class</option>
                 <option value="Al Fattah">Al Fattah</option>
@@ -165,25 +165,25 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
         )}
 
         <div>
-          <label htmlFor="date" className="block text-sm font-medium text-gray-700">Date</label>
+          <label htmlFor="date" className="block text-sm font-medium text-foreground">Date</label>
           <input
             type="date"
             name="date"
             id="date"
             required
             defaultValue={new Date().toISOString().split('T')[0]}
-            className="mt-1 block w-full sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
+            className="mt-1 block w-full sm:text-sm border-input rounded-md border px-3 py-2 focus:ring-ring focus:border-ring dark:focus:border-ring"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label htmlFor="category" className="block text-sm font-medium text-gray-700">Category</label>
+            <label htmlFor="category" className="block text-sm font-medium text-foreground">Category</label>
             <select
               id="category"
               name="category"
               required
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-input focus:outline-none focus:ring-ring focus:border-ring dark:focus:border-ring sm:text-sm rounded-md border"
             >
               <option value="">Choose a category</option>
               <option value="Academic">Academic</option>
@@ -194,12 +194,12 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
           </div>
 
           <div>
-            <label htmlFor="intervention_type" className="block text-sm font-medium text-gray-700">Intervention type</label>
+            <label htmlFor="intervention_type" className="block text-sm font-medium text-foreground">Intervention type</label>
             <select
               id="intervention_type"
               name="intervention_type"
               required
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-input focus:outline-none focus:ring-ring focus:border-ring dark:focus:border-ring sm:text-sm rounded-md border"
             >
               <option value="">Choose an intervention</option>
               <option value="1-on-1">1-on-1</option>
@@ -210,13 +210,13 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
         </div>
 
         <div>
-          <label htmlFor="notes" className="block text-sm font-medium text-gray-700">Notes (private)</label>
+          <label htmlFor="notes" className="block text-sm font-medium text-foreground">Notes (private)</label>
           <div className="mt-1">
             <textarea
               id="notes"
               name="notes"
               rows={4}
-              className=" focus:ring-brand-500 focus:border-brand-500 block w-full sm:text-sm border border-gray-300 rounded-md px-3 py-2"
+              className=" focus:ring-ring focus:border-ring dark:focus:border-ring block w-full sm:text-sm border border-input rounded-md px-3 py-2"
               placeholder="What was discussed, and any next steps"
             />
           </div>
@@ -228,14 +228,14 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
               id="requires_followup"
               name="requires_followup"
               type="checkbox"
-              className="focus:ring-brand-500 h-4 w-4 text-brand-600 border-gray-300 rounded"
+              className="focus:ring-ring h-4 w-4 text-brand-600 dark:text-brand-400 border-input rounded"
             />
           </div>
           <div className="ml-3 text-sm">
-            <label htmlFor="requires_followup" className="font-medium text-gray-700">
+            <label htmlFor="requires_followup" className="font-medium text-foreground">
               Requires Follow-up
             </label>
-            <p className="text-gray-500">Check if this student needs another session or further action.</p>
+            <p className="text-muted-foreground">Check if this student needs another session or further action.</p>
           </div>
         </div>
 
@@ -243,7 +243,7 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 disabled:opacity-50"
+            className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md text-sm font-medium text-white bg-brand-600 hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring disabled:opacity-50"
           >
             {isSubmitting ? 'Logging...' : 'Log session'}
           </button>

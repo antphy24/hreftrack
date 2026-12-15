@@ -60,7 +60,7 @@ them as a new file and say so in the pull request.
 ## Where things are
 
 `src/app/admin/*` and `src/app/student/*` (one folder per feature, server actions in `actions.ts`),
-`src/components/` (Sidebar, FamilyBar, modals), `src/utils/supabase/` (server, client, admin, cookies),
+`src/components/` (AppSidebar, FamilyBar, AccountMenu, ThemeToggle, modals), `src/utils/supabase/` (server, client, admin, cookies),
 `src/lib/actions/counseling.ts`.
 
 ## Deploy

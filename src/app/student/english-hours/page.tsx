@@ -55,8 +55,8 @@ export default function StudentEnglishHoursPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-400 border-t-transparent"></div>
-        <p className="text-sm text-slate-400">Loading English Hours…</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-600 dark:border-brand-400 border-t-transparent"></div>
+        <p className="text-sm text-muted-foreground">Loading English Hours…</p>
       </div>
     )
   }
@@ -75,7 +75,7 @@ export default function StudentEnglishHoursPage() {
           {data.statements.length > 0 ? (
             <EnglishHoursForm statements={data.statements} loggedStatementIds={data.loggedStatementIds} />
           ) : (
-            <p className="text-slate-500 text-center py-8">No active statements available.</p>
+            <p className="text-muted-foreground text-center py-8">No active statements available.</p>
           )}
         </div>
       </div>
@@ -89,7 +89,7 @@ export default function StudentEnglishHoursPage() {
           {data.students.length > 0 ? (
             <PeerReportForm students={data.students} />
           ) : (
-            <p className="text-slate-500 text-center py-8">No other students found.</p>
+            <p className="text-muted-foreground text-center py-8">No other students found.</p>
           )}
         </div>
       </div>

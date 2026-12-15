@@ -1,16 +1,18 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { PageHeader } from './PageHeader'
 
 /**
- * The header title: the name of the current section, so the page does not repeat a generic "Dashboard" heading.
- * The longest matching prefix wins.
+ * The title row for the section the person is in, rendered once by the admin and student layouts so the pages
+ * don't each repeat it. The longest matching prefix wins. `descriptions` adds the line under a title, such as
+ * the date under "Today".
  */
-export function PageTitle({ titles, className }: { titles: Record<string, string>; className?: string }) {
+export function PageTitle({ titles, descriptions = {} }: { titles: Record<string, string>; descriptions?: Record<string, string> }) {
   const pathname = usePathname() ?? ''
   const match = Object.keys(titles)
     .filter((href) => pathname === href || pathname.startsWith(href + '/'))
     .sort((a, b) => b.length - a.length)[0]
   if (!match) return null
-  return <h1 className={className}>{titles[match]}</h1>
+  return <PageHeader title={titles[match]} description={descriptions[match]} />
 }

@@ -66,11 +66,11 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
                     value={stmt.id} 
                     required 
                     disabled={isLogged}
-                    className="h-5 w-5 border-slate-600 bg-slate-900 text-brand-600 focus:ring-2 focus:ring-brand-400 disabled:opacity-60" 
+                    className="h-5 w-5 border-input bg-card text-brand-600 focus:ring-2 focus:ring-ring disabled:opacity-60" 
                   />
                 </div>
                 <div className="ml-3 text-sm">
-                  <span className={`font-medium ${isLogged ? 'text-slate-400' : 'text-slate-200'}`}>{stmt.statement}</span>
+                  <span className={`font-medium ${isLogged ? 'text-muted-foreground' : 'text-foreground'}`}>{stmt.statement}</span>
                   {isLogged && <p className="mt-1 text-xs font-medium text-success">Logged today</p>}
                 </div>
               </label>

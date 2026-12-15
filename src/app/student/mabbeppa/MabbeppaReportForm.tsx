@@ -71,7 +71,7 @@ export function MabbeppaReportForm({ assignments, indicators }: any) {
           {indicators.map((ind: any) => (
             <label key={ind.id} className="cursor-pointer">
               <input type="radio" name="indicator_id" value={ind.id} required className="peer sr-only" />
-              <div className={`px-4 py-2.5 text-center text-sm font-medium text-slate-300 ${night.choice} peer-checked:border-brand-400 peer-checked:bg-slate-800 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand-400`}>
+              <div className={`px-4 py-2.5 text-center text-sm font-medium text-muted-foreground ${night.choice} peer-checked:border-brand-600 dark:peer-checked:border-brand-400 peer-checked:bg-muted peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring`}>
                 {ind.label}
               </div>
             </label>

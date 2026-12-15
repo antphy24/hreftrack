@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { createClient } from '@/utils/supabase/server'
-import { getAdminToday, schoolDateLabel } from '@/lib/today'
+import { getAdminToday } from '@/lib/today'
 import { paper } from '@/lib/ui'
 
 export const dynamic = 'force-dynamic'
@@ -10,22 +10,22 @@ type Need = { count: number; text: string; href: string; action: string; attenti
 function NeedsYou({ needs }: { needs: Need[] }) {
   return (
     <section className={`${paper.card} p-6`} aria-labelledby="needs-you">
-      <h2 id="needs-you" className="text-base font-semibold text-slate-950">Needs you</h2>
+      <h2 id="needs-you" className="text-base font-semibold text-foreground">Needs you</h2>
       {needs.length === 0 ? (
-        <p className="mt-3 text-sm text-slate-600">All clear. Nothing needs you right now.</p>
+        <p className="mt-3 text-sm text-muted-foreground">All clear. Nothing needs you right now.</p>
       ) : (
-        <ul className="mt-2 divide-y divide-slate-200">
+        <ul className="mt-2 divide-y divide-border">
           {needs.map((need) => (
             <li key={need.href} className="flex items-center gap-4 py-3">
               <span
                 className={`flex h-8 min-w-[2rem] shrink-0 items-center justify-center rounded-full px-2 text-sm font-semibold tabular-nums ${
-                  need.attention ? 'bg-warning-soft text-warning-foreground' : 'bg-slate-100 text-slate-700'
+                  need.attention ? 'bg-warning-soft text-warning-foreground' : 'bg-muted text-foreground'
                 }`}
               >
                 {need.count}
               </span>
-              <p className="min-w-0 flex-1 text-sm text-slate-700">{need.text}</p>
-              <Link href={need.href} className="inline-flex shrink-0 items-center rounded-[10px] border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+              <p className="min-w-0 flex-1 text-sm text-foreground">{need.text}</p>
+              <Link href={need.href} className="inline-flex shrink-0 items-center rounded-[10px] border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {need.action}
               </Link>
             </li>
@@ -41,13 +41,13 @@ function Progress({ label, done, total }: { label: string; done: number; total: 
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="font-medium text-slate-700">{label}</span>
-        <span className="tabular-nums text-slate-600">
+        <span className="font-medium text-foreground">{label}</span>
+        <span className="tabular-nums text-muted-foreground">
           {done} of {total}
         </span>
       </div>
       <div
-        className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
+        className="mt-2 h-2 overflow-hidden rounded-full bg-muted"
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}
@@ -102,31 +102,29 @@ export default async function AdminToday() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <p className="text-sm text-slate-600">{schoolDateLabel()}</p>
-
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <NeedsYou needs={needs} />
 
         <section className={`${paper.card} p-6`} aria-labelledby="check-ins">
-          <h2 id="check-ins" className="text-base font-semibold text-slate-950">Today's check-ins</h2>
+          <h2 id="check-ins" className="text-base font-semibold text-foreground">Today's check-ins</h2>
           <div className="mt-4 space-y-4">
             <Progress label="Action Plan" done={today.actionPlan} total={today.students} />
             <Progress label="English practice" done={today.englishPractice} total={today.students} />
             <Progress label="Mabbeppa areas" done={mabbeppa.reported} total={mabbeppa.areas} />
           </div>
-          <p className="mt-4 text-xs text-slate-500">Counted from midnight, school time (WITA).</p>
+          <p className="mt-4 text-xs text-muted-foreground">Counted from midnight, school time (WITA).</p>
         </section>
       </div>
 
       <section className={paper.card} aria-labelledby="peer-reports">
         <div className="flex items-center justify-between gap-4 px-6 pt-5">
-          <h2 id="peer-reports" className="text-base font-semibold text-slate-950">Latest peer reports</h2>
-          <Link href="/admin/english-hours" className="text-sm font-medium text-brand-600 hover:text-brand-700">
+          <h2 id="peer-reports" className="text-base font-semibold text-foreground">Latest peer reports</h2>
+          <Link href="/admin/english-hours" className="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300">
             See all
           </Link>
         </div>
         {today.latestReports.length === 0 ? (
-          <p className="px-6 pb-6 pt-3 text-sm text-slate-600">No peer reports yet today.</p>
+          <p className="px-6 pb-6 pt-3 text-sm text-muted-foreground">No peer reports yet today.</p>
         ) : (
           <div className="custom-scrollbar mt-2 overflow-x-auto px-2 pb-2">
             <table className="min-w-full text-sm">
@@ -138,13 +136,13 @@ export default async function AdminToday() {
                   <th className={`${paper.th} whitespace-nowrap`}>Note</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-border">
                 {today.latestReports.map((report) => (
                   <tr key={report.id}>
-                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-slate-600">{report.time}</td>
-                    <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-950">{report.reported}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-slate-700">{report.reporter}</td>
-                    <td className="max-w-md truncate px-4 py-3 text-slate-600">{report.notes || 'No note'}</td>
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-muted-foreground">{report.time}</td>
+                    <td className="whitespace-nowrap px-4 py-3 font-medium text-foreground">{report.reported}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-foreground">{report.reporter}</td>
+                    <td className="max-w-md truncate px-4 py-3 text-muted-foreground">{report.notes || 'No note'}</td>
                   </tr>
                 ))}
               </tbody>

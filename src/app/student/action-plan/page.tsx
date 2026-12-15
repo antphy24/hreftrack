@@ -53,8 +53,8 @@ export default function StudentActionPlanPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-400 border-t-transparent"></div>
-        <p className="text-sm text-slate-400">Loading action plan…</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-600 dark:border-brand-400 border-t-transparent"></div>
+        <p className="text-sm text-muted-foreground">Loading action plan…</p>
       </div>
     )
   }
@@ -68,7 +68,7 @@ export default function StudentActionPlanPage() {
         <p className={`${night.lead} mb-6`}>Check off the Adab items you practised today.</p>
         
         {Object.keys(data.groupedItems).length === 0 ? (
-          <div className="text-center py-8 text-slate-500">
+          <div className="text-center py-8 text-muted-foreground">
             No active Adab items available.
           </div>
         ) : (

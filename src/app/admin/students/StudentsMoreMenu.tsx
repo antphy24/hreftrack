@@ -56,12 +56,12 @@ export function StudentsMoreMenu({ total }: { total: number }) {
         aria-expanded={menuOpen}
         aria-label="More"
         title="More"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-slate-200 bg-white text-slate-700 transition-colors duration-150 ease-out hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-border bg-card text-foreground transition-colors duration-150 ease-out hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
       </button>
       {menuOpen && (
-        <div role="menu" className="absolute right-0 z-20 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-1">
+        <div role="menu" className="absolute right-0 z-20 mt-2 w-56 rounded-xl border border-border bg-card p-1">
           <button
             type="button"
             role="menuitem"
@@ -79,21 +79,21 @@ export function StudentsMoreMenu({ total }: { total: number }) {
       )}
 
       <Modal isOpen={dialogOpen} onClose={() => !pending && setDialogOpen(false)} title="Remove all students">
-        <div className="space-y-4 text-sm text-slate-700">
+        <div className="space-y-4 text-sm text-foreground">
           <p>
             This takes all {total} {total === 1 ? 'student' : 'students'} off HreFTrack. Their Track history is kept, and their logins still work in
             the other href.institute apps. You can add them back with Import.
           </p>
           <label className="block">
             <span className="mb-1.5 block font-medium">
-              Type <span className="font-mono text-slate-950">{PHRASE}</span> to confirm
+              Type <span className="font-mono text-foreground">{PHRASE}</span> to confirm
             </span>
             <input
               type="text"
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
               autoComplete="off"
-              className="w-full rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-sm text-slate-950 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30"
+              className="w-full rounded-[10px] border border-border bg-card px-3 py-2 text-sm text-foreground focus:border-ring dark:focus:border-ring focus:outline-none focus:ring-2 focus:ring-ring/30"
             />
           </label>
           {error && <p className="rounded-[10px] bg-danger-soft px-3 py-2.5 font-medium text-danger-foreground">{error}</p>}
@@ -102,7 +102,7 @@ export function StudentsMoreMenu({ total }: { total: number }) {
               type="button"
               onClick={() => setDialogOpen(false)}
               disabled={pending}
-              className="flex-1 rounded-[10px] border border-slate-200 px-4 py-2.5 font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100 disabled:opacity-50"
+              className="flex-1 rounded-[10px] border border-border px-4 py-2.5 font-medium text-foreground transition-colors duration-150 hover:bg-muted disabled:opacity-50"
             >
               Cancel
             </button>

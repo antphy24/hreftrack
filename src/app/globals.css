@@ -6,7 +6,7 @@
  * HREF semantic tokens for Tailwind 3.
  * Values are HSL channels because tailwind.config.ts wraps them with hsl().
  * Track's brand is green (the HreFTrack logo colour #1f7a55) with emerald as its secondary accent,
- * and it keeps its distinct admin/student shells.
+ * in light and dark on both the admin and student sides.
  * Neutrals are the HreF family Paper/Night set (href-institute brand/family/tokens.hsl.css).
  */
 :root,
@@ -76,58 +76,15 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Follow the operating system by default. Explicit .light/.dark classes win. */
-@media (prefers-color-scheme: dark) {
-  :root:not(.light):not(.dark) {
-    color-scheme: dark;
-    --background: 223.6 23.4% 9.2%;
-    --foreground: 225 20% 92.2%;
-    --card: 222.9 21.2% 12.9%;
-    --card-foreground: 225 20% 92.2%;
-    --popover: 222.9 21.2% 12.9%;
-    --popover-foreground: 225 20% 92.2%;
-    --secondary: 224.2 21.8% 17.1%;
-    --secondary-foreground: 225 20% 92.2%;
-    --muted: 224.2 21.8% 17.1%;
-    --muted-foreground: 223.8 14.8% 65.5%;
-    --accent: 224.2 21.8% 17.1%;
-    --accent-foreground: 225 20% 92.2%;
-    --selection: 156 30% 20%;
-    --destructive: 4 68% 62%;
-    --destructive-foreground: 222 24% 9%;
-    --success: 155 55% 57%;
-    --success-soft: 158 30% 18%;
-    --success-foreground: 152 55% 75%;
-    --warning: 38 80% 64%;
-    --warning-soft: 35 35% 19%;
-    --warning-foreground: 40 80% 78%;
-    --danger: 4 68% 62%;
-    --danger-soft: 4 30% 20%;
-    --danger-foreground: 4 75% 78%;
-    --info: 198 75% 66%;
-    --info-soft: 202 35% 19%;
-    --info-foreground: 198 75% 80%;
-    --border: 224.3 20.7% 21.8%;
-    --input: 223.2 19.4% 25.3%;
-    --ring: 154 48% 58%;
-    --code: 223.6 23.4% 9.2%;
-    --code-foreground: 225 20% 92.2%;
-    --chart-1: 154 48% 58%;
-    --chart-2: 221 85% 70%;
-    --chart-3: 262 70% 73%;
-    --chart-4: 38 80% 64%;
-    --chart-5: 198 75% 66%;
-    --sidebar: 222.9 21.2% 12.9%;
-    --sidebar-foreground: 225 20% 92.2%;
-    --sidebar-primary: 154 48% 58%;
-    --sidebar-primary-foreground: 222 24% 9%;
-    --sidebar-accent: 224.2 21.8% 17.1%;
-    --sidebar-accent-foreground: 225 20% 92.2%;
-    --sidebar-border: 224.3 20.7% 21.8%;
-    --sidebar-ring: 154 48% 58%;
+/* Tailwind's default ring offset is white; follow the page ground instead, so focus rings sit right in dark mode. */
+@layer base {
+  * {
+    --tw-ring-offset-color: hsl(var(--background));
   }
 }
 
+/* Dark mode: the root layout's init script and the light/dark switch put .dark on <html>, from the saved choice
+ * or the operating system's preference (the same as HreFCode and HreFAstro). */
 :root.dark,
 .dark {
   color-scheme: dark;
@@ -183,7 +140,6 @@
   color-scheme: light;
 }
 
-/* Keep page defaults semantic; existing role-specific shells remain untouched. */
 html {
   scroll-behavior: smooth;
 }
@@ -199,13 +155,29 @@ body {
   background: hsl(var(--selection));
 }
 
+/* Make room for the fixed desktop sidebar (AppSidebar): 15rem open, 4.25rem as an icon rail. The padding only
+ * animates after a toggle (data-animate), not when a page first loads. Same rules as HreFCode and HreFAstro. */
+@media (min-width: 64rem) {
+  body:has([data-app-sidebar="expanded"]) {
+    padding-left: 15rem;
+  }
+  body:has([data-app-sidebar="collapsed"]) {
+    padding-left: 4.25rem;
+  }
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  body:has([data-app-sidebar][data-animate]) {
+    transition: padding-left var(--motion-standard) var(--ease-standard);
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
 }
 
-/* Token-aware scrollbar styling for both workspace themes. */
+/* Token-aware scrollbar styling for light and dark. */
 .custom-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: hsl(var(--muted-foreground) / 0.45) transparent;

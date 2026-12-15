@@ -59,8 +59,8 @@ export default function StudentMabbeppaPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-64 space-y-4">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-400 border-t-transparent"></div>
-        <p className="text-sm text-slate-400">Loading reports…</p>
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-600 dark:border-brand-400 border-t-transparent"></div>
+        <p className="text-sm text-muted-foreground">Loading reports…</p>
       </div>
     )
   }
@@ -86,7 +86,7 @@ export default function StudentMabbeppaPage() {
       <div className={night.card}>
         <h3 className={`${night.title} mb-4`}>Your recent reports</h3>
         <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap">
-          <table className="min-w-full divide-y divide-slate-800">
+          <table className="min-w-full divide-y divide-border">
             <thead>
               <tr>
                 <th className={night.th}>Date</th>
@@ -95,18 +95,18 @@ export default function StudentMabbeppaPage() {
                 <th className={night.th}>Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/50">
+            <tbody className="divide-y divide-border">
               {data.recentLogs.map(log => (
                 <tr key={log.id}>
-                  <td className="px-4 py-4 text-sm text-slate-300">{new Date(log.created_at).toLocaleString()}</td>
-                  <td className="px-4 py-4 text-sm text-slate-300">{(log.area as any)?.name}</td>
-                  <td className="px-4 py-4 text-sm text-slate-300">{log.cleaner?.full_name}</td>
-                  <td className="px-4 py-4 text-sm font-medium text-slate-100">{log.indicator?.label}</td>
+                  <td className="px-4 py-4 text-sm text-muted-foreground">{new Date(log.created_at).toLocaleString()}</td>
+                  <td className="px-4 py-4 text-sm text-muted-foreground">{(log.area as any)?.name}</td>
+                  <td className="px-4 py-4 text-sm text-muted-foreground">{log.cleaner?.full_name}</td>
+                  <td className="px-4 py-4 text-sm font-medium text-foreground">{log.indicator?.label}</td>
                 </tr>
               ))}
               {data.recentLogs.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-4 py-8 text-center text-sm text-slate-500">No recent reports.</td>
+                  <td colSpan={4} className="px-4 py-8 text-center text-sm text-muted-foreground">No recent reports.</td>
                 </tr>
               )}
             </tbody>
