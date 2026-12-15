@@ -2,9 +2,9 @@ import { ReactNode } from 'react'
 import { cookies } from 'next/headers'
 import { Sidebar } from '@/components/Sidebar'
 import { SIDEBAR_COOKIE } from '@/lib/sidebar'
-import { Sun, Users, CheckSquare, MessageSquare, ClipboardList, HeartHandshake, Menu } from 'lucide-react'
+import { Sun, GraduationCap, ListChecks, Languages, Sparkles, HeartHandshake, Menu } from 'lucide-react'
 import { FamilyBar, InstituteLine } from '@/components/FamilyBar'
-import { NavLink } from '@/components/NavLink'
+import { NavGroup, NavLink } from '@/components/NavLink'
 import { PageTitle } from '@/components/PageTitle'
 import { AccountRow } from '@/components/AccountRow'
 import { createClient } from '@/utils/supabase/server'
@@ -21,39 +21,44 @@ const TITLES = {
 
 type NavCounts = Awaited<ReturnType<typeof getAdminNavCounts>>
 
-function GroupLabel({ children }: { children: ReactNode }) {
-  return <p className="px-4 pb-1.5 pt-5 text-xs font-medium text-slate-500 group-data-[collapsed=true]/sidebar:hidden">{children}</p>
-}
-
 function AdminNavigation({ counts, mobile = false }: { counts: NavCounts; mobile?: boolean }) {
   return (
-    <nav aria-label="Admin" className={mobile ? 'space-y-1 p-3' : 'flex-1 space-y-1 overflow-y-auto px-4 py-6 group-data-[collapsed=true]/sidebar:px-3'}>
+    <nav
+      aria-label="Admin"
+      className={
+        mobile
+          ? 'space-y-0.5 p-3'
+          : 'flex-1 space-y-0.5 overflow-y-auto px-3 py-4 group-data-[collapsed=true]/sidebar:overflow-visible'
+      }
+    >
       <NavLink href="/admin/dashboard" exact>
         <Sun aria-hidden="true" />
         Today
       </NavLink>
-      <GroupLabel>Records</GroupLabel>
-      <NavLink href="/admin/english-hours" count={counts.peerReports} countLabel="peer reports today">
-        <MessageSquare aria-hidden="true" />
-        English Hours
-      </NavLink>
-      <NavLink href="/admin/mabbeppa" count={counts.mabbeppaMissing} countLabel="areas with no report today" tone="attention">
-        <ClipboardList aria-hidden="true" />
-        Mabbeppa
-      </NavLink>
-      <NavLink href="/admin/action-plan">
-        <CheckSquare aria-hidden="true" />
-        Action Plan
-      </NavLink>
-      <NavLink href="/admin/counseling" count={counts.followups} countLabel="follow-ups" tone="attention">
-        <HeartHandshake aria-hidden="true" />
-        Counseling
-      </NavLink>
-      <GroupLabel>People</GroupLabel>
-      <NavLink href="/admin/students" count={counts.students} countLabel="students">
-        <Users aria-hidden="true" />
-        Students
-      </NavLink>
+      <NavGroup label="Programs">
+        <NavLink href="/admin/english-hours" count={counts.peerReports} countLabel="peer reports today">
+          <Languages aria-hidden="true" />
+          English Hours
+        </NavLink>
+        <NavLink href="/admin/action-plan">
+          <ListChecks aria-hidden="true" />
+          Action Plan
+        </NavLink>
+        <NavLink href="/admin/mabbeppa" count={counts.mabbeppaMissing} countLabel="areas not reported today" tone="attention">
+          <Sparkles aria-hidden="true" />
+          Mabbeppa
+        </NavLink>
+      </NavGroup>
+      <NavGroup label="People">
+        <NavLink href="/admin/students">
+          <GraduationCap aria-hidden="true" />
+          Students
+        </NavLink>
+        <NavLink href="/admin/counseling" count={counts.followups} countLabel="open follow-ups" tone="attention">
+          <HeartHandshake aria-hidden="true" />
+          Counseling
+        </NavLink>
+      </NavGroup>
     </nav>
   )
 }

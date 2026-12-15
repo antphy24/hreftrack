@@ -55,7 +55,7 @@ export function ActionPlanManager({ tab, categories, items }: any) {
 
       if (parsedRows.length > 0) {
         await bulkAddAdabItems(parsedRows)
-        setAlertMessage('Bulk import completed!')
+        setAlertMessage('Categories and items imported.')
         setIsImportModalOpen(false)
       } else {
         setImportError('No valid data found in CSV.')
@@ -120,7 +120,7 @@ export function ActionPlanManager({ tab, categories, items }: any) {
           <div className="space-y-6">
             <form action={addItem} className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <select name="category_id" required className="px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white">
-                <option value="">Select Category...</option>
+                <option value="">Choose a category</option>
                 {categories.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
               <input type="text" name="description" placeholder="Item description" required className="px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
@@ -225,7 +225,7 @@ export function ActionPlanManager({ tab, categories, items }: any) {
       <AlertModal 
         isOpen={!!alertMessage}
         onClose={() => setAlertMessage(null)}
-        title="Success"
+        title="Imported"
         description={alertMessage}
       />
     </div>
