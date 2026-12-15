@@ -85,7 +85,7 @@ export default async function AdminToday() {
     needs.push({
       count: today.followups,
       text: `counseling ${plural(today.followups, 'session is', 'sessions are')} marked for a follow-up`,
-      href: '/admin/dashboard/counseling',
+      href: '/admin/counseling',
       action: 'Open',
       attention: true,
     })

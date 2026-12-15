@@ -4,6 +4,7 @@ import { useState, useRef } from 'react'
 import { Upload } from 'lucide-react'
 import { bulkCreateStudents } from './actions'
 import { Modal } from '@/components/Modal'
+import { paper } from '@/lib/ui'
 import { parseCSV } from '@/utils/csv'
 
 export function BulkAddStudentsForm() {
@@ -79,10 +80,10 @@ export function BulkAddStudentsForm() {
           setError(null)
           setResults(null)
         }}
-        className="flex items-center rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100"
+        className={`${paper.secondary} gap-2`}
       >
-        <Upload className="w-4 h-4 mr-2" />
-        Import students
+        <Upload className="h-4 w-4" aria-hidden="true" />
+        Import
       </button>
 
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Bulk add students" maxWidth="max-w-lg">

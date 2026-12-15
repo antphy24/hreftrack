@@ -47,17 +47,24 @@ export function RecordsToolbar({
   filters,
   searchLabel,
   exportHref,
+  hidden = {},
+  children,
 }: {
   path: string
   tab?: string
   filters: RecordFilters
   searchLabel: string
-  exportHref: string
+  exportHref?: string
+  /** Other parameters the form keeps, such as a chosen student. */
+  hidden?: Record<string, string | undefined>
+  /** Extra filters, placed before Apply. */
+  children?: ReactNode
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4">
       <form action={path} method="get" className="flex flex-wrap items-center gap-2">
         {tab && <input type="hidden" name="tab" value={tab} />}
+        {Object.entries(hidden).map(([name, value]) => (value ? <input key={name} type="hidden" name={name} value={value} /> : null))}
         <label className="sr-only" htmlFor="records-range">
           Dates
         </label>
@@ -82,14 +89,17 @@ export function RecordsToolbar({
             className={`${paper.input} w-60 pl-9`}
           />
         </div>
+        {children}
         <button type="submit" className={paper.secondary}>
           Apply
         </button>
       </form>
-      <a href={exportHref} className={paper.secondary} download>
-        <Download className="mr-2 h-4 w-4" aria-hidden="true" />
-        Export CSV
-      </a>
+      {exportHref && (
+        <a href={exportHref} className={paper.secondary} download>
+          <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+          Export CSV
+        </a>
+      )}
     </div>
   )
 }

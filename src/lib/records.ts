@@ -69,6 +69,16 @@ export function hrefWith(path: string, params: Record<string, string | number | 
   return text ? `${path}?${text}` : path
 }
 
+/** "2026-12-14": the calendar date in school time (for date columns). */
+export const SCHOOL_DATE = new Intl.DateTimeFormat('en-CA', { timeZone: SCHOOL_TIME_ZONE, year: 'numeric', month: '2-digit', day: '2-digit' })
+
+/** "14 Dec 2026" for a calendar date such as "2026-12-14" (no time zone shift). */
+export function calendarDate(date: string) {
+  const [y, m, d] = date.slice(0, 10).split('-').map(Number)
+  if (!y || !m || !d) return date
+  return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(Date.UTC(y, m - 1, d)))
+}
+
 /** "14 Dec 2026, 13:40" in school time. */
 export function schoolDateTime(iso: string) {
   return new Intl.DateTimeFormat('en-GB', {
