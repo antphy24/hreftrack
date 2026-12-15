@@ -38,6 +38,6 @@ export async function submitMabbeppaLog(formData: FormData) {
     return { error: error.message }
   }
 
-  revalidatePath('/student/mabbeppa')
+  revalidatePath('/student', 'layout')
   return { success: true }
 }

@@ -5,6 +5,7 @@ import { PageTitle } from '@/components/PageTitle'
 import { SIDEBAR_COOKIE } from '@/lib/sidebar'
 import { createClient } from '@/utils/supabase/server'
 import { schoolDateLabel } from '@/lib/today'
+import { getStudentNavCounts } from '@/lib/student-today'
 import { originFrom, portalPasswordUrl } from '@/lib/portal'
 import { loginIdFromEmail } from '@/lib/login-id'
 
@@ -24,7 +25,7 @@ async function studentAccount(supabase: ReturnType<typeof createClient>) {
 
 export default async function StudentLayout({ children }: { children: ReactNode }) {
   const supabase = createClient()
-  const account = await studentAccount(supabase)
+  const [account, counts] = await Promise.all([studentAccount(supabase), getStudentNavCounts(supabase)])
   const origin = originFrom(headers())
   const firstName = account.name === 'Student' ? '' : account.name.trim().split(/\s+/)[0]
   const date = schoolDateLabel()
@@ -37,11 +38,17 @@ export default async function StudentLayout({ children }: { children: ReactNode 
         loginId={account.loginId}
         changePasswordHref={portalPasswordUrl(origin ? `${origin}/student/dashboard` : undefined)}
         initialCollapsed={cookies().get(SIDEBAR_COOKIE)?.value === 'collapsed'}
+        counts={counts}
       />
       <main className="mx-auto w-full max-w-6xl px-4 py-8">
         <PageTitle
           titles={TITLES}
-          descriptions={{ '/student/dashboard': firstName ? `${date}. Good to see you, ${firstName}.` : date }}
+          descriptions={{
+            '/student/dashboard': firstName ? `${date}. Good to see you, ${firstName}.` : date,
+            '/student/english-hours': 'Log the statement you practised and report a peer when needed.',
+            '/student/action-plan': "Tick off the Adab items you practised today.",
+            '/student/mabbeppa': 'Report on the cleaning areas you check.',
+          }}
         />
         {children}
       </main>

@@ -5,7 +5,9 @@ import { submitActionPlan } from './actions'
 import { Check } from 'lucide-react'
 import { night, note } from '@/lib/ui'
 
-export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
+type Grouped = Record<string, { id: string; description: string }[]>
+
+export function ActionPlanForm({ groupedItems, loggedItemIds, allDone }: { groupedItems: Grouped; loggedItemIds: string[]; allDone: boolean }) {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
@@ -43,16 +45,16 @@ export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
       {success && (
         <div role="status" className={note.success}>
           <Check className="mr-2 h-4 w-4" aria-hidden="true" />
-          Action plan saved.
+          Saved. Ticked items show as done today.
         </div>
       )}
 
       <div className="space-y-6">
-        {Object.keys(groupedItems).map(category => (
+        {Object.keys(groupedItems).sort((a, b) => a.localeCompare(b)).map(category => (
           <div key={category} className="space-y-3">
             <h3 className="border-b border-border pb-2 text-sm font-semibold text-foreground">{category}</h3>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              {groupedItems[category].map((item: any) => {
+              {groupedItems[category].map((item) => {
                 const isLogged = loggedItemIds.includes(item.id)
                 return (
                   <label key={item.id} className={`flex cursor-pointer items-start p-4 ${night.choice}`}>
@@ -80,10 +82,10 @@ export function ActionPlanForm({ groupedItems, loggedItemIds }: any) {
 
       <button 
         type="submit" 
-        disabled={isLoading}
+        disabled={isLoading || allDone}
         className={night.button}
       >
-        {isLoading ? 'Saving…' : 'Save action plan'}
+        {allDone ? 'All done for today' : isLoading ? 'Saving…' : 'Save ticked items'}
       </button>
     </form>
   )
