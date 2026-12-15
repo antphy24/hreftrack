@@ -64,7 +64,7 @@ export function MabbeppaManager({ tab, areas, indicators, assignments, students 
 
       if (parsedRows.length > 0) {
         await bulkAddMabbeppaAreas(parsedRows)
-        setAlertMessage('Bulk import completed!')
+        setAlertMessage('Areas and assignments imported.')
         setIsImportModalOpen(false)
       } else {
         setImportError('No valid data found in CSV.')
@@ -170,7 +170,7 @@ export function MabbeppaManager({ tab, areas, indicators, assignments, students 
           <div className="space-y-6">
             <form action={(formData) => {
               if (!selectedArea || selectedCleaners.length === 0 || !selectedReporter) {
-                 setAlertMessage("Please fill all required fields")
+                 setAlertMessage("Choose an area, at least one cleaner and a reporter.")
                  return
               }
               // Ensure all selected cleaners are included in formData
@@ -188,7 +188,7 @@ export function MabbeppaManager({ tab, areas, indicators, assignments, students 
                   options={areaOptions} 
                   value={selectedArea} 
                   onChange={setSelectedArea} 
-                  placeholder="Select Area..." 
+                  placeholder="Choose an area" 
                 />
               </div>
               
@@ -198,7 +198,7 @@ export function MabbeppaManager({ tab, areas, indicators, assignments, students 
                   options={studentOptions} 
                   values={selectedCleaners} 
                   onChange={setSelectedCleaners} 
-                  placeholder="Select Cleaners..." 
+                  placeholder="Choose cleaners" 
                 />
                 {selectedCleaners.length === 0 && <p className="text-xs text-danger mt-1">Select at least one cleaner.</p>}
               </div>
@@ -210,7 +210,7 @@ export function MabbeppaManager({ tab, areas, indicators, assignments, students 
                   options={studentOptions} 
                   value={selectedReporter} 
                   onChange={setSelectedReporter} 
-                  placeholder="Select Reporter..." 
+                  placeholder="Choose a reporter" 
                 />
               </div>
               <div className="pt-2 w-full">
@@ -236,7 +236,7 @@ export function MabbeppaManager({ tab, areas, indicators, assignments, students 
                       <td className="px-4 py-3 text-right">
                         <form action={deleteAssignment}>
                           <input type="hidden" name="id" value={a.id} />
-                          <DeleteFormButton title="Delete assignment" description="Are you sure you want to remove this assignment?" />
+                          <DeleteFormButton title="Remove cleaner" description="Remove this cleaner from the area? Their past reports stay." />
                         </form>
                       </td>
                     </tr>
@@ -254,7 +254,7 @@ export function MabbeppaManager({ tab, areas, indicators, assignments, students 
               <p className="text-sm text-slate-600">
                 Upload a CSV file containing Mabbeppa Areas and their assigned students. The file must have exactly three columns: <strong>Area Name, Cleaner NIS, Reporter NIS</strong>.
                 <br/><br/>
-                <em>Note: If you have multiple cleaners for one area, separate their NIS with a semicolon (;).</em>
+                <em>For more than one cleaner in an area, separate their NIS with a semicolon (;).</em>
               </p>
               
               <button onClick={downloadTemplate} className="text-sm font-medium text-slate-700 underline hover:text-slate-950">
@@ -288,7 +288,7 @@ export function MabbeppaManager({ tab, areas, indicators, assignments, students 
       <AlertModal 
         isOpen={!!alertMessage}
         onClose={() => setAlertMessage(null)}
-        title="Alert"
+        title="Mabbeppa"
         description={alertMessage}
       />
     </div>
@@ -333,7 +333,7 @@ function SearchableSelect({ options, value, onChange, placeholder, name }: any) 
             <input 
               type="text" 
               className="w-full outline-none text-sm bg-transparent" 
-              placeholder="Search..." 
+              placeholder="Search" 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               autoFocus
@@ -341,7 +341,7 @@ function SearchableSelect({ options, value, onChange, placeholder, name }: any) 
           </div>
           <div className="max-h-60 overflow-y-auto">
             {filteredOptions.length === 0 ? (
-              <div className="p-3 text-sm text-slate-500 text-center">No results found</div>
+              <div className="p-3 text-sm text-slate-500 text-center">No matches</div>
             ) : (
               filteredOptions.map((o: any) => (
                 <div 
@@ -435,7 +435,7 @@ function SearchableMultiSelect({ options, values, onChange, placeholder }: any) 
         <div className="absolute z-10 w-full mt-1 bg-white border border-slate-200 rounded-md shadow-lg">
           <div className="max-h-60 overflow-y-auto">
             {filteredOptions.length === 0 ? (
-              <div className="p-3 text-sm text-slate-500 text-center">No results found</div>
+              <div className="p-3 text-sm text-slate-500 text-center">No matches</div>
             ) : (
               filteredOptions.map((o: any) => (
                 <label 

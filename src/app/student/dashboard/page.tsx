@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ClipboardList, CheckSquare, MessageSquare, ArrowRight } from 'lucide-react'
+import { Sparkles, ListChecks, Languages, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 import { createClient } from '@/utils/supabase/client'
 
@@ -39,9 +39,9 @@ function StudentDashboardData() {
   if (loading) return <StudentDashboardSkeleton />
 
   const cards = [
-    { title: 'Mabbeppa Report', desc: 'Submit your cleaning duty report.', icon: ClipboardList, href: '/student/mabbeppa' },
-    { title: 'Action Plan', desc: 'Check off your daily Adab items.', icon: CheckSquare, href: '/student/action-plan' },
-    { title: 'English Hours', desc: 'Log speaking practice or report a peer.', icon: MessageSquare, href: '/student/english-hours' },
+    { title: 'English Hours', desc: 'Log your speaking practice or report a peer.', icon: Languages, href: '/student/english-hours' },
+    { title: 'Action Plan', desc: "Tick off today's Adab items.", icon: ListChecks, href: '/student/action-plan' },
+    { title: 'Mabbeppa', desc: 'Report your cleaning duty.', icon: Sparkles, href: '/student/mabbeppa' },
   ]
 
   return (

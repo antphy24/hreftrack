@@ -12,7 +12,7 @@ function NeedsYou({ needs }: { needs: Need[] }) {
     <section className={`${paper.card} p-6`} aria-labelledby="needs-you">
       <h2 id="needs-you" className="text-base font-semibold text-slate-950">Needs you</h2>
       {needs.length === 0 ? (
-        <p className="mt-3 text-sm text-slate-600">Nothing needs you right now.</p>
+        <p className="mt-3 text-sm text-slate-600">All clear. Nothing needs you right now.</p>
       ) : (
         <ul className="mt-2 divide-y divide-slate-200">
           {needs.map((need) => (
@@ -75,27 +75,27 @@ export default async function AdminToday() {
     const more = mabbeppa.missing.length > 3 ? ` and ${mabbeppa.missing.length - 3} more` : ''
     needs.push({
       count: mabbeppa.missing.length,
-      text: `${plural(mabbeppa.missing.length, 'Mabbeppa area has', 'Mabbeppa areas have')} no report today: ${shown}${more}`,
+      text: `Mabbeppa ${plural(mabbeppa.missing.length, 'area', 'areas')} with no report yet: ${shown}${more}`,
       href: '/admin/mabbeppa',
-      action: 'See areas',
+      action: 'Check areas',
       attention: true,
     })
   }
   if (today.followups > 0) {
     needs.push({
       count: today.followups,
-      text: `counseling ${plural(today.followups, 'session is', 'sessions are')} marked for a follow-up`,
+      text: `Counseling ${plural(today.followups, 'follow-up', 'follow-ups')} still open`,
       href: '/admin/counseling',
-      action: 'Open',
+      action: 'Review',
       attention: true,
     })
   }
   if (today.peerReports > 0) {
     needs.push({
       count: today.peerReports,
-      text: `English Hours peer ${plural(today.peerReports, 'report', 'reports')} came in today`,
+      text: `English Hours peer ${plural(today.peerReports, 'report', 'reports')} today`,
       href: '/admin/english-hours',
-      action: 'Review',
+      action: 'Read',
       attention: false,
     })
   }
@@ -108,13 +108,13 @@ export default async function AdminToday() {
         <NeedsYou needs={needs} />
 
         <section className={`${paper.card} p-6`} aria-labelledby="check-ins">
-          <h2 id="check-ins" className="text-base font-semibold text-slate-950">Check-ins today</h2>
+          <h2 id="check-ins" className="text-base font-semibold text-slate-950">Today's check-ins</h2>
           <div className="mt-4 space-y-4">
             <Progress label="Action Plan" done={today.actionPlan} total={today.students} />
             <Progress label="English practice" done={today.englishPractice} total={today.students} />
             <Progress label="Mabbeppa areas" done={mabbeppa.reported} total={mabbeppa.areas} />
           </div>
-          <p className="mt-4 text-xs text-slate-500">Since midnight, school time (WITA)</p>
+          <p className="mt-4 text-xs text-slate-500">Counted from midnight, school time (WITA).</p>
         </section>
       </div>
 
@@ -122,7 +122,7 @@ export default async function AdminToday() {
         <div className="flex items-center justify-between gap-4 px-6 pt-5">
           <h2 id="peer-reports" className="text-base font-semibold text-slate-950">Latest peer reports</h2>
           <Link href="/admin/english-hours" className="text-sm font-medium text-brand-600 hover:text-brand-700">
-            All peer reports
+            See all
           </Link>
         </div>
         {today.latestReports.length === 0 ? (

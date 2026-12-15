@@ -2,16 +2,16 @@ import { ReactNode } from 'react'
 import { cookies, headers } from 'next/headers'
 import { Sidebar } from '@/components/Sidebar'
 import { SIDEBAR_COOKIE } from '@/lib/sidebar'
-import { LayoutDashboard, CheckSquare, MessageSquare, ClipboardList, KeyRound, Menu } from 'lucide-react'
+import { LayoutDashboard, ListChecks, Languages, Sparkles, KeyRound, Menu } from 'lucide-react'
 import { SignOutButton } from '@/components/SignOutButton'
 import { FamilyBar, InstituteLine } from '@/components/FamilyBar'
-import { NavLink } from '@/components/NavLink'
+import { NavGroup, NavLink } from '@/components/NavLink'
 import { PageTitle } from '@/components/PageTitle'
 import { originFrom, portalPasswordUrl } from '@/lib/portal'
 
 const TITLES = {
   '/student/dashboard': 'Dashboard',
-  '/student/mabbeppa': 'Mabbeppa Report',
+  '/student/mabbeppa': 'Mabbeppa',
   '/student/action-plan': 'Action Plan',
   '/student/english-hours': 'English Hours',
 }
@@ -23,7 +23,7 @@ const TITLES = {
 function AccountLinks() {
   const origin = originFrom(headers())
   return (
-    <div className="space-y-1">
+    <div className="space-y-0.5">
       <NavLink href={portalPasswordUrl(origin ? `${origin}/student/dashboard` : undefined)}>
         <KeyRound aria-hidden="true" />
         Change password
@@ -35,24 +35,32 @@ function AccountLinks() {
 
 function StudentNavigation({ mobile = false }: { mobile?: boolean }) {
   return (
-    <nav aria-label="Student" className={mobile ? 'space-y-1 p-3' : 'flex-1 space-y-1 overflow-y-auto px-4 py-6 group-data-[collapsed=true]/sidebar:px-3'}>
+    <nav
+      aria-label="Student"
+      className={
+        mobile
+          ? 'space-y-0.5 p-3'
+          : 'flex-1 space-y-0.5 overflow-y-auto px-3 py-4 group-data-[collapsed=true]/sidebar:overflow-visible'
+      }
+    >
       <NavLink href="/student/dashboard">
         <LayoutDashboard aria-hidden="true" />
         Dashboard
       </NavLink>
-      <p className="px-4 pb-1.5 pt-5 text-xs font-medium text-slate-500 group-data-[collapsed=true]/sidebar:hidden">Your tasks</p>
-      <NavLink href="/student/mabbeppa">
-        <ClipboardList aria-hidden="true" />
-        Mabbeppa Report
-      </NavLink>
-      <NavLink href="/student/action-plan">
-        <CheckSquare aria-hidden="true" />
-        Action Plan
-      </NavLink>
-      <NavLink href="/student/english-hours">
-        <MessageSquare aria-hidden="true" />
-        English Hours
-      </NavLink>
+      <NavGroup label="My reports">
+        <NavLink href="/student/english-hours">
+          <Languages aria-hidden="true" />
+          English Hours
+        </NavLink>
+        <NavLink href="/student/action-plan">
+          <ListChecks aria-hidden="true" />
+          Action Plan
+        </NavLink>
+        <NavLink href="/student/mabbeppa">
+          <Sparkles aria-hidden="true" />
+          Mabbeppa
+        </NavLink>
+      </NavGroup>
     </nav>
   )
 }

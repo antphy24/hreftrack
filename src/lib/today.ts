@@ -76,16 +76,18 @@ async function studentCount(supabase: Supabase) {
   return count ?? 0
 }
 
-/** The small numbers next to the sidebar links. */
+/**
+ * The small numbers next to the sidebar links: only what changes today or waits on someone. The number of students
+ * is on the Students page, not in the sidebar.
+ */
 export async function getAdminNavCounts(supabase: Supabase) {
   const since = schoolDayStart()
-  const [peerReports, mabbeppa, followups, students] = await Promise.all([
+  const [peerReports, mabbeppa, followups] = await Promise.all([
     peerReportsToday(supabase, since),
     mabbeppaToday(supabase, since),
     followUps(supabase),
-    studentCount(supabase),
   ])
-  return { peerReports, mabbeppaMissing: mabbeppa.missing.length, followups, students }
+  return { peerReports, mabbeppaMissing: mabbeppa.missing.length, followups }
 }
 
 /** Distinct students with at least one entry since midnight in a log table. */

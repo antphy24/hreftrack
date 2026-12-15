@@ -103,7 +103,7 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
             name="student_search"
             required
             autoComplete="off"
-            placeholder="Type to search students..."
+            placeholder="Search by name or NIS"
             value={picked}
             onChange={(e) => setPicked(e.target.value)}
             className="mt-1 block w-full sm:text-sm border-gray-300 rounded-md border px-3 py-2 focus:ring-brand-500 focus:border-brand-500"
@@ -133,7 +133,7 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
                 required
                 className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
               >
-                <option value="">Select grade...</option>
+                <option value="">Choose a grade</option>
                 <option value="10">10</option>
                 <option value="11">11</option>
                 <option value="12">12</option>
@@ -147,7 +147,7 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
                 required
                 className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
               >
-                <option value="">Select class...</option>
+                <option value="">Choose a class</option>
                 <option value="Al Fattah">Al Fattah</option>
                 <option value="Al Majid">Al Majid</option>
                 <option value="Al Alim">Al Alim</option>
@@ -185,7 +185,7 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
               required
               className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
             >
-              <option value="">Select category...</option>
+              <option value="">Choose a category</option>
               <option value="Academic">Academic</option>
               <option value="Career">Career</option>
               <option value="Behavioral">Behavioral</option>
@@ -201,10 +201,10 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
               required
               className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md border"
             >
-              <option value="">Select intervention...</option>
+              <option value="">Choose an intervention</option>
               <option value="1-on-1">1-on-1</option>
               <option value="Group">Group</option>
-              <option value="Parent Meeting">Parent Meeting</option>
+              <option value="Parent Meeting">Parent meeting</option>
             </select>
           </div>
         </div>
@@ -217,7 +217,7 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
               name="notes"
               rows={4}
               className=" focus:ring-brand-500 focus:border-brand-500 block w-full sm:text-sm border border-gray-300 rounded-md px-3 py-2"
-              placeholder="Session details..."
+              placeholder="What was discussed, and any next steps"
             />
           </div>
         </div>

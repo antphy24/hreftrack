@@ -94,7 +94,7 @@ export function AddStudentForm() {
       <AlertModal 
         isOpen={!!alertMessage}
         onClose={() => setAlertMessage(null)}
-        title="Success"
+        title="Student added"
         description={alertMessage}
       />
     </>
