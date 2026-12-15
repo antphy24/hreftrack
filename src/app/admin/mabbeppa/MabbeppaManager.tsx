@@ -2,14 +2,14 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { downloadCSV, parseCSV } from '@/utils/csv'
+import { parseCSV } from '@/utils/csv'
 import { addArea, deleteArea, updateArea, addIndicator, deleteIndicator, updateIndicator, addAssignment, deleteAssignment, bulkAddMabbeppaAreas } from './actions'
-import { Trash2, Download, Upload, Search, X, Check, ChevronDown, Edit2 } from 'lucide-react'
+import { Trash2, Upload, Search, X, Check, ChevronDown, Edit2 } from 'lucide-react'
 import { Modal } from '@/components/Modal'
 import { AlertModal } from '@/components/AlertModal'
 import { DeleteFormButton } from '@/components/DeleteFormButton'
-export function MabbeppaManager({ areas, indicators, assignments, logs, students }: any) {
-  const [activeTab, setActiveTab] = useState('areas')
+/** The Mabbeppa setup tabs (areas, indicators, assignments). The reports tab is rendered on the server by the page. */
+export function MabbeppaManager({ tab, areas, indicators, assignments, students }: any) {
   const [editingArea, setEditingArea] = useState<string | null>(null)
   const [editingIndicator, setEditingIndicator] = useState<string | null>(null)
   
@@ -27,19 +27,6 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
 
   const areaOptions = areas.map((a: any) => ({ value: a.id, label: a.name }))
   const studentOptions = students.map((s: any) => ({ value: s.id, label: `${s.full_name} (${s.nis})` }))
-
-  const handleExportLogs = () => {
-    const exportData = logs.map((log: any) => ({
-      ID: log.id,
-      Date: new Date(log.created_at).toLocaleString(),
-      Area: log.mabbeppa_areas?.name || 'Unknown',
-      Cleaner_Name: log.cleaner?.full_name || 'Unknown',
-      Cleaner_NIS: log.cleaner?.nis || 'Unknown',
-      Indicator: log.mabbeppa_indicators?.label || 'Unknown',
-      Reporter_Name: log.reporter?.full_name || 'Unknown'
-    }))
-    downloadCSV(exportData, 'mabbeppa_logs.csv')
-  }
 
   const downloadTemplate = () => {
     const template = 'Area Name,Cleaner NIS,Reporter NIS\nLibrary,2024001;2024002,2024003\nMain Hall,2024004,2024005'
@@ -98,35 +85,18 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative">
-      <div role="tablist" aria-label="Mabbeppa sections" className="flex overflow-x-auto border-b border-slate-200">
-        {['areas', 'indicators', 'assignments', 'logs'].map(tab => (
-          <button
-            key={tab}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab}
-            onClick={() => setActiveTab(tab)}
-            className={`whitespace-nowrap border-b-2 px-6 py-4 text-sm font-medium transition-colors duration-150 first-letter:uppercase focus-visible:bg-slate-100 focus-visible:text-slate-950 focus-visible:outline-none ${
-              activeTab === tab ? 'border-brand-600 text-slate-950' : 'border-transparent text-slate-600 hover:text-slate-950'
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
       <div className="p-6">
-        {activeTab === 'areas' && (
+        {tab === 'areas' && (
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
               <form action={addArea} className="flex gap-4 w-full md:w-auto flex-1">
-                <input type="text" name="name" placeholder="New area name" required className="flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
-                <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium whitespace-nowrap">Add area</button>
+                <input type="text" name="name" placeholder="New area name" required className="min-w-0 flex-1 rounded-[10px] border border-slate-200 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+                <button type="submit" className="rounded-[10px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-700 whitespace-nowrap">Add area</button>
               </form>
               <div className="flex items-center gap-2">
                 <button 
                   onClick={() => setIsImportModalOpen(true)}
-                  className="flex items-center px-4 py-2 border border-slate-300 text-slate-700 rounded-md hover:bg-slate-50 font-medium whitespace-nowrap"
+                  className="flex items-center whitespace-nowrap rounded-[10px] border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100"
                 >
                   <Upload className="w-4 h-4 mr-2" />
                   Import areas
@@ -151,7 +121,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                         <button onClick={() => setEditingArea(a.id)} className="rounded-md p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950"><Edit2 className="w-4 h-4" /></button>
                         <form action={deleteArea}>
                           <input type="hidden" name="id" value={a.id} />
-                          <DeleteFormButton title="Delete area" description={`Are you sure you want to delete "${a.name}"? This action cannot be undone.`} />
+                          <DeleteFormButton title="Delete area" description={`Delete "${a.name}"? Its assignments and every report for it are deleted too.`} />
                         </form>
                       </div>
                     </>
@@ -162,11 +132,11 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
           </div>
         )}
 
-        {activeTab === 'indicators' && (
+        {tab === 'indicators' && (
           <div className="space-y-6">
             <form action={addIndicator} className="flex gap-4">
-              <input type="text" name="label" placeholder="New indicator label" required className="flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
-              <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium">Add indicator</button>
+              <input type="text" name="label" placeholder="New indicator label" required className="min-w-0 flex-1 rounded-[10px] border border-slate-200 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+              <button type="submit" className="rounded-[10px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-700">Add indicator</button>
             </form>
             <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
               {indicators.map((i: any) => (
@@ -185,7 +155,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                         <button onClick={() => setEditingIndicator(i.id)} className="rounded-md p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950"><Edit2 className="w-4 h-4" /></button>
                         <form action={deleteIndicator}>
                           <input type="hidden" name="id" value={i.id} />
-                          <DeleteFormButton title="Delete indicator" description={`Are you sure you want to delete "${i.label}"?`} />
+                          <DeleteFormButton title="Delete indicator" description={`Delete "${i.label}"? Every report that uses it is deleted too.`} />
                         </form>
                       </div>
                     </>
@@ -196,7 +166,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
           </div>
         )}
 
-        {activeTab === 'assignments' && (
+        {tab === 'assignments' && (
           <div className="space-y-6">
             <form action={(formData) => {
               if (!selectedArea || selectedCleaners.length === 0 || !selectedReporter) {
@@ -244,7 +214,7 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
                 />
               </div>
               <div className="pt-2 w-full">
-                <button type="submit" disabled={selectedCleaners.length === 0 || !selectedArea || !selectedReporter} className="w-full px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium h-[42px] disabled:opacity-50">Assign</button>
+                <button type="submit" disabled={selectedCleaners.length === 0 || !selectedArea || !selectedReporter} className="w-full rounded-[10px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-700 h-[42px] disabled:opacity-50">Assign</button>
               </div>
             </form>
             <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
@@ -277,44 +247,6 @@ export function MabbeppaManager({ areas, indicators, assignments, logs, students
           </div>
         )}
 
-        {activeTab === 'logs' && (
-          <div className="space-y-4">
-            <div className="flex justify-end">
-              <button onClick={handleExportLogs} className="flex items-center rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100">
-                <Download className="w-4 h-4 mr-2" /> Export CSV
-              </button>
-            </div>
-            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
-              <table className="min-w-full divide-y divide-slate-200">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Area</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Cleaner</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Indicator</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Reported by</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-slate-200">
-                  {logs.map((log: any) => (
-                    <tr key={log.id}>
-                      <td className="px-4 py-3 text-sm whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
-                      <td className="px-4 py-3 text-sm">{log.mabbeppa_areas?.name}</td>
-                      <td className="px-4 py-3 text-sm">{log.cleaner?.full_name}</td>
-                      <td className="px-4 py-3 text-sm font-medium text-slate-900">{log.mabbeppa_indicators?.label}</td>
-                      <td className="px-4 py-3 text-sm">{log.reporter?.full_name}</td>
-                    </tr>
-                  ))}
-                  {logs.length === 0 && (
-                    <tr>
-                      <td colSpan={5} className="px-4 py-8 text-center text-sm text-slate-500">No logs found.</td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
       </div>
 
       <Modal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} title="Import areas & assignments" maxWidth="max-w-lg">

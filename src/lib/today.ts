@@ -36,7 +36,7 @@ function one<T>(value: T | T[] | null | undefined): T | null {
 }
 
 /** Mabbeppa areas that have cleaners assigned, and which of them have no report since midnight. */
-async function mabbeppaToday(supabase: Supabase, since: string) {
+export async function mabbeppaToday(supabase: Supabase, since: string) {
   const [{ data: assignments }, { data: logs }] = await Promise.all([
     supabase.from('mabbeppa_assignments').select('area_id, mabbeppa_areas(name)'),
     supabase.from('mabbeppa_logs').select('area_id').gte('created_at', since),

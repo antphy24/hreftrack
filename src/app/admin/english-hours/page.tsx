@@ -1,57 +1,94 @@
-import { Suspense } from 'react'
 import { createClient } from '@/utils/supabase/server'
-import { EnglishHoursManager } from './EnglishHoursManager'
+import { Pager, PageTabs, RecordsTable, RecordsToolbar, cell } from '@/components/Records'
+import { hrefWith, PER_PAGE, pickTab, readFilters, schoolDateTime, type SearchParams } from '@/lib/records'
+import { paper } from '@/lib/ui'
+import { StatementsManager } from './StatementsManager'
+import { peerReportRow, peerReportsQuery, selfLogRow, selfLogsQuery } from './records'
 
-async function EnglishHoursData() {
+export const dynamic = 'force-dynamic'
+
+const PATH = '/admin/english-hours'
+const TABS = [
+  { value: 'peer-reports', label: 'Peer reports' },
+  { value: 'self-logs', label: 'Self logs' },
+  { value: 'statements', label: 'Statements' },
+] as const
+
+async function PeerReports({ searchParams }: { searchParams: SearchParams }) {
   const supabase = createClient()
-  
-  const [
-    { data: statements },
-    { data: selfLogs },
-    { data: peerReports },
-  ] = await Promise.all([
-    supabase.from('english_statements').select('*').order('created_at', { ascending: false }),
-    supabase.from('english_self_logs').select(`
-      id, created_at,
-      student:profiles!english_self_logs_student_id_fkey(full_name, nis),
-      statement:english_statements(statement)
-    `).order('created_at', { ascending: false }),
-    supabase.from('english_peer_reports').select(`
-      id, created_at, notes,
-      reporter:profiles!english_peer_reports_reporter_id_fkey(full_name, nis),
-      reported_student:profiles!english_peer_reports_reported_student_id_fkey(full_name, nis)
-    `).order('created_at', { ascending: false })
-  ])
-
+  const filters = readFilters(searchParams)
+  const from = (filters.page - 1) * PER_PAGE
+  const { data, count } = await peerReportsQuery(supabase, filters).range(from, from + PER_PAGE - 1)
+  const rows = (data ?? []).map(peerReportRow)
+  const params = { range: filters.range, q: filters.q }
   return (
-    <EnglishHoursManager 
-      statements={statements || []} 
-      selfLogs={selfLogs || []} 
-      peerReports={peerReports || []} 
-    />
-  )
-}
-
-function EnglishHoursSkeleton() {
-  return (
-    <div className="bg-white rounded-xl border border-slate-200 p-6 animate-pulse space-y-6">
-      <div className="h-10 bg-slate-200 rounded w-1/4"></div>
-      <div className="space-y-4">
-        {[...Array(3)].map((_, i) => (
-          <div key={i} className="h-16 bg-slate-100 rounded"></div>
+    <div className={paper.card}>
+      <RecordsToolbar
+        path={PATH}
+        filters={filters}
+        searchLabel="Search reported student"
+        exportHref={hrefWith(`${PATH}/export`, { tab: 'peer-reports', ...params })}
+      />
+      <RecordsTable headers={['Date', 'Reported student', 'Reported by', 'Note']} empty="No peer reports match." rows={rows.length}>
+        {rows.map((row) => (
+          <tr key={row.id}>
+            <td className={cell.time}>{schoolDateTime(row.created_at)}</td>
+            <td className={cell.name}>{row.reported}</td>
+            <td className={cell.muted}>{row.reporter}</td>
+            <td className={cell.text}>{row.notes || 'No note'}</td>
+          </tr>
         ))}
-      </div>
+      </RecordsTable>
+      <Pager path={PATH} params={params} page={filters.page} total={count ?? 0} />
     </div>
   )
 }
 
-export default function EnglishHoursPage() {
+async function SelfLogs({ searchParams }: { searchParams: SearchParams }) {
+  const supabase = createClient()
+  const filters = readFilters(searchParams)
+  const from = (filters.page - 1) * PER_PAGE
+  const { data, count } = await selfLogsQuery(supabase, filters).range(from, from + PER_PAGE - 1)
+  const rows = (data ?? []).map(selfLogRow)
+  const params = { tab: 'self-logs', range: filters.range, q: filters.q }
   return (
-    <div className="space-y-6">
+    <div className={paper.card}>
+      <RecordsToolbar
+        path={PATH}
+        tab="self-logs"
+        filters={filters}
+        searchLabel="Search student"
+        exportHref={hrefWith(`${PATH}/export`, params)}
+      />
+      <RecordsTable headers={['Date', 'Student', 'NIS', 'Statement']} empty="No self logs match." rows={rows.length}>
+        {rows.map((row) => (
+          <tr key={row.id}>
+            <td className={cell.time}>{schoolDateTime(row.created_at)}</td>
+            <td className={cell.name}>{row.student}</td>
+            <td className={cell.muted}>{row.nis}</td>
+            <td className={cell.text}>{row.statement}</td>
+          </tr>
+        ))}
+      </RecordsTable>
+      <Pager path={PATH} params={params} page={filters.page} total={count ?? 0} />
+    </div>
+  )
+}
 
-      <Suspense fallback={<EnglishHoursSkeleton />}>
-        <EnglishHoursData />
-      </Suspense>
+async function Statements() {
+  const supabase = createClient()
+  const { data } = await supabase.from('english_statements').select('*').order('created_at', { ascending: false })
+  return <StatementsManager statements={data ?? []} />
+}
+
+export default function EnglishHoursPage({ searchParams }: { searchParams: SearchParams }) {
+  const tab = pickTab(searchParams, TABS.map((t) => t.value))
+  return (
+    <div className="mx-auto max-w-6xl space-y-4">
+      <PageTabs path={PATH} tabs={[...TABS]} active={tab} />
+      {tab === 'peer-reports' && <PeerReports searchParams={searchParams} />}
+      {tab === 'self-logs' && <SelfLogs searchParams={searchParams} />}
+      {tab === 'statements' && <Statements />}
     </div>
   )
 }
