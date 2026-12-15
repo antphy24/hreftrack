@@ -16,7 +16,7 @@ const TITLES = {
   '/admin/mabbeppa': 'Mabbeppa',
   '/admin/action-plan': 'Action Plan',
   '/admin/english-hours': 'English Hours',
-  '/admin/dashboard/counseling': 'Counseling',
+  '/admin/counseling': 'Counseling',
 }
 
 type NavCounts = Awaited<ReturnType<typeof getAdminNavCounts>>
@@ -45,7 +45,7 @@ function AdminNavigation({ counts, mobile = false }: { counts: NavCounts; mobile
         <CheckSquare aria-hidden="true" />
         Action Plan
       </NavLink>
-      <NavLink href="/admin/dashboard/counseling" count={counts.followups} countLabel="follow-ups" tone="attention">
+      <NavLink href="/admin/counseling" count={counts.followups} countLabel="follow-ups" tone="attention">
         <HeartHandshake aria-hidden="true" />
         Counseling
       </NavLink>

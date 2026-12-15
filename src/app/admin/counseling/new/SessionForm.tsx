@@ -69,7 +69,6 @@ export default function SessionForm({ students, classes = {} }: { students: Stud
       setSuccess(true)
       setPicked('')
       e.currentTarget.reset()
-      // Optional: router.push('/admin/dashboard/counseling/logs')
     } catch (err: any) {
       setError(err.message || 'An error occurred while logging the session.')
     } finally {

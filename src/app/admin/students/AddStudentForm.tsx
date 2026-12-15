@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { createStudent } from './actions'
 import { Modal } from '@/components/Modal'
+import { paper } from '@/lib/ui'
 import { AlertModal } from '@/components/AlertModal'
 
 export function AddStudentForm() {
@@ -37,9 +38,9 @@ export function AddStudentForm() {
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className="flex items-center px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-md hover:bg-brand-700 transition-colors"
+        className={`${paper.button} gap-2`}
       >
-        <Plus className="w-4 h-4 mr-2" />
+        <Plus className="h-4 w-4" aria-hidden="true" />
         Add student
       </button>
 
