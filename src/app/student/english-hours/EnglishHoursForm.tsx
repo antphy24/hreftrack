@@ -48,7 +48,7 @@ export function EnglishHoursForm({ statements, loggedStatementIds }: any) {
       {success && (
         <div role="status" className={note.success}>
           <Check className="mr-2 h-4 w-4" aria-hidden="true" />
-          Practice logged.
+          Practice logged for today.
         </div>
       )}
 

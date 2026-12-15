@@ -22,7 +22,7 @@ import { ThemeToggle } from './ThemeToggle'
 import { cn } from '@/lib/utils'
 import { SIDEBAR_COOKIE } from '@/lib/sidebar'
 
-type CountKey = 'peerReports' | 'mabbeppaMissing' | 'followups'
+type CountKey = 'peerReports' | 'mabbeppaMissing' | 'followups' | 'actionPlanLeft' | 'mabbeppaLeft'
 type Item = { href: string; label: string; icon: LucideIcon; exact?: boolean; count?: CountKey }
 type Group = { label?: string; items: Item[] }
 
@@ -31,6 +31,8 @@ const COUNTS: Record<CountKey, { text: (n: number) => string; tone: 'neutral' | 
   peerReports: { text: (n) => `${n} peer ${n === 1 ? 'report' : 'reports'} today`, tone: 'neutral' },
   mabbeppaMissing: { text: (n) => `${n} ${n === 1 ? 'area' : 'areas'} not reported today`, tone: 'attention' },
   followups: { text: (n) => `${n} open ${n === 1 ? 'follow-up' : 'follow-ups'}`, tone: 'attention' },
+  actionPlanLeft: { text: (n) => `${n} ${n === 1 ? 'item' : 'items'} left today`, tone: 'neutral' },
+  mabbeppaLeft: { text: (n) => `${n} ${n === 1 ? 'report' : 'reports'} to send today`, tone: 'attention' },
 }
 
 /** Admin: today first, then the three programs, then the people. */
@@ -60,8 +62,8 @@ const STUDENT_GROUPS: Group[] = [
     label: 'My reports',
     items: [
       { href: '/student/english-hours', label: 'English Hours', icon: Languages },
-      { href: '/student/action-plan', label: 'Action Plan', icon: ListChecks },
-      { href: '/student/mabbeppa', label: 'Mabbeppa', icon: Sparkles },
+      { href: '/student/action-plan', label: 'Action Plan', icon: ListChecks, count: 'actionPlanLeft' },
+      { href: '/student/mabbeppa', label: 'Mabbeppa', icon: Sparkles, count: 'mabbeppaLeft' },
     ],
   },
 ]

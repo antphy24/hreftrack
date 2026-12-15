@@ -40,7 +40,7 @@ export async function submitSelfLog(formData: FormData) {
       return { error: error.message }
     }
 
-    revalidatePath('/student/english-hours')
+    revalidatePath('/student', 'layout')
     return { success: true }
   } catch (err: any) {
     return { error: err.message || 'An unexpected error occurred on the server.' }
@@ -89,7 +89,7 @@ export async function submitPeerReport(formData: FormData) {
       return { error: error.message }
     }
 
-    revalidatePath('/student/english-hours')
+    revalidatePath('/student', 'layout')
     return { success: true }
   } catch (err: any) {
     return { error: err.message || 'An unexpected error occurred on the server.' }

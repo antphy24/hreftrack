@@ -4,8 +4,17 @@ import { useState } from 'react'
 import { submitMabbeppaLog } from './actions'
 import { Check } from 'lucide-react'
 import { night, note } from '@/lib/ui'
+import type { MabbeppaDuty } from '@/lib/student-today'
 
-export function MabbeppaReportForm({ assignments, indicators }: any) {
+export function MabbeppaReportForm({
+  duties,
+  indicators,
+  defaultDutyId,
+}: {
+  duties: MabbeppaDuty[]
+  indicators: { id: string; label: string }[]
+  defaultDutyId: string
+}) {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
@@ -16,7 +25,9 @@ export function MabbeppaReportForm({ assignments, indicators }: any) {
     setError(null)
     setSuccess(false)
     
-    const formData = new FormData(e.currentTarget)
+    // Keep the form: React clears e.currentTarget once the save is awaited.
+    const form = e.currentTarget
+    const formData = new FormData(form)
     
     try {
       const res = await submitMabbeppaLog(formData)
@@ -24,7 +35,7 @@ export function MabbeppaReportForm({ assignments, indicators }: any) {
         setError(res.error)
       } else {
         setSuccess(true)
-        e.currentTarget.reset()
+        form.reset()
       }
     } catch (err) {
       setError('An unexpected error occurred.')
@@ -54,12 +65,14 @@ export function MabbeppaReportForm({ assignments, indicators }: any) {
           id="assignment_id"
           name="assignment_id" 
           required 
+          key={defaultDutyId}
+          defaultValue={defaultDutyId}
           className={night.input}
         >
           <option value="">Choose…</option>
-          {assignments.map((a: any) => (
-            <option key={a.id} value={a.id}>
-              {a.area?.name} · {a.cleaner?.full_name}
+          {duties.map((duty) => (
+            <option key={duty.id} value={duty.id}>
+              {duty.area}{duty.cleaner ? ` · ${duty.cleaner}` : ''}{duty.reported ? ' (sent today)' : ''}
             </option>
           ))}
         </select>
@@ -68,7 +81,7 @@ export function MabbeppaReportForm({ assignments, indicators }: any) {
       <div>
         <span className={night.label}>Result</span>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
-          {indicators.map((ind: any) => (
+          {indicators.map((ind) => (
             <label key={ind.id} className="cursor-pointer">
               <input type="radio" name="indicator_id" value={ind.id} required className="peer sr-only" />
               <div className={`px-4 py-2.5 text-center text-sm font-medium text-muted-foreground ${night.choice} peer-checked:border-brand-600 dark:peer-checked:border-brand-400 peer-checked:bg-muted peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring`}>

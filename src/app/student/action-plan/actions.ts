@@ -45,6 +45,6 @@ export async function submitActionPlan(formData: FormData) {
     return { error: 'You have already logged all these items for today.' }
   }
 
-  revalidatePath('/student/action-plan')
+  revalidatePath('/student', 'layout')
   return { success: true }
 }
