@@ -72,7 +72,7 @@ export function AccountMenu({
       {/* Passwords are shared by every HreF app, so the Portal's page changes it everywhere. */}
       <a
         href={changePasswordHref}
-        className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
         <KeyRound className="size-4" aria-hidden="true" />
         Change password
@@ -82,7 +82,7 @@ export function AccountMenu({
         <button
           type="submit"
           disabled={pending}
-          className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60"
+          className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60"
         >
           <LogOut className="size-4" aria-hidden="true" />
           {pending ? 'Logging out…' : 'Log out'}
