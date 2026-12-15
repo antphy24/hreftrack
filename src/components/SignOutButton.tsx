@@ -9,12 +9,15 @@ interface SignOutButtonProps {
   className?: string
   icon?: React.ReactNode
   label?: string
+  /** Classes for the label. Pass "sr-only" for an icon-only button. */
+  labelClassName?: string
 }
 
 export function SignOutButton({ 
   className = "flex items-center w-full px-4 py-3 group-data-[collapsed=true]/sidebar:justify-center group-data-[collapsed=true]/sidebar:px-0 text-sm font-medium rounded-[10px] text-slate-300 hover:bg-slate-800/60 hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400",
   icon = <LogOut className="w-5 h-5 mr-3 shrink-0 text-slate-400 group-data-[collapsed=true]/sidebar:mr-0" aria-hidden="true" />,
-  label = "Log out"
+  label = "Log out",
+  labelClassName = "group-data-[collapsed=true]/sidebar:sr-only",
 }: SignOutButtonProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
@@ -37,9 +40,10 @@ export function SignOutButton({
         type="button" 
         onClick={() => setIsOpen(true)} 
         className={className}
+        title={labelClassName === 'sr-only' ? label : undefined}
       >
         {icon}
-        <span className="group-data-[collapsed=true]/sidebar:sr-only">{label}</span>
+        <span className={labelClassName}>{label}</span>
       </button>
 
       <ConfirmModal
