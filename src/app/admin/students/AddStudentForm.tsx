@@ -53,7 +53,7 @@ export function AddStudentForm() {
               )}
               
             <div>
-              <label className="block text-sm font-semibold text-foreground dark:text-slate-300 mb-2">
+              <label className="block text-sm font-semibold text-foreground mb-2">
                 NIS
               </label>
               <input 
@@ -61,7 +61,7 @@ export function AddStudentForm() {
                 name="nis" 
                 required 
                 placeholder="e.g. 2024001"
-                className="w-full px-4 py-3 bg-card border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-ring dark:focus:border-ring transition-colors duration-150 dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-500"
+                className="w-full px-4 py-3 bg-card border border-border rounded-md text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/30 focus:border-ring dark:focus:border-ring transition-colors duration-150"
               />
             </div>
 
@@ -72,11 +72,11 @@ export function AddStudentForm() {
               </a>.
             </p>
 
-              <div className="pt-6 flex justify-end space-x-3 border-t border-border dark:border-slate-800/50 mt-6">
+              <div className="pt-6 flex justify-end space-x-3 border-t border-border mt-6">
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)}
-                  className="px-6 py-3 text-sm font-semibold text-muted-foreground bg-muted hover:bg-foreground/10 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="px-6 py-3 text-sm font-semibold text-muted-foreground bg-muted hover:bg-foreground/10 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   Cancel
                 </button>

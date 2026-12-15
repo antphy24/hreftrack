@@ -50,6 +50,8 @@ Shared class strings for cards, fields, buttons, tabs and status messages live i
 
 The `.dark` class on `<html>` sets the palette (see Theme above). Theme colours in `tailwind.config.ts` are written `hsl(var(--x) / <alpha-value>)`, so opacity modifiers such as `bg-foreground/10` work. `slate-*` and `gray-*` utilities are mapped to the HreF neutral scale (Paper at 50, Night at 950) in `tailwind.config.ts`.
 
+A plain `border` takes the `--border` colour (base rule in `globals.css`), so cards, inputs and the sidebar edge stay quiet in dark mode. Don't add fixed `slate-*` or `gray-*` borders or `dark:` colour overrides; use the theme tokens.
+
 
 ## HreF app launcher shell extension
 

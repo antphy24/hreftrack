@@ -142,23 +142,23 @@ export function BulkAddStudentsForm() {
                   className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-xl transition-colors duration-150 ${
                     isLoading 
                       ? 'bg-muted/50 border-input cursor-wait' 
-                      : 'border-input dark:border-slate-700 hover:bg-muted/50 dark:hover:bg-slate-800/50 hover:border-input cursor-pointer'
+                      : 'border-input hover:bg-muted/50 hover:border-input cursor-pointer'
                   }`}
                 >
-                  <div className="flex flex-col items-center justify-center pt-5 pb-6 text-muted-foreground dark:text-slate-400">
-                    <Upload className="w-10 h-10 mb-4 text-muted-foreground dark:text-slate-500" />
-                    <p className="mb-2 text-sm font-semibold text-foreground dark:text-slate-300">
+                  <div className="flex flex-col items-center justify-center pt-5 pb-6 text-muted-foreground">
+                    <Upload className="w-10 h-10 mb-4 text-muted-foreground" />
+                    <p className="mb-2 text-sm font-semibold text-foreground">
                       {isLoading ? 'Processing...' : 'Click to upload CSV'}
                     </p>
                   </div>
                 </label>
               </div>
 
-              <div className="pt-6 flex justify-end border-t border-border dark:border-slate-800/50 mt-6">
+              <div className="pt-6 flex justify-end border-t border-border mt-6">
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)}
-                  className="px-6 py-3 text-sm font-semibold text-muted-foreground bg-muted hover:bg-foreground/10 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-ring"
+                  className="px-6 py-3 text-sm font-semibold text-muted-foreground bg-muted hover:bg-foreground/10 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   Close
                 </button>
