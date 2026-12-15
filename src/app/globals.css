@@ -78,6 +78,13 @@
 
 /* Tailwind's default ring offset is white; follow the page ground instead, so focus rings sit right in dark mode. */
 @layer base {
+  /* Tailwind 3 gives every border a fixed light grey (#dfe2ea), which shows as a bright line in dark mode.
+   * Follow the --border token instead, as HreFCode and HreFAstro do. */
+  *,
+  ::before,
+  ::after {
+    border-color: hsl(var(--border));
+  }
   * {
     --tw-ring-offset-color: hsl(var(--background));
   }
