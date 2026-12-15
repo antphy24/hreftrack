@@ -13,7 +13,7 @@ export function PasswordInPortal({ nis, studentName }: { nis: string | null, stu
       rel="noopener"
       title={`Reset ${studentName}'s password in the Portal`}
       aria-label={`Reset ${studentName}'s password in the Portal`}
-      className="rounded-md p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950"
+      className="rounded-md p-2 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground"
     >
       <Key className="w-4 h-4" />
     </a>

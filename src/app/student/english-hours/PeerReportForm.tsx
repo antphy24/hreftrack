@@ -87,7 +87,7 @@ export function PeerReportForm({ students }: any) {
         <input type="hidden" name="reported_student_id" value={selectedStudentId} required />
         
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <input 
             id="peer-search"
             type="text" 
@@ -103,12 +103,12 @@ export function PeerReportForm({ students }: any) {
             required={!selectedStudentId}
           />
           {selectedStudentId && (
-            <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-300" aria-hidden="true" />
+            <Check className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           )}
         </div>
 
         {isDropdownOpen && (
-          <div className="absolute z-10 mt-2 w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-lg">
+          <div className="absolute z-10 mt-2 w-full overflow-hidden rounded-xl border border-border bg-card shadow-lg">
             <ul className="max-h-60 overflow-y-auto py-2">
               {filteredStudents.length > 0 ? (
                 filteredStudents.map((s: any) => (
@@ -119,13 +119,13 @@ export function PeerReportForm({ students }: any) {
                       setSearchTerm(s.full_name)
                       setIsDropdownOpen(false)
                     }}
-                    className={`cursor-pointer px-3 py-2.5 text-sm transition-colors duration-150 ${selectedStudentId === s.id ? 'bg-slate-800 font-medium text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'}`}
+                    className={`cursor-pointer px-3 py-2.5 text-sm transition-colors duration-150 ${selectedStudentId === s.id ? 'bg-muted font-medium text-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'}`}
                   >
                     {s.full_name}
                   </li>
                 ))
               ) : (
-                <li className="px-4 py-4 text-center text-slate-500 text-sm">
+                <li className="px-4 py-4 text-center text-muted-foreground text-sm">
                   No students match “{searchTerm}”
                 </li>
               )}

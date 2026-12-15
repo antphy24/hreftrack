@@ -1,14 +1,12 @@
 import { ReactNode } from 'react'
-import { cookies } from 'next/headers'
-import { Sidebar } from '@/components/Sidebar'
-import { SIDEBAR_COOKIE } from '@/lib/sidebar'
-import { Sun, GraduationCap, ListChecks, Languages, Sparkles, HeartHandshake, Menu } from 'lucide-react'
-import { FamilyBar, InstituteLine } from '@/components/FamilyBar'
-import { NavGroup, NavLink } from '@/components/NavLink'
+import { cookies, headers } from 'next/headers'
+import { AppSidebar } from '@/components/AppSidebar'
 import { PageTitle } from '@/components/PageTitle'
-import { AccountRow } from '@/components/AccountRow'
+import { SIDEBAR_COOKIE } from '@/lib/sidebar'
 import { createClient } from '@/utils/supabase/server'
-import { getAdminNavCounts } from '@/lib/today'
+import { getAdminNavCounts, schoolDateLabel } from '@/lib/today'
+import { originFrom, portalPasswordUrl } from '@/lib/portal'
+import { loginIdFromEmail } from '@/lib/login-id'
 
 const TITLES = {
   '/admin/dashboard': 'Today',
@@ -19,101 +17,32 @@ const TITLES = {
   '/admin/counseling': 'Counseling',
 }
 
-type NavCounts = Awaited<ReturnType<typeof getAdminNavCounts>>
-
-function AdminNavigation({ counts, mobile = false }: { counts: NavCounts; mobile?: boolean }) {
-  return (
-    <nav
-      aria-label="Admin"
-      className={
-        mobile
-          ? 'space-y-0.5 p-3'
-          : 'flex-1 space-y-0.5 overflow-y-auto px-3 py-4 group-data-[collapsed=true]/sidebar:overflow-visible'
-      }
-    >
-      <NavLink href="/admin/dashboard" exact>
-        <Sun aria-hidden="true" />
-        Today
-      </NavLink>
-      <NavGroup label="Programs">
-        <NavLink href="/admin/english-hours" count={counts.peerReports} countLabel="peer reports today">
-          <Languages aria-hidden="true" />
-          English Hours
-        </NavLink>
-        <NavLink href="/admin/action-plan">
-          <ListChecks aria-hidden="true" />
-          Action Plan
-        </NavLink>
-        <NavLink href="/admin/mabbeppa" count={counts.mabbeppaMissing} countLabel="areas not reported today" tone="attention">
-          <Sparkles aria-hidden="true" />
-          Mabbeppa
-        </NavLink>
-      </NavGroup>
-      <NavGroup label="People">
-        <NavLink href="/admin/students">
-          <GraduationCap aria-hidden="true" />
-          Students
-        </NavLink>
-        <NavLink href="/admin/counseling" count={counts.followups} countLabel="open follow-ups" tone="attention">
-          <HeartHandshake aria-hidden="true" />
-          Counseling
-        </NavLink>
-      </NavGroup>
-    </nav>
-  )
-}
-
-async function adminName(supabase: ReturnType<typeof createClient>) {
+async function adminAccount(supabase: ReturnType<typeof createClient>) {
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return 'Admin'
+  if (!user) return { name: 'Admin', loginId: null }
   const { data } = await supabase.from('profiles').select('full_name').eq('id', user.id).maybeSingle()
-  return data?.full_name || 'Admin'
+  return { name: data?.full_name || 'Admin', loginId: loginIdFromEmail(user.email) }
 }
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const supabase = createClient()
-  const [counts, name] = await Promise.all([getAdminNavCounts(supabase), adminName(supabase)])
+  const [counts, account] = await Promise.all([getAdminNavCounts(supabase), adminAccount(supabase)])
+  const origin = originFrom(headers())
 
   return (
-    <div
-      className="light flex min-h-dvh w-full bg-slate-50 text-slate-900 md:h-dvh md:min-h-0"
-      style={{ colorScheme: 'light' }}
-    >
-      <Sidebar
-        defaultCollapsed={cookies().get(SIDEBAR_COOKIE)?.value === 'collapsed'}
-        header={<FamilyBar home="/admin/dashboard" />}
-        footer={
-          <>
-            <AccountRow name={name} role="Admin" />
-            <InstituteLine />
-          </>
-        }
-      >
-        <AdminNavigation counts={counts} />
-      </Sidebar>
-
-      <main className="flex min-h-dvh min-w-0 flex-1 flex-col overflow-hidden md:min-h-0">
-        <header className="relative z-20 flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 md:px-8">
-          <div className="md:hidden">
-            <FamilyBar home="/admin/dashboard" variant="light" />
-          </div>
-          <PageTitle titles={TITLES} className="hidden text-lg font-semibold text-slate-950 md:block" />
-          <details className="group relative md:hidden">
-            <summary aria-label="Open navigation menu" className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-[10px] text-slate-700 hover:bg-slate-100 [&::-webkit-details-marker]:hidden">
-              <Menu className="h-5 w-5" />
-            </summary>
-            <div className="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-800 bg-slate-900 text-slate-200 shadow-lg">
-              <AdminNavigation counts={counts} mobile />
-              <div className="border-t border-slate-800 p-3">
-                <AccountRow name={name} role="Admin" />
-              </div>
-            </div>
-          </details>
-        </header>
-        <div className="min-h-0 flex-1 overflow-auto bg-slate-50 p-4 sm:p-6 lg:p-8">
-          {children}
-        </div>
+    <>
+      <AppSidebar
+        role="admin"
+        name={account.name}
+        loginId={account.loginId}
+        changePasswordHref={portalPasswordUrl(origin ? `${origin}/admin/dashboard` : undefined)}
+        initialCollapsed={cookies().get(SIDEBAR_COOKIE)?.value === 'collapsed'}
+        counts={counts}
+      />
+      <main className="mx-auto w-full max-w-6xl px-4 py-8">
+        <PageTitle titles={TITLES} descriptions={{ '/admin/dashboard': schoolDateLabel() }} />
+        {children}
       </main>
-    </div>
+    </>
   )
 }

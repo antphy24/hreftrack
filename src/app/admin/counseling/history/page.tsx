@@ -32,25 +32,25 @@ export default async function CounselingHistory({ searchParams }: { searchParams
   return (
     <div className={paper.card}>
       <RecordsToolbar path={PATH} filters={filters} searchLabel="Search student" hidden={{ student: filters.student }}>
-        <label className="flex items-center gap-2 px-1 text-sm text-slate-700">
+        <label className="flex items-center gap-2 px-1 text-sm text-foreground">
           <input
             type="checkbox"
             name="open"
             value="1"
             defaultChecked={filters.open}
-            className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-600"
+            className="h-4 w-4 rounded border-input text-brand-600 dark:text-brand-400 focus:ring-ring"
           />
           Open follow-ups only
         </label>
       </RecordsToolbar>
       {filters.student && (
-        <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-2.5 text-sm text-slate-700">
+        <div className="flex items-center gap-2 border-b border-border px-4 py-2.5 text-sm text-foreground">
           <span>
-            Showing <span className="font-medium text-slate-950">{chosen?.student_name ?? 'one student'}</span>
+            Showing <span className="font-medium text-foreground">{chosen?.student_name ?? 'one student'}</span>
           </span>
           <Link
             href={hrefWith(PATH, { ...params, student: undefined })}
-            className="inline-flex items-center gap-1 rounded-[10px] px-2 py-1 text-xs font-medium text-slate-600 transition-colors duration-150 ease-out hover:bg-slate-100 hover:text-slate-950"
+            className="inline-flex items-center gap-1 rounded-[10px] px-2 py-1 text-xs font-medium text-muted-foreground transition-colors duration-150 ease-out hover:bg-muted hover:text-foreground"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             Show everyone
@@ -62,7 +62,7 @@ export default async function CounselingHistory({ searchParams }: { searchParams
           <tr key={row.id}>
             <td className={cell.time}>{calendarDate(row.date)}</td>
             <td className={cell.name}>
-              <Link href={hrefWith(PATH, { range: 'all', student: row.studentId })} className="hover:text-brand-700 hover:underline">
+              <Link href={hrefWith(PATH, { range: 'all', student: row.studentId })} className="hover:text-brand-700 dark:hover:text-brand-300 hover:underline">
                 {row.student}
               </Link>
             </td>
@@ -77,11 +77,11 @@ export default async function CounselingHistory({ searchParams }: { searchParams
                   <MarkDoneButton />
                 </form>
               ) : (
-                <span className="text-slate-400">None</span>
+                <span className="text-muted-foreground">None</span>
               )}
             </td>
             {/* Notes stay hidden on screen, as before, for the student's privacy. */}
-            <td className={cell.muted}>{row.hasNotes ? <span className="italic text-slate-400">Hidden</span> : <span className="text-slate-400">None</span>}</td>
+            <td className={cell.muted}>{row.hasNotes ? <span className="italic text-muted-foreground">Hidden</span> : <span className="text-muted-foreground">None</span>}</td>
           </tr>
         ))}
       </RecordsTable>

@@ -88,13 +88,13 @@ export function BulkAddStudentsForm() {
 
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Bulk add students" maxWidth="max-w-lg">
         <div className="space-y-4">
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-muted-foreground">
                 Upload a CSV file with a header row and two columns in this order: <strong>Full Name, NIS</strong>. Students are found on the school list by NIS; anyone not on it is added in the Portal first (href.institute → Manage people).
               </p>
               
               <button 
                 onClick={downloadTemplate}
-                className="text-sm font-medium text-slate-700 underline hover:text-slate-950"
+                className="text-sm font-medium text-foreground underline hover:text-foreground"
               >
                 Download Template CSV
               </button>
@@ -141,24 +141,24 @@ export function BulkAddStudentsForm() {
                   htmlFor="csv-upload" 
                   className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-xl transition-colors duration-150 ${
                     isLoading 
-                      ? 'bg-slate-50 border-slate-300 cursor-wait' 
-                      : 'border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-slate-400 cursor-pointer'
+                      ? 'bg-muted/50 border-input cursor-wait' 
+                      : 'border-input dark:border-slate-700 hover:bg-muted/50 dark:hover:bg-slate-800/50 hover:border-input cursor-pointer'
                   }`}
                 >
-                  <div className="flex flex-col items-center justify-center pt-5 pb-6 text-slate-500 dark:text-slate-400">
-                    <Upload className="w-10 h-10 mb-4 text-slate-400 dark:text-slate-500" />
-                    <p className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">
+                  <div className="flex flex-col items-center justify-center pt-5 pb-6 text-muted-foreground dark:text-slate-400">
+                    <Upload className="w-10 h-10 mb-4 text-muted-foreground dark:text-slate-500" />
+                    <p className="mb-2 text-sm font-semibold text-foreground dark:text-slate-300">
                       {isLoading ? 'Processing...' : 'Click to upload CSV'}
                     </p>
                   </div>
                 </label>
               </div>
 
-              <div className="pt-6 flex justify-end border-t border-slate-100 dark:border-slate-800/50 mt-6">
+              <div className="pt-6 flex justify-end border-t border-border dark:border-slate-800/50 mt-6">
                 <button 
                   type="button" 
                   onClick={() => setIsOpen(false)}
-                  className="px-6 py-3 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-slate-500"
+                  className="px-6 py-3 text-sm font-semibold text-muted-foreground bg-muted hover:bg-foreground/10 dark:text-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-ring"
                 >
                   Close
                 </button>

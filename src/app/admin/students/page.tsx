@@ -51,13 +51,13 @@ export default async function StudentsPage({ searchParams }: { searchParams: Sea
   return (
     <div className="mx-auto max-w-6xl space-y-4">
       <div className={paper.card}>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
           <form action={PATH} method="get" className="flex flex-wrap items-center gap-2">
             <label className="sr-only" htmlFor="students-search">
               Search by name or NIS
             </label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
               <input id="students-search" type="search" name="q" defaultValue={q} placeholder="Search by name or NIS" className={`${paper.input} w-64 pl-9`} />
             </div>
             <button type="submit" className={paper.secondary}>

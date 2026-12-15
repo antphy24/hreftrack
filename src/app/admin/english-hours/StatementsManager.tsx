@@ -9,7 +9,7 @@ import { addStatement, deleteStatement, toggleStatementActive, updateStatement }
 type Statement = { id: string; statement: string; is_active: boolean }
 
 const iconButton =
-  'rounded-[10px] p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600'
+  'rounded-[10px] p-2 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 /** The English Hours statements students tick in their self log: add, edit, turn off or delete (with a check first). */
 export function StatementsManager({ statements }: { statements: Statement[] }) {
@@ -17,7 +17,7 @@ export function StatementsManager({ statements }: { statements: Statement[] }) {
 
   return (
     <div className={paper.card}>
-      <form action={addStatement} className="flex flex-wrap gap-2 border-b border-slate-200 p-4">
+      <form action={addStatement} className="flex flex-wrap gap-2 border-b border-border p-4">
         <label htmlFor="new-statement" className="sr-only">
           New statement
         </label>
@@ -35,10 +35,10 @@ export function StatementsManager({ statements }: { statements: Statement[] }) {
               <th className={`${paper.th} whitespace-nowrap text-right`}>Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-border">
             {statements.length === 0 && (
               <tr>
-                <td colSpan={3} className="px-4 py-10 text-center text-slate-600">
+                <td colSpan={3} className="px-4 py-10 text-center text-muted-foreground">
                   No statements yet.
                 </td>
               </tr>
@@ -69,11 +69,11 @@ export function StatementsManager({ statements }: { statements: Statement[] }) {
                 </tr>
               ) : (
                 <tr key={s.id}>
-                  <td className="px-4 py-3 text-slate-950">{s.statement}</td>
+                  <td className="px-4 py-3 text-foreground">{s.statement}</td>
                   <td className="whitespace-nowrap px-4 py-3">
                     <span
                       className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                        s.is_active ? 'bg-success-soft text-success-foreground' : 'bg-slate-100 text-slate-700'
+                        s.is_active ? 'bg-success-soft text-success-foreground' : 'bg-muted text-foreground'
                       }`}
                     >
                       {s.is_active ? 'On' : 'Off'}

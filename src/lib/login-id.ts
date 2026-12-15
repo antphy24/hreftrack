@@ -43,3 +43,10 @@ export function newFirstPassword(length = 12): string {
     if (/[A-Z]/.test(s) && /[a-z]/.test(s) && /[0-9]/.test(s)) return s;
   }
 }
+
+/** The login ID shown to people (e.g. in the account menu), from a login email on the HreF domain; null otherwise. */
+export function loginIdFromEmail(email: string | null | undefined): string | null {
+  if (!email) return null
+  const [id, domain] = email.toLowerCase().split('@')
+  return domain === LOGIN_DOMAIN ? id : email
+}
