@@ -2,16 +2,15 @@
 'use client'
 
 import { useState, useRef } from 'react'
-import { downloadCSV } from '@/utils/csv'
 import { addCategory, deleteCategory, updateCategory, addItem, deleteItem, updateItem, toggleItemActive, bulkAddAdabItems } from './actions'
 import { parseCSV } from '@/utils/csv'
-import { Trash2, Download, Power, PowerOff, Upload, Edit2, X, Check } from 'lucide-react'
+import { Trash2, Power, PowerOff, Upload, Edit2, X, Check } from 'lucide-react'
 import { Modal } from '@/components/Modal'
 import { AlertModal } from '@/components/AlertModal'
 import { DeleteFormButton } from '@/components/DeleteFormButton'
 
-export function ActionPlanManager({ categories, items, logs }: any) {
-  const [activeTab, setActiveTab] = useState('categories')
+/** The Action Plan setup tabs (categories, items). The entries tab is rendered on the server by the page. */
+export function ActionPlanManager({ tab, categories, items }: any) {
   const [editingCategory, setEditingCategory] = useState<string | null>(null)
   const [editingItem, setEditingItem] = useState<string | null>(null)
 
@@ -22,18 +21,6 @@ export function ActionPlanManager({ categories, items, logs }: any) {
   const [importError, setImportError] = useState<string | null>(null)
   const [alertMessage, setAlertMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
-
-  const handleExportLogs = () => {
-    const exportData = logs.map((log: any) => ({
-      ID: log.id,
-      Date: new Date(log.created_at).toLocaleString(),
-      Student_Name: log.student?.full_name || 'Unknown',
-      Student_NIS: log.student?.nis || 'Unknown',
-      Category: log.item?.adab_categories?.name || 'Unknown',
-      Item_Description: log.item?.description || 'Unknown'
-    }))
-    downloadCSV(exportData, 'action_plan_logs.csv')
-  }
 
   const downloadTemplate = () => {
     const template = 'Category Name,Item Description\nPrayers,Dhuhr Prayer in Congregation\nPrayers,Asr Prayer in Congregation\nManners,Respecting Teachers'
@@ -83,35 +70,18 @@ export function ActionPlanManager({ categories, items, logs }: any) {
 
   return (
     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative">
-      <div role="tablist" aria-label="Action Plan sections" className="flex overflow-x-auto border-b border-slate-200">
-        {['categories', 'items', 'logs'].map(tab => (
-          <button
-            key={tab}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab}
-            onClick={() => setActiveTab(tab)}
-            className={`whitespace-nowrap border-b-2 px-6 py-4 text-sm font-medium transition-colors duration-150 first-letter:uppercase focus-visible:bg-slate-100 focus-visible:text-slate-950 focus-visible:outline-none ${
-              activeTab === tab ? 'border-brand-600 text-slate-950' : 'border-transparent text-slate-600 hover:text-slate-950'
-            }`}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-
       <div className="p-6">
-        {activeTab === 'categories' && (
+        {tab === 'categories' && (
           <div className="space-y-6">
             <div className="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center">
               <form action={addCategory} className="flex gap-4 w-full md:w-auto flex-1">
-                <input type="text" name="name" placeholder="New category name" required className="flex-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
-                <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium whitespace-nowrap">Add category</button>
+                <input type="text" name="name" placeholder="New category name" required className="min-w-0 flex-1 rounded-[10px] border border-slate-200 px-3 py-2 text-sm focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30" />
+                <button type="submit" className="rounded-[10px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-700 whitespace-nowrap">Add category</button>
               </form>
               <div className="flex items-center gap-2">
                 <button 
                   onClick={() => setIsImportModalOpen(true)}
-                  className="flex items-center px-4 py-2 border border-slate-300 text-slate-700 rounded-md hover:bg-slate-50 font-medium whitespace-nowrap"
+                  className="flex items-center whitespace-nowrap rounded-[10px] border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100"
                 >
                   <Upload className="w-4 h-4 mr-2" />
                   Import categories
@@ -135,7 +105,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                         <button onClick={() => setEditingCategory(c.id)} className="rounded-md p-2 text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-950"><Edit2 className="w-4 h-4" /></button>
                         <form action={deleteCategory}>
                           <input type="hidden" name="id" value={c.id} />
-                          <DeleteFormButton title="Delete category" description={`Are you sure you want to delete "${c.name}"? This action cannot be undone.`} />
+                          <DeleteFormButton title="Delete category" description={`Delete "${c.name}"? Its items and every Action Plan entry for them are deleted too.`} />
                         </form>
                       </div>
                     </>
@@ -146,7 +116,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
           </div>
         )}
 
-        {activeTab === 'items' && (
+        {tab === 'items' && (
           <div className="space-y-6">
             <form action={addItem} className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <select name="category_id" required className="px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white">
@@ -154,7 +124,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                 {categories.map((c: any) => <option key={c.id} value={c.id}>{c.name}</option>)}
               </select>
               <input type="text" name="description" placeholder="Item description" required className="px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brand-500" />
-              <button type="submit" className="px-4 py-2 bg-brand-600 text-white rounded-md hover:bg-brand-700 font-medium">Add item</button>
+              <button type="submit" className="rounded-[10px] bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-700">Add item</button>
             </form>
             <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
               <table className="min-w-full divide-y divide-slate-200">
@@ -205,7 +175,7 @@ export function ActionPlanManager({ categories, items, logs }: any) {
                         </button>
                         <form action={deleteItem}>
                           <input type="hidden" name="id" value={i.id} />
-                          <DeleteFormButton title="Delete item" description={`Are you sure you want to delete "${i.description}"?`} />
+                          <DeleteFormButton title="Delete item" description={`Delete "${i.description}"? Every Action Plan entry for it is deleted too. To keep the entries, turn the item off instead.`} />
                         </form>
                       </td>
                     </tr>
@@ -216,42 +186,6 @@ export function ActionPlanManager({ categories, items, logs }: any) {
           </div>
         )}
 
-        {activeTab === 'logs' && (
-          <div className="space-y-4">
-            <div className="flex justify-end">
-              <button onClick={handleExportLogs} className="flex items-center rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-100">
-                <Download className="w-4 h-4 mr-2" /> Export CSV
-              </button>
-            </div>
-            <div className="custom-scrollbar overflow-x-auto [&_th]:whitespace-nowrap rounded-xl border border-slate-200">
-              <table className="min-w-full divide-y divide-slate-200">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Student</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Category</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-slate-600">Item</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white divide-y divide-slate-200">
-                  {logs.map((log: any) => (
-                    <tr key={log.id}>
-                      <td className="px-4 py-3 text-sm whitespace-nowrap">{new Date(log.created_at).toLocaleString()}</td>
-                      <td className="px-4 py-3 text-sm">{log.student?.full_name} ({log.student?.nis})</td>
-                      <td className="px-4 py-3 text-sm">{log.item?.adab_categories?.name}</td>
-                      <td className="px-4 py-3 text-sm font-medium text-slate-900">{log.item?.description}</td>
-                    </tr>
-                  ))}
-                  {logs.length === 0 && (
-                    <tr>
-                      <td colSpan={4} className="px-4 py-8 text-center text-sm text-slate-500">No logs found.</td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
       </div>
 
       <Modal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} title="Import categories & items" maxWidth="max-w-lg">
