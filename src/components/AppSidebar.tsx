@@ -91,7 +91,7 @@ const iconButton =
 
 /**
  * The signed-in navigation for admins and students, built like HreFCode's and HreFAstro's so the HreF apps share
- * one sidebar: on desktop a 15rem sidebar that collapses to a 4.25rem icon rail (remembered in a cookie), on phones
+ * one sidebar: on desktop a 16.5rem sidebar that collapses to a 4.25rem icon rail (remembered in a cookie), on phones
  * a drawer behind a menu button in a slim top bar. The page makes room for it with the body padding in globals.css.
  */
 export function AppSidebar(props: AppSidebarProps) {
@@ -198,7 +198,7 @@ export function AppSidebar(props: AppSidebarProps) {
         className={cn(
           'fixed inset-y-0 left-0 z-50 hidden flex-col border-r bg-card lg:flex',
           'motion-safe:transition-[width] motion-safe:duration-150 motion-safe:ease-[var(--ease-standard)]',
-          rail ? 'w-[4.25rem]' : 'w-60'
+          rail ? 'w-[4.25rem]' : 'w-[16.5rem]'
         )}
       >
         <SidebarBody
