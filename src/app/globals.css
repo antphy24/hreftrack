@@ -162,11 +162,11 @@ body {
   background: hsl(var(--selection));
 }
 
-/* Make room for the fixed desktop sidebar (AppSidebar): 15rem open, 4.25rem as an icon rail. The padding only
+/* Make room for the fixed desktop sidebar (AppSidebar): 16.5rem open, 4.25rem as an icon rail. The padding only
  * animates after a toggle (data-animate), not when a page first loads. Same rules as HreFCode and HreFAstro. */
 @media (min-width: 64rem) {
   body:has([data-app-sidebar="expanded"]) {
-    padding-left: 15rem;
+    padding-left: 16.5rem;
   }
   body:has([data-app-sidebar="collapsed"]) {
     padding-left: 4.25rem;
